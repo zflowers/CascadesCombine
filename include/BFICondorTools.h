@@ -10,6 +10,7 @@
 #include <optional>
 #include <unordered_set>
 #include <unordered_map>
+#include <iomanip>
 #include "SampleTool.h"
 #include "DefineUserHists.h"
 
@@ -271,6 +272,8 @@ static void writeSamplesJSON(
     const std::map<std::string, ProcTotals>& totals_for_write,
     const std::string& indent = "  "
 ){
+    const auto prevPrec = os.precision(17);
+    os.precision(prevPrec);
     bool firstSample = true;
     for (const auto& kv : totals_for_write) {
         if (!firstSample) os << ",\n";
@@ -360,6 +363,12 @@ static const std::vector<SystInfo> kDefaultSFSystematics = {
     {"tnp_elPrompt_ISOID", "elPrompt_ISOID_SFweight", "elPrompt_ISOID_SFweight_up", "elPrompt_ISOID_SFweight_down"},
     {"tnp_elNOT_Prompt_ISOID", "elNOT_Prompt_ISOID_SFweight", "elNOT_Prompt_ISOID_SFweight_up", "elNOT_Prompt_ISOID_SFweight_down"},
     {"tnp_elNOT_ID_nor_ISO", "elNOT_ID_nor_ISO_SFweight", "elNOT_ID_nor_ISO_SFweight_up", "elNOT_ID_nor_ISO_SFweight_down"},
+    {"tnp_elBLP_over_COL_fs", "elBLP_over_COL_SF_fs_weight", "elBLP_over_COL_SF_fs_weight_up", "elBLP_over_COL_SF_fs_weight_down"},
+    {"tnp_elID_over_BLP_fs", "elID_over_BLP_SF_fs_weight", "elID_over_BLP_SF_fs_weight_up", "elID_over_BLP_SF_fs_weight_down"},
+    {"tnp_elISO_over_ID_fs", "elISO_over_ID_SF_fs_weight", "elISO_over_ID_SF_fs_weight_up", "elISO_over_ID_SF_fs_weight_down"},
+    {"tnp_elPrompt_ISOID_fs", "elPrompt_ISOID_SF_fs_weight", "elPrompt_ISOID_SF_fs_weight_up", "elPrompt_ISOID_SF_fs_weight_down"},
+    {"tnp_elNOT_Prompt_ISOID_fs", "elNOT_Prompt_ISOID_SF_fs_weight", "elNOT_Prompt_ISOID_SF_fs_weight_up", "elNOT_Prompt_ISOID_SF_fs_weight_down"},
+    {"tnp_elNOT_ID_nor_ISO_fs", "elNOT_ID_nor_ISO_SF_fs_weight", "elNOT_ID_nor_ISO_SF_fs_weight_up", "elNOT_ID_nor_ISO_SF_fs_weight_down"},
     {"tnp_muBLP_over_COL", "muBLP_over_COL_SFweight", "muBLP_over_COL_SFweight_up", "muBLP_over_COL_SFweight_down"},
     {"tnp_muID_over_BLP", "muID_over_BLP_SFweight", "muID_over_BLP_SFweight_up", "muID_over_BLP_SFweight_down"},
     {"tnp_muISO_over_ID", "muISO_over_ID_SFweight", "muISO_over_ID_SFweight_up", "muISO_over_ID_SFweight_down"},
@@ -410,6 +419,7 @@ ROOT::RDF::RNode MultiSystWeights(ROOT::RDF::RNode node,
             .Define("weight_sq_scaled", [](){ return 1.0; });
     }
 
+
     // --- Nominal product ---
     node = node.Define(
         "syst_nomin_product",
@@ -418,6 +428,7 @@ ROOT::RDF::RNode MultiSystWeights(ROOT::RDF::RNode node,
             double pu, double MuF, double MuR, double PDF,
             double BtagHF, double BtagLF, double met_trig,
             double elBLP_over_COL, double elID_over_BLP, double elISO_over_ID, double elPrompt_ISOID, double elNOT_Prompt_ISOID, double elNOT_ID_nor_ISO,
+            double elBLP_over_COL_fs, double elID_over_BLP_fs, double elISO_over_ID_fs, double elPrompt_ISOID_fs, double elNOT_Prompt_ISOID_fs, double elNOT_ID_nor_ISO_fs,
             double muBLP_over_COL, double muID_over_BLP, double muISO_over_ID, double muPrompt_ISOID, double muNOT_Prompt_ISOID, double muNOT_ID_nor_ISO,
             double prefire
           ) {
@@ -438,6 +449,12 @@ ROOT::RDF::RNode MultiSystWeights(ROOT::RDF::RNode node,
                    * nominalFactor(elPrompt_ISOID)
                    * nominalFactor(elNOT_Prompt_ISOID)
                    * nominalFactor(elNOT_ID_nor_ISO)
+                   * nominalFactor(elBLP_over_COL_fs)
+                   * nominalFactor(elID_over_BLP_fs)
+                   * nominalFactor(elISO_over_ID_fs)
+                   * nominalFactor(elPrompt_ISOID_fs)
+                   * nominalFactor(elNOT_Prompt_ISOID_fs)
+                   * nominalFactor(elNOT_ID_nor_ISO_fs)
                    * nominalFactor(muBLP_over_COL)
                    * nominalFactor(muID_over_BLP)
                    * nominalFactor(muISO_over_ID)
@@ -451,6 +468,7 @@ ROOT::RDF::RNode MultiSystWeights(ROOT::RDF::RNode node,
           "PUweight", "MuFweight", "MuRweight", "PDFweight",
           "BtagHFSFweight", "BtagLFSFweight", "MetTrigSFweight",
           "elBLP_over_COL_SFweight", "elID_over_BLP_SFweight", "elISO_over_ID_SFweight", "elPrompt_ISOID_SFweight", "elNOT_Prompt_ISOID_SFweight", "elNOT_ID_nor_ISO_SFweight",
+          "elBLP_over_COL_SF_fs_weight", "elID_over_BLP_SF_fs_weight", "elISO_over_ID_SF_fs_weight", "elPrompt_ISOID_SF_fs_weight", "elNOT_Prompt_ISOID_SF_fs_weight", "elNOT_ID_nor_ISO_SF_fs_weight",
           "muBLP_over_COL_SFweight", "muID_over_BLP_SFweight", "muISO_over_ID_SFweight", "muPrompt_ISOID_SFweight", "muNOT_Prompt_ISOID_SFweight", "muNOT_ID_nor_ISO_SFweight",
           "PrefireWeight",
         }
@@ -473,33 +491,17 @@ ROOT::RDF::RNode MultiSystWeights(ROOT::RDF::RNode node,
         std::string colUp   = "weight_scaled_" + s.tag + "Up";
         std::string colDown = "weight_scaled_" + s.tag + "Down";
 
-        node = node.Define(
-            colUp,
-            [](double wnom,
-               double nomVal,
-               double upVal)
-            {
-                double ratio = upVal / nomVal;
-                if (!std::isfinite(ratio))
-                    ratio = 1.0;
-                return wnom * ratio;
-            },
-            {"weight_scaled", s.nominal, s.up}
-        );
+        auto safeRatio = [](double wnom, double nomVal, double varVal) {
+            const double safeNom = (nomVal == 0.0) ? 1.0 : nomVal;
+            const double safeVar = (varVal == 0.0) ? 1.0 : varVal;
+            double ratio = safeVar / safeNom;
+            if (!std::isfinite(ratio))
+                ratio = 1.0;
+            return wnom * ratio;
+        };
 
-        node = node.Define(
-            colDown,
-            [](double wnom,
-               double nomVal,
-               double downVal)
-            {
-                double ratio = downVal / nomVal;
-                if (!std::isfinite(ratio))
-                    ratio = 1.0;
-                return wnom * ratio;
-            },
-            {"weight_scaled", s.nominal, s.down}
-        );
+        node = node.Define(colUp,   safeRatio, {"weight_scaled", s.nominal, s.up});
+        node = node.Define(colDown, safeRatio, {"weight_scaled", s.nominal, s.down});
 
         std::string colUpSq = "weight_sq_" + s.tag + "Up";
         
@@ -532,17 +534,11 @@ struct BaseNodeHandle {
 struct PassHEM {
     bool is_data;
     bool is2018;
-    Long64_t hemModulo;  // apply veto every Nth event
-    PassHEM(bool data, int y, double fullLumi, double hemLumi)
-        : is_data(data), is2018(y==2018), hemModulo(0)
-    {
-        if (!is_data && is2018 && fullLumi > 0.0) {
-            double frac = hemLumi / fullLumi;
-            double fracRounded = std::round(frac * 100.0) / 100.0;
-            hemModulo = static_cast<Long64_t>(std::round(1.0 / fracRounded));
-            if (hemModulo < 1) hemModulo = 1;
-        }
-    }
+
+    PassHEM(bool data, int y)
+        : is_data(data), is2018(y == 2018)
+    {}
+
     bool operator()(Long64_t eventnum, int runnum, bool hem_veto) const {
         // --- DATA ---
         if (is_data) {
@@ -550,11 +546,31 @@ struct PassHEM {
                 return false;
             return true;
         }
+
         // --- MC ---
+        // MC events are no longer dropped for HEM.
+        return true;
+    }
+};
+
+// HEM correction for 2018 MC
+struct HEMWeight {
+    bool is2018;
+    double preHEMFraction;
+
+    HEMWeight(int y, double fullLumi, double preHEMLumi)
+        : is2018(y == 2018), preHEMFraction(1.0)
+    {
+        if (is2018 && fullLumi > 0.0) {
+            preHEMFraction = preHEMLumi / fullLumi;
+        }
+    }
+
+    double operator()(bool hem_veto) const {
         if (!is2018 || !hem_veto)
-            return true;
-        // Apply HEM veto to a fraction of events
-        return (eventnum % hemModulo) != 0;
+            return 1.0;
+
+        return preHEMFraction;
     }
 };
 
@@ -579,25 +595,26 @@ static BaseNodeHandle MakeBaseNode(const std::string &tree_name,
     const double fileFactor = ST.GetFileFactor(rootFilePath);
 
     // Instantiate functors
-    PassHEM passHEM(is_data, year, fullLumi, hemLumi);
+    PassHEM passHEM(is_data, year);
+    HEMWeight hemWeight(year, fullLumi, hemLumi);
 
     ROOT::RDF::RNode node = (*df)
         .Define("pass_HEM", passHEM, {"eventnum", "runnum", "HEM_Veto"})
+        .Define("HEMWeight", hemWeight, {"HEM_Veto"})
         .Define("event_lumi",
             [is_data, Lumi, fileFactor]() {
                 return is_data ? 1.0 : Lumi * fileFactor;
             })
         .Define("weight_scaled_raw",
-            [is_data](double w, double lumi) {
-                return is_data ? 1.0 : w * lumi;
+            [is_data](double w, double lumi, double hemW) {
+                return is_data ? 1.0 : w * lumi * hemW;
             },
-            {"weight", "event_lumi"})
+            {"weight", "event_lumi", "HEMWeight"})
         .Define("weight_sq_scaled_raw",
-            [is_data](double w2, double lumi) {
-                return is_data ? 1.0 : w2 * lumi * lumi;
+            [is_data](double w2, double lumi, double hemW) {
+                return is_data ? 1.0 : w2 * lumi * lumi * hemW * hemW;
             },
-            {"weight2", "event_lumi"})
-
+            {"weight2", "event_lumi", "HEMWeight"})
     ;
 
     node = MultiSystWeights(node, is_data, year, systs);

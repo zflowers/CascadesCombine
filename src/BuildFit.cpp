@@ -259,21 +259,21 @@ std::vector<std::string> BuildFit::WriteJsonAsFlatHists(
 
             // Use original bin & proc names for CH compatibility (exact match)
             std::string hname = origBin + "__" + procName;
-
-            if (!isData && !BFTool::ContainsAnySubstring(procOrig, sigkeys)) {
-                binTotal += sumW;
-                binRaw   += static_cast<int>(nRaw + 0.5);
-            } else if (isData) {
-                binData = static_cast<int>(nRaw);
-            }
-
-            // Write nominal histogram for non-data processes (CH expects process histos and data_obs)
             if (!isData) {
                 constexpr double kMinYield = 1e-8;
                 const double kRelativeFloor = 1e-3;  // 0.1% of nominal
                 double floor = std::max(kMinYield, kRelativeFloor * sumW);
-                if (sumW < 0.0) sumW = floor;
-                TH1F *h = new TH1F(hname.c_str(), hname.c_str(), 1, 0, 1);
+                if (sumW < 0.0) {
+                    sumW = floor;
+                    err  = 0.0; // avoid injecting large variance from a clamped negative process into autoMCStats
+                }
+
+                if (!BFTool::ContainsAnySubstring(procOrig, sigkeys)) {
+                    binTotal += sumW;
+                    binRaw   += static_cast<int>(nRaw + 0.5);
+                }
+
+                TH1D *h = new TH1D(hname.c_str(), hname.c_str(), 1, 0, 1);
                 h->Sumw2();
                 h->SetBinContent(1, sumW);
                 h->SetBinError(1, err);
@@ -307,7 +307,7 @@ std::vector<std::string> BuildFit::WriteJsonAsFlatHists(
                                 sumW_ud = floor;
                             }
 
-                            TH1F *hs = new TH1F(hsyst.c_str(), hsyst.c_str(), 1, 0, 1);
+                            TH1D *hs = new TH1D(hsyst.c_str(), hsyst.c_str(), 1, 0, 1);
                             hs->Sumw2();
                             hs->SetBinContent(1, sumW_ud);
                             hs->SetBinError(1, err_ud);
@@ -319,6 +319,10 @@ std::vector<std::string> BuildFit::WriteJsonAsFlatHists(
                     }
                 }
             } // end non-data
+            else {
+                // data_obs
+                binData += static_cast<int>(nRaw + 0.5);
+            }
         } // end per-process writing
 
         // Fill out_obs_rates only for kept bins
@@ -332,7 +336,7 @@ std::vector<std::string> BuildFit::WriteJsonAsFlatHists(
         // Write data_obs (for both real data and asimov)
         std::string dataName = origBin + "__data_obs";
 
-        TH1F *hdata = new TH1F(dataName.c_str(), dataName.c_str(), 1, 0, 1);
+        TH1D *hdata = new TH1D(dataName.c_str(), dataName.c_str(), 1, 0, 1);
         hdata->Sumw2();
         hdata->SetBinContent(1, asimov_val);
         hdata->SetEntries(hasDataGlob ? binData : static_cast<int>(asimov_val + 0.5));
@@ -479,7 +483,8 @@ void BuildFit::AddFakeFamiliesAsSharedNorms(
 void BuildFit::AddShapeSystsFromJSON(
     JSONFactory* j,
     const std::vector<std::string>& kept_bins,
-    bool write_err_ratio_histograms
+    bool write_err_ratio_histograms,
+    const std::string& signalPoint
 ) {
     constexpr int IDX_SUMW = 1;
 
@@ -507,6 +512,14 @@ void BuildFit::AddShapeSystsFromJSON(
         for (const auto& itProc : binJson.items()) {
             const std::string proc = itProc.key();
             const json& valsObj = itProc.value();
+
+            const bool isSignalProc = BFTool::ContainsAnySubstring(proc, sigkeys);
+            if (isSignalProc && proc != signalPoint) continue;
+
+            std::string chProc = proc;
+            if (isSignalProc) {
+                chProc = GetSignalProcName(proc);
+            }
 
             if (!valsObj.contains("nominal")) continue;
             if (!valsObj.contains("systematics")) continue;
@@ -615,7 +628,7 @@ void BuildFit::AddShapeSystsFromJSON(
         }
 
         for (const auto& [systName, values] : errRatiosBySyst) {
-            TH1F histogram(
+            TH1D histogram(
                 systName.c_str(),
                 (systName + ";err_Ratio;Number of groups").c_str(), 100, 0., 2.
             );
@@ -866,7 +879,7 @@ void BuildFit::BuildFitSkeleton(JSONFactory* j, const std::string& signalPoint, 
     cb.AddProcesses({sigMass}, {signalDetails[0]}, {"13.6TeV"}, {signalDetails[1]}, {sigProcPrefix}, cats, true);
 
     // 4) Register shape systematics only for kept bins
-    // AddShapeSystsFromJSON(j, kept_bins, true); // last arg false is default and will not write extra histograms
+    AddShapeSystsFromJSON(j, kept_bins, true); // last arg false is default and will not write extra histograms
     std::cout << "Added shape systs\n";
 
     // 5) Extract shapes (backgrounds + signals for kept bins)
@@ -879,20 +892,20 @@ void BuildFit::BuildFitSkeleton(JSONFactory* j, const std::string& signalPoint, 
     // cb.cp().SetAutoMCStats(cb, 0.); // Second arg is event threshold. 0. is default setting
 
     // All non-triboson processes -> rateParam
-    AddFakeFamiliesAsSharedNorms(truebkgprocs, fakesprocs, "rateParam", 1.0, "triboson", false /* exclude triboson */);
+    // AddFakeFamiliesAsSharedNorms(truebkgprocs, fakesprocs, "rateParam", 1.0, "triboson", false /* exclude triboson */);
     // Only triboson processes -> lnN 1.4
-    AddFakeFamiliesAsSharedNorms(truebkgprocs, fakesprocs, "lnN", 1.4, "triboson", true /* include only triboson */);
+    // AddFakeFamiliesAsSharedNorms(truebkgprocs, fakesprocs, "lnN", 1.4, "triboson", true /* include only triboson */);
     // NEW implement all proc rates as lnNs with 50% prior
-    // AddFakeFamiliesAsSharedNorms(truebkgprocs, fakesprocs, "lnN", 1.5, "", false /* include only triboson */);
-    // AddFloatingNormsGroupedByFakeType(fakesprocs, "rateParam", 1.0); // add fakes as rate parameters
+    AddFakeFamiliesAsSharedNorms(truebkgprocs, fakesprocs, "lnN", 1.5, "", false /* include only triboson */);
+    AddFloatingNormsGroupedByFakeType(fakesprocs, "rateParam", 1.0); // add fakes as rate parameters
     // AddFloatingNormsGroupedByFakeType(fakesprocs, "lnN", 2.0); // implement all fake rates as lnNs with 100% prior
 
-    // AddFAKETransferSys(kept_bins);
-    // AddPTISRSys(kept_bins, bkgprocs);
-    // AddSameSignSys(kept_bins, bkgprocs);
-    // AddOSOFSys(kept_bins, bkgprocs);
-    // AddLepHemiSys(kept_bins, bkgprocs);
-    // AddBtagSys(kept_bins, bkgprocs);
+    AddFAKETransferSys(kept_bins);
+    AddPTISRSys(kept_bins, bkgprocs);
+    AddSameSignSys(kept_bins, bkgprocs);
+    AddOSOFSys(kept_bins, bkgprocs);
+    AddLepHemiSys(kept_bins, bkgprocs);
+    AddBtagSys(kept_bins, bkgprocs);
 
     cb.FilterSysts([](ch::Systematic const *s){ return s->value_u() == 1.0 && s->value_d() == 1.0; });
     std::cout << "Added all systs\n";

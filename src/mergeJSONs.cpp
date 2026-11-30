@@ -121,10 +121,27 @@ bool mergeJSONsFlattenedWithFileBreakdown(
         std::string filename = path.filename().string();
 
         if (directory == "Summer24_130X" || directory == "Summer25_130X" || directory == "Summer26_130X") {
+            // Treat Summer25 and Summer26 MC statistical uncertainties as
+            // 100% correlated with the corresponding Summer24 dataset.
             for (const char *era : {"Summer25", "Summer26"}) {
-                const std::string suffix = std::string("_Summer24_") + era + "_130X.root";
-                if (filename.size() >= suffix.size() && filename.compare(filename.size() - suffix.size(), suffix.size(), suffix) == 0) {
-                    filename.replace(filename.size() - suffix.size(), suffix.size(), "_Summer24_130X.root");
+                const std::string suffix = std::string("_") + era + "_130X.root";
+                if (filename.size() >= suffix.size() &&
+                    filename.compare(filename.size() - suffix.size(),
+                                    suffix.size(), suffix) == 0) {
+                    filename.replace(filename.size() - suffix.size(),
+                                    suffix.size(), "_Summer24_130X.root");
+                    break;
+                }
+            }
+            // Retain handling for legacy combined-campaign filenames
+            for (const char *era : {"Summer25", "Summer26"}) {
+                const std::string legacySuffix =
+                    std::string("_Summer24_") + era + "_130X.root";
+                if (filename.size() >= legacySuffix.size() &&
+                    filename.compare(filename.size() - legacySuffix.size(),
+                                    legacySuffix.size(), legacySuffix) == 0) {
+                    filename.replace(filename.size() - legacySuffix.size(),
+                                    legacySuffix.size(), "_Summer24_130X.root");
                     break;
                 }
             }
@@ -374,21 +391,48 @@ bool mergeJSONsFlattenedWithFileBreakdown(
         }
     }
 
-    // Build merged systematics by summing file-level syst contributions.
-    // mergedSyst[bin][group][syst][direction] -> Triple
-    std::map<std::string, std::map<std::string, std::map<std::string, std::map<std::string, Triple>>>> mergedSyst;
+    // Collect all systematic names (and directions) defined anywhere for each merged group
+    std::map<std::string, std::map<std::string, std::set<std::string>>> groupSystDirs;
     for (const auto &binPair : fileSystContribs) {
-        const std::string binName = binPair.first;
         for (const auto &groupPair : binPair.second) {
-            const std::string group = groupPair.first;
-
             for (const auto &systPair : groupPair.second) {
-                const std::string systName = systPair.first;
-
                 for (const auto &dirPair : systPair.second) {
-                    const std::string direction = dirPair.first;
+                    groupSystDirs[groupPair.first][systPair.first].insert(dirPair.first);
+                }
+            }
+        }
+    }
 
-                    mergedSyst[binName][group][systName][direction] = sumContributions(dirPair.second);
+    // Build merged systematics: files lacking systName contribute their nominal yield
+    std::map<std::string, std::map<std::string, std::map<std::string, std::map<std::string, Triple>>>> mergedSyst;
+    for (const auto &binPair : fileContribs) {
+        const std::string &binName = binPair.first;
+        for (const auto &groupPair : binPair.second) {
+            const std::string &group = groupPair.first;
+            auto itGroupSysts = groupSystDirs.find(group);
+            if (itGroupSysts == groupSystDirs.end()) continue;
+
+            for (const auto &systPair : itGroupSysts->second) {
+                const std::string &systName = systPair.first;
+                for (const std::string &direction : systPair.second) {
+                    // Start from nominal contributions of ALL files in this (bin, group)
+                    auto effectiveFiles = groupPair.second;
+                    auto itBin = fileSystContribs.find(binName);
+                    if (itBin != fileSystContribs.end()) {
+                        auto itGrp = itBin->second.find(group);
+                        if (itGrp != itBin->second.end()) {
+                            auto itSys = itGrp->second.find(systName);
+                            if (itSys != itGrp->second.end()) {
+                                auto itDir = itSys->second.find(direction);
+                                if (itDir != itSys->second.end()) {
+                                    for (const auto &fp : itDir->second) {
+                                        effectiveFiles[fp.first] = fp.second;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    mergedSyst[binName][group][systName][direction] = sumContributions(effectiveFiles);
                 }
             }
         }

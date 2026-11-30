@@ -97,13 +97,13 @@ SampleTool::SampleTool(){
   LumiDict["Fall17_102X_SMS"] = LumiDict["Fall17_102X"];
   LumiDict["Autumn18_102X_SMS"] = LumiDict["Autumn18_102X"];
 
-  LumiDict["Summer22_130X_SMS"] = LumiDict["Summer22_130X"] * 1.12; // inflate by % for x-sec boost Run2 to Run3
-  LumiDict["Summer22EE_130X_SMS"] = LumiDict["Summer22EE_130X"] * 1.12; // inflate by % for x-sec boost Run2 to Run3
-  LumiDict["Summer23_130X_SMS"] = LumiDict["Summer23_130X"] * 1.12; // inflate by % for x-sec boost Run2 to Run3
-  LumiDict["Summer23BPix_130X_SMS"] = LumiDict["Summer23BPix_130X"] * 1.12; // inflate by % for x-sec boost Run2 to Run3
-  LumiDict["Summer24_130X_SMS"] = LumiDict["Summer24_130X"] * 1.12; // inflate by % for x-sec boost Run2 to Run3
-  LumiDict["Summer25_130X_SMS"] = LumiDict["Summer25_130X"] * 1.12; // inflate by % for x-sec boost Run2 to Run3
-  LumiDict["Summer26_130X_SMS"] = LumiDict["Summer26_130X"] * 1.12; // inflate by % for x-sec boost Run2 to Run3
+  LumiDict["Summer22_130X_SMS"] = LumiDict["Summer22_130X"];
+  LumiDict["Summer22EE_130X_SMS"] = LumiDict["Summer22EE_130X"];
+  LumiDict["Summer23_130X_SMS"] = LumiDict["Summer23_130X"];
+  LumiDict["Summer23BPix_130X_SMS"] = LumiDict["Summer23BPix_130X"];
+  LumiDict["Summer24_130X_SMS"] = LumiDict["Summer24_130X"];
+  LumiDict["Summer25_130X_SMS"] = LumiDict["Summer25_130X"];
+  LumiDict["Summer26_130X_SMS"] = LumiDict["Summer26_130X"];
 
   LumiDict["Summer22_130X_Cascades"] = RUN2_TOTAL_LUMI + RUN3_TOTAL_LUMI;
   LumiDict["Summer23BPix_130X_Cascades"] = RUN2_TOTAL_LUMI + RUN3_TOTAL_LUMI;
@@ -1477,18 +1477,17 @@ SampleTool::SampleTool(){
     {pathPrefix + "Fall17_102X_SMS/SMS-T1qqqq_TuneCP2_13TeV-madgraphMLM-pythia8_Fall17_102X.root",1.},
   };
 
-    //{pathPrefix + "Summer22_130X_SMS/SMS-TChiWZ_mC1-300_mN2-300_mN1-290_NanoAODv12_JustinPrivateMC_Summer22_130X_SMS_Summer22_130X.root",1.},
   MasterDict["SMS_TChiWZ_2016APV"] = {
-    {pathPrefix + "Summer20UL16APV_106X_SMS/SMS-TChiWZ_ZToLL_mZMin-0p1_TuneCP5_13TeV-madgraphMLM-pythia8_Summer20UL16APV_106X.root",1.},
+    {pathPrefix + "Summer20UL16APV_106X_SMS/SMS-TChiWZ_genHT-50_genMET-80_TuneCP5_13TeV-madgraphMLM-pythia8_Summer20UL16APV_106X.root",1.},
   };
   MasterDict["SMS_TChiWZ_2016"] = {
-    {pathPrefix + "Summer20UL16_106X_SMS/SMS-TChiWZ_ZToLL_mZMin-0p1_TuneCP5_13TeV-madgraphMLM-pythia8_Summer20UL16_106X.root",1.},
+    {pathPrefix + "Summer20UL16_106X_SMS/SMS-TChiWZ_genHT-50_genMET-80_TuneCP5_13TeV-madgraphMLM-pythia8_Summer20UL16_106X.root",1.},
   };
   MasterDict["SMS_TChiWZ_2017"] = {
-    {pathPrefix + "Summer20UL17_106X_SMS/SMS-TChiWZ_ZToLL_mZMin-0p1_TuneCP5_13TeV-madgraphMLM-pythia8_Summer20UL17_106X.root",1.},
+    {pathPrefix + "Summer20UL17_106X_SMS/SMS-TChiWZ_genHT-50_genMET-80_TuneCP5_13TeV-madgraphMLM-pythia8_Summer20UL17_106X.root",1.},
   };
   MasterDict["SMS_TChiWZ_2018"] = {
-    {pathPrefix + "Summer20UL18_106X_SMS/SMS-TChiWZ_ZToLL_mZMin-0p1_TuneCP5_13TeV-madgraphMLM-pythia8_Summer20UL18_106X.root",1.},
+    {pathPrefix + "Summer20UL18_106X_SMS/SMS-TChiWZ_genHT-50_genMET-80_TuneCP5_13TeV-madgraphMLM-pythia8_Summer20UL18_106X.root",1.},
   };
   MasterDict["SMS_TChiWZ_2022"] = {
     {pathPrefix + "Summer22_130X_SMS/SMS-TChiWZ_genHT-50_genMET-80_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer22_130X.root",1.},
@@ -1782,27 +1781,27 @@ SampleTool::SampleTool(){
   };
 
   MasterDict["SMS_Higgsinos_N2N1_ZToLL_2022"] = {
-    {pathPrefix + "Summer22_130X_SMS/SMS-Higgsino-N2C1-N2ToZN1-ZTo2L_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer22_130X.root",1.}
+    {pathPrefix + "Summer22_130X_SMS/SMS-Higgsino-N2N1-N2ToZN1-ZTo2L_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer22_130X.root",1.}
   };
 
   MasterDict["SMS_Higgsinos_N2N1_ZToLL_2022EE"] = {
-    {pathPrefix + "Summer22EE_130X_SMS/SMS-Higgsino-N2C1-N2ToZN1-ZTo2L_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer22EE_130X.root",1.}
+    {pathPrefix + "Summer22EE_130X_SMS/SMS-Higgsino-N2N1-N2ToZN1-ZTo2L_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer22EE_130X.root",1.}
   };
 
   MasterDict["SMS_Higgsinos_N2N1_ZToLL_2023"] = {
-    {pathPrefix + "Summer23_130X_SMS/SMS-Higgsino-N2C1-N2ToZN1-ZTo2L_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer23_130X.root",1.}
+    {pathPrefix + "Summer23_130X_SMS/SMS-Higgsino-N2N1-N2ToZN1-ZTo2L_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer23_130X.root",1.}
   };
 
   MasterDict["SMS_Higgsinos_N2N1_ZToLL_2023BPix"] = {
-    {pathPrefix + "Summer23BPix_130X_SMS/SMS-Higgsino-N2C1-N2ToZN1-ZTo2L_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer23BPix_130X.root",1.}
+    {pathPrefix + "Summer23BPix_130X_SMS/SMS-Higgsino-N2N1-N2ToZN1-ZTo2L_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer23BPix_130X.root",1.}
   };
 
   MasterDict["SMS_Higgsinos_N2N1_ZToLL_2024"] = {
-    {pathPrefix + "Summer24_130X_SMS/SMS-Higgsino-N2C1-N2ToZN1-ZTo2L_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.}
+    {pathPrefix + "Summer24_130X_SMS/SMS-Higgsino-N2N1-N2ToZN1-ZTo2L_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.}
   };
 
   MasterDict["SMS_Higgsinos_N2N1_ZToLL_2025"] = {
-    {pathPrefix + "Summer25_130X_SMS/SMS-Higgsino-N2C1-N2ToZN1-ZTo2L_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.}
+    {pathPrefix + "Summer25_130X_SMS/SMS-Higgsino-N2N1-N2ToZN1-ZTo2L_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.}
   };
 
   MasterDict["Data_2016APV"] = {

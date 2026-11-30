@@ -45,7 +45,7 @@ def parse_args():
                    help="Stop after getting yields")
     p.add_argument("--bins-per-job", type=int, default=10,
                    help="Number of bins to group per job")
-    p.add_argument("--max-materialize", type=str, default="50",
+    p.add_argument("--max-materialize", type=str, default="25",
                    help="max number of jobs per cluster to condor")
     p.add_argument("--cutflow", action="store_true",
                    help="make cutflow hist")
@@ -241,14 +241,19 @@ def prepare_run_and_stage_assets_copy(
     # 1) Copy selected config files
     # Note: .yaml files have extension added on just in case user repeated the same name
     # -------------------------
-    config_bin_path = _copy_file(bins_cfg, configs_dir)
-    config_bin_path = _rename_with_suffix(config_bin_path, "_bins", configs_dir)
-    configs_processes_path = _copy_file(processes_cfg, configs_dir)
-    configs_processes_path = _rename_with_suffix(configs_processes_path, "_processes", configs_dir)
+    config_bin_path = None
+    if bins_cfg:
+        config_bin_path = _copy_file(bins_cfg, configs_dir)
+        config_bin_path = _rename_with_suffix(config_bin_path, "_bins", configs_dir)
+    configs_processes_path = None
+    if processes_cfg:
+        configs_processes_path = _copy_file(processes_cfg, configs_dir)
+        configs_processes_path = _rename_with_suffix(configs_processes_path, "_processes", configs_dir)
     configs_hist_path = None
     if hists_cfg:
         configs_hist_path = _copy_file(hists_cfg, configs_dir)
         configs_hist_path = _rename_with_suffix(configs_hist_path, "_hists", configs_dir)
+    configs_FDpattern_path = None
     if FDpattern_cfg:
         configs_FDpattern_path = _copy_file(FDpattern_cfg, configs_dir)
         configs_FDpattern_path = _rename_with_suffix(configs_FDpattern_path, "_FDpattern", configs_dir)

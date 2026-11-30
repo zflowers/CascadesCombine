@@ -341,7 +341,7 @@ def _cli():
     parser.add_argument("--logs-dir", default="BF_condor_logs", help="Directory to store condor stdout/err/log files")
     parser.add_argument("--json", default="flattened.json", help="input flattened json file")
     parser.add_argument("--cpus", type=int, default=1)
-    parser.add_argument("--memory", default="4GB")
+    parser.add_argument("--memory", default="8GB")
     parser.add_argument("--disk", default="1GB")
     parser.add_argument("--dryrun", action="store_true", help="Don't actually condor_submit; just write the submit file")
     parser.add_argument("--record-dir", default=None, help="Where to record submitted_clusters.txt (defaults to cwd)")
