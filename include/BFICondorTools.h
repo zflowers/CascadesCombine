@@ -273,7 +273,6 @@ static void writeSamplesJSON(
     const std::string& indent = "  "
 ){
     const auto prevPrec = os.precision(17);
-    os.precision(prevPrec);
     bool firstSample = true;
     for (const auto& kv : totals_for_write) {
         if (!firstSample) os << ",\n";
@@ -328,6 +327,7 @@ static void writeSamplesJSON(
         os << "\n" << indent << "    }\n"; // close files
         os << indent << "  }"; // close sample
     }
+    os.precision(prevPrec);
 }
 
 bool TreeExistsInFile(const std::string& filename,

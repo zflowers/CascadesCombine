@@ -121,18 +121,6 @@ bool mergeJSONsFlattenedWithFileBreakdown(
         std::string filename = path.filename().string();
 
         if (directory == "Summer24_130X" || directory == "Summer25_130X" || directory == "Summer26_130X") {
-            // Treat Summer25 and Summer26 MC statistical uncertainties as
-            // 100% correlated with the corresponding Summer24 dataset.
-            for (const char *era : {"Summer25", "Summer26"}) {
-                const std::string suffix = std::string("_") + era + "_130X.root";
-                if (filename.size() >= suffix.size() &&
-                    filename.compare(filename.size() - suffix.size(),
-                                    suffix.size(), suffix) == 0) {
-                    filename.replace(filename.size() - suffix.size(),
-                                    suffix.size(), "_Summer24_130X.root");
-                    break;
-                }
-            }
             // Retain handling for legacy combined-campaign filenames
             for (const char *era : {"Summer25", "Summer26"}) {
                 const std::string legacySuffix =
@@ -142,6 +130,19 @@ bool mergeJSONsFlattenedWithFileBreakdown(
                                     legacySuffix.size(), legacySuffix) == 0) {
                     filename.replace(filename.size() - legacySuffix.size(),
                                     legacySuffix.size(), "_Summer24_130X.root");
+                    break;
+                }
+            }
+            // Treat plain Summer25 and Summer26 MC statistical uncertainties as
+            // 100% correlated with the corresponding Summer24 dataset.
+            for (const char *era : {"Summer25", "Summer26"}) {
+                const std::string suffix = std::string("_") + era + "_130X.root";
+
+                if (filename.size() >= suffix.size() &&
+                    filename.compare(filename.size() - suffix.size(),
+                                    suffix.size(), suffix) == 0) {
+                    filename.replace(filename.size() - suffix.size(),
+                                    suffix.size(), "_Summer24_130X.root");
                     break;
                 }
             }

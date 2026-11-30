@@ -1,6 +1,7 @@
 #include "BuildFit.h"
 #include <regex>
 #include <stdexcept>
+#include <tuple>
 
 ch::Categories BuildFit::BuildCats(JSONFactory* j){
     ch::Categories cats{};
@@ -501,7 +502,7 @@ void BuildFit::AddShapeSystsFromJSON(
     const std::regex channelSuffix(R"(_(OS_(ee|emu|mumu)|OSOF[a-zA-Z]*|OSSF[a-zA-Z]*|SS[a-zA-Z]*)$)");
 
     std::set<std::string> kept_set(kept_bins.begin(), kept_bins.end());
-    std::map<std::pair<std::string, std::string>, SystYields> yieldsBySystAndGroup;
+    std::map<std::tuple<std::string, std::string, std::string>, SystYields> yieldsBySystAndGroup;
 
     for (const auto& itBin : j->j.items()) {
         const std::string& bin = itBin.key();
@@ -580,18 +581,19 @@ void BuildFit::AddShapeSystsFromJSON(
                     }
                 }
 
-                SystYields& yields = yieldsBySystAndGroup[{systKey, groupKey}];
+                const std::string processGroup = isSignalProc ? chProc : "";
+                SystYields& yields = yieldsBySystAndGroup[{systKey, groupKey, processGroup}];
                 yields.nominal += nominalYield;
                 yields.up += upYield;
                 yields.down += downYield;
-                yields.binProcs.emplace_back(bin, proc);
+                yields.binProcs.emplace_back(bin, chProc);
             }
         }
     }
 
     std::map<std::string, std::vector<double>> errRatiosBySyst;
     for (const auto& [systAndGroup, yields] : yieldsBySystAndGroup) {
-        const std::string& systKey = systAndGroup.first;
+        const std::string& systKey = std::get<0>(systAndGroup);
         if (!std::isfinite(yields.nominal) || yields.nominal <= 0.) continue;
         if (!std::isfinite(yields.up) || yields.up <= 0.) continue;
         if (!std::isfinite(yields.down) || yields.down <= 0.) continue;
@@ -879,7 +881,7 @@ void BuildFit::BuildFitSkeleton(JSONFactory* j, const std::string& signalPoint, 
     cb.AddProcesses({sigMass}, {signalDetails[0]}, {"13.6TeV"}, {signalDetails[1]}, {sigProcPrefix}, cats, true);
 
     // 4) Register shape systematics only for kept bins
-    AddShapeSystsFromJSON(j, kept_bins, true); // last arg false is default and will not write extra histograms
+    AddShapeSystsFromJSON(j, kept_bins, false, signalPoint);
     std::cout << "Added shape systs\n";
 
     // 5) Extract shapes (backgrounds + signals for kept bins)
