@@ -106,6 +106,7 @@ python3 python/run_combine.py --help
   - helpers to merge JSON outputs from BFI_condor.cpp
   - createJobs and submitJobs automatically creates .sh scripts with relevant commands for calling mergers
   - submitJobs also places a master_merge file in the condor/ dir for a one bash call script
+  - JSON flattening runs once per group, then streams the disjoint bin objects into flattened.json; duplicate top-level bin names are rejected
 - src/BFmain.cpp is what sets up datacards
   - define your input json and datacard output directory here or pass with command line
   - additional systematics can be constructed in BuildFit.cpp

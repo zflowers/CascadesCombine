@@ -16,10 +16,11 @@
 #include <iostream>
 #include <fstream>
 #include <filesystem>
-#include <vector>
+#include <iomanip>
 #include <cmath>
 #include <string>
 #include <map>
+#include <set>
 #include <nlohmann/json.hpp>
 
 namespace fs = std::filesystem;
@@ -40,8 +41,103 @@ static inline void readTriple(const json &arr, double &cnt, double &sumW, double
     }
 }
 
+static int mergeDisjoint(int argc, char **argv)
+{
+    if (argc < 4) {
+        std::cerr << "Usage: " << argv[0]
+                  << " --merge-disjoint <input_file1> [<input_file2> ...] <output_file>\n";
+        return 1;
+    }
+
+    const fs::path outputFile = argv[argc - 1];
+    fs::path temporaryFile = outputFile;
+    temporaryFile += ".tmp";
+
+    std::ofstream out(temporaryFile);
+    if (!out.is_open()) {
+        std::cerr << "Failed to write temporary JSON file: " << temporaryFile << "\n";
+        return 2;
+    }
+
+    const auto fail = [&out, &temporaryFile](int status) {
+        out.close();
+        std::error_code ec;
+        fs::remove(temporaryFile, ec);
+        return status;
+    };
+
+    std::set<std::string> seenBins;
+    bool firstBin = true;
+    out << "{\n";
+
+    for (int argi = 2; argi < argc - 1; ++argi) {
+        const fs::path inputFile = argv[argi];
+        std::ifstream in(inputFile);
+        if (!in.is_open()) {
+            std::cerr << "Failed to open JSON file: " << inputFile << "\n";
+            return fail(2);
+        }
+
+        json input;
+        try {
+            in >> input;
+        }
+        catch (const json::parse_error &e) {
+            std::cerr << "JSON parse error in file " << inputFile << ": "
+                      << e.what() << "\n";
+            return fail(2);
+        }
+
+        if (!input.is_object()) {
+            std::cerr << "Expected a JSON object in file: " << inputFile << "\n";
+            return fail(2);
+        }
+
+        for (const auto &binPair : input.items()) {
+            const std::string &binName = binPair.key();
+            if (!seenBins.insert(binName).second) {
+                std::cerr << "Duplicate top-level bin '" << binName
+                          << "' while merging " << inputFile << "\n";
+                return fail(2);
+            }
+
+            if (!firstBin) out << ",\n";
+            out << "    " << json(binName).dump() << ": "
+                << binPair.value().dump();
+            firstBin = false;
+        }
+
+        if (!out) {
+            std::cerr << "Failed while writing merged JSON to " << temporaryFile << "\n";
+            return fail(2);
+        }
+    }
+
+    out << "\n}\n";
+    out.close();
+    if (!out) {
+        std::cerr << "Failed to finish merged JSON: " << temporaryFile << "\n";
+        return fail(2);
+    }
+
+    std::error_code ec;
+    fs::rename(temporaryFile, outputFile, ec);
+    if (ec) {
+        std::cerr << "Failed to move merged JSON into place at " << outputFile
+                  << ": " << ec.message() << "\n";
+        fs::remove(temporaryFile, ec);
+        return 2;
+    }
+
+    std::cout << "Merged disjoint flattened JSON files to " << outputFile << "\n";
+    return 0;
+}
+
 int main(int argc, char** argv)
 {
+    if (argc >= 2 && std::string(argv[1]) == "--merge-disjoint")
+        return mergeDisjoint(argc, argv);
+
     if (argc < 3) {
         std::cerr << "Usage: " << argv[0]
                   << " <input_dir1> [<input_dir2> ...] <output_file>\n";
@@ -74,7 +170,7 @@ int main(int argc, char** argv)
 
         if (!fs::exists(inputDir) || !fs::is_directory(inputDir)) {
             std::cerr << "Input path is not a directory: " << inputDir << "\n";
-            continue;
+            return 2;
         }
 
         for (const auto &entry : fs::directory_iterator(inputDir)) {
@@ -84,7 +180,7 @@ int main(int argc, char** argv)
             std::ifstream in(entry.path());
             if (!in.is_open()) {
                 std::cerr << "Failed to open JSON file: " << entry.path() << "\n";
-                continue;
+                return 2;
             }
 
             json j;
@@ -94,7 +190,13 @@ int main(int argc, char** argv)
             catch (json::parse_error &e) {
                 std::cerr << "JSON parse error in file "
                           << entry.path() << ": " << e.what() << "\n";
-                continue;
+                return 2;
+            }
+
+            if (!j.is_object()) {
+                std::cerr << "Expected a JSON object in file: "
+                          << entry.path() << "\n";
+                return 2;
             }
 
             // ---------------------------
@@ -215,7 +317,11 @@ int main(int argc, char** argv)
         return 2;
     }
 
-    out << merged.dump(4);
+    out << std::setw(4) << merged;
+    if (!out) {
+        std::cerr << "Failed while writing flattened JSON to " << outputFile << "\n";
+        return 2;
+    }
     std::cout << "Merged flattened JSON written to " << outputFile << "\n";
     return 0;
 }

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import os, sys, argparse
+import shlex
 from pathlib import Path
 
 # ---------------------------------
@@ -14,11 +15,32 @@ def write_flatten_script(run_dir):
     script_path = os.path.join(run_dir, "condor", script_name)
     output_file = os.path.join(run_dir, "flattened.json")
     bin_names = extract_bin_names(run_dir)
+    flatten_exe = os.path.join(run_dir, "exe", "flattenJSONs.x")
+    intermediate_dir = os.path.join(run_dir, "flattened_groups")
+    group_outputs = [
+        os.path.join(intermediate_dir, f"{bin_name}.json")
+        for bin_name in bin_names
+    ]
     with open(script_path, "w") as f:
         f.write("#!/usr/bin/env bash\n")
-        f.write("# Auto-generated flatten script\n\n")
-        input_paths = [os.path.join(run_dir, "condor", bin_name) for bin_name in bin_names]
-        f.write(f"{run_dir}/exe/flattenJSONs.x {' '.join(input_paths)} {output_file}\n")
+        f.write("# Auto-generated flatten script\n")
+        f.write("set -euo pipefail\n\n")
+        f.write(f"mkdir -p {shlex.quote(intermediate_dir)}\n")
+        for bin_name, group_output in zip(bin_names, group_outputs):
+            input_dir = os.path.join(run_dir, "condor", bin_name)
+            f.write(
+                f"{shlex.quote(flatten_exe)} {shlex.quote(input_dir)} "
+                f"{shlex.quote(group_output)}\n"
+            )
+        if not group_outputs:
+            f.write("echo 'Error: no group directories found to flatten.' >&2\n")
+            f.write("exit 1\n")
+        else:
+            quoted_outputs = " ".join(shlex.quote(path) for path in group_outputs)
+            f.write(
+                f"{shlex.quote(flatten_exe)} --merge-disjoint "
+                f"{quoted_outputs} {shlex.quote(output_file)}\n"
+            )
     os.chmod(script_path, 0o755)
     print(f"[createMergers] Generated flatten script: {script_path}")
     return script_path
@@ -69,7 +91,8 @@ def setup_master_merge_script(
 
     with open(master_script_path, "w") as f:
         f.write("#!/usr/bin/env bash\n")
-        f.write("# Auto-generated master merge script\n\n")
+        f.write("# Auto-generated master merge script\n")
+        f.write("set -euo pipefail\n\n")
 
         # --- JSON merging ---
         if do_json:
