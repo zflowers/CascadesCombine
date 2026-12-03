@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 import sys, os, argparse, datetime, time, fcntl, subprocess, time, glob, json, yaml, re, shutil
+from contextlib import ExitStack
 from pathlib import Path
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, List, TextIO
 from CondorJobCountMonitor import CondorJobCountMonitor
+from flattened_json_stream import iter_json_object
 from fileLock import FileLock, FileLockTimeout, LOCK_FILENAME
 
 def parse_args():
@@ -199,8 +201,8 @@ def _copy_file(src, dst_dir_or_file):
 
 def prepare_run_and_stage_assets_copy(
     run_info: Dict[str, Any],
-    bins_cfg: str,
-    processes_cfg: str,
+    bins_cfg: Optional[str],
+    processes_cfg: Optional[str],
     hists_cfg: Optional[str] = None,
     FDpattern_cfg: Optional[str] = None,
     existing_BFI_dir: Optional[bool] = False,
@@ -355,10 +357,10 @@ def prepare_run_and_stage_assets_copy(
         "combine": str(combine_dir),
         "condor_BF": str(condor_BF_dir),
         "debug_log": str(run_path / "debug_run_combine.debug"),
-        "bins_cfg": str(config_bin_path),
-        "processes_cfg": str(configs_processes_path),
-        "hist_cfg": str(configs_hist_path) if hists_cfg else None,
-        "FDpattern_cfg": str(configs_FDpattern_path) if FDpattern_cfg else None,
+        "bins_cfg": str(config_bin_path) if config_bin_path else None,
+        "processes_cfg": str(configs_processes_path) if configs_processes_path else None,
+        "hist_cfg": str(configs_hist_path) if configs_hist_path else None,
+        "FDpattern_cfg": str(configs_FDpattern_path) if configs_FDpattern_path else None,
         "staged_exes": staged_exes,
     }
 
@@ -452,21 +454,112 @@ def get_flattened_root_path(run_dir=None):
         raise FileNotFoundError(f"No final root files found in {run_dir}/")
     return hadd_file
 
+def _is_signal_process(process_name):
+    return "SMS" in process_name or "Cascades" in process_name
+
 def extract_signals(json_file):
     """
-    Takes in a flattened json and extracts the names of the signals using the first bin
+    Extract signal names from the first bin while streaming the flattened JSON.
     """
     signals = []
-    with open(json_file, "r") as f:
-        data = json.load(f)
-    for bin_name, processes in data.items():
-        for proc_name, values in processes.items():
-            nominal = values.get("nominal", [])
-            if len(nominal) > 1:
-                if "SMS" in proc_name or "Cascades" in proc_name:
-                    signals.append(proc_name)
-        break # only use first bin
+    with open(json_file, "r", encoding="utf-8") as source_file:
+        for bin_index, (_, processes) in enumerate(
+            iter_json_object(source_file, json_file)
+        ):
+            if bin_index == 0:
+                for proc_name, values in processes.items():
+                    nominal = values.get("nominal", [])
+                    if len(nominal) > 1 and _is_signal_process(proc_name):
+                        signals.append(proc_name)
     return signals
+
+def write_signal_mini_jsons(
+    json_file: str,
+    signals: List[str],
+    condor_bf_dir: str,
+) -> Dict[str, str]:
+    """Write one streamed JSON per signal, retaining all non-signal processes."""
+    outputs: Dict[str, str] = {}
+    if not signals:
+        return outputs
+
+    signal_names = set(signals)
+
+    def write_sample(output_file, encoded_sample, first_sample):
+        if not first_sample:
+            output_file.write(",")
+        output_file.write("\n    ")
+        output_file.write(encoded_sample[0])
+        output_file.write(": ")
+        output_file.write(encoded_sample[1])
+        return False
+
+    with ExitStack() as stack:
+        output_files: Dict[str, TextIO] = {}
+        for signal in signals:
+            output_path = (Path(condor_bf_dir) / signal / "mini.json").resolve()
+            output_path.parent.mkdir(parents=True, exist_ok=True)
+            output_files[signal] = stack.enter_context(
+                output_path.open("w", encoding="utf-8")
+            )
+            outputs[signal] = str(output_path)
+            output_files[signal].write("{\n")
+
+        with open(json_file, "r", encoding="utf-8") as source_file:
+            for bin_index, (bin_name, processes) in enumerate(
+                iter_json_object(source_file, json_file)
+            ):
+                background_samples = []
+                signal_samples = {}
+                for process_name, sample_data in processes.items():
+                    if _is_signal_process(process_name):
+                        if process_name in signal_names:
+                            signal_samples[process_name] = (
+                                json.dumps(process_name, ensure_ascii=False),
+                                json.dumps(
+                                    sample_data,
+                                    separators=(",", ":"),
+                                    ensure_ascii=False,
+                                ),
+                            )
+                    else:
+                        background_samples.append(
+                            (
+                                json.dumps(process_name, ensure_ascii=False),
+                                json.dumps(
+                                    sample_data,
+                                    separators=(",", ":"),
+                                    ensure_ascii=False,
+                                ),
+                            )
+                        )
+
+                for signal, output_file in output_files.items():
+                    if bin_index:
+                        output_file.write(",\n")
+                    output_file.write("  ")
+                    json.dump(bin_name, output_file, ensure_ascii=False)
+                    output_file.write(": {")
+
+                    first_sample = True
+                    for encoded_sample in background_samples:
+                        first_sample = write_sample(
+                            output_file, encoded_sample, first_sample
+                        )
+                    signal_sample = signal_samples.get(signal)
+                    if signal_sample is not None:
+                        first_sample = write_sample(
+                            output_file, signal_sample, first_sample
+                        )
+
+                    if not first_sample:
+                        output_file.write("\n  ")
+                    output_file.write("}")
+
+        for output_file in output_files.values():
+            output_file.write("\n}\n")
+
+    return outputs
 
 def print_events(json_file):
     with open(json_file, "r") as f:
@@ -775,11 +868,11 @@ def main(args, run_info, try_acquire_lock_or_exit, start_time):
         FDpatterns_files = glob.glob(os.path.join(config_dir, "*FDpattern.yaml"))
 
         if not bins_files:
-            raise FileNotFoundError(f"No '*bins.yaml' file found in {config_dir}")
+            print(f"[run_combine] WARNING: No '*bins.yaml' file found in {config_dir}; continuing without it.", file=sys.stderr, flush=True)
         elif len(bins_files) > 1:
             print(f"[run_combine] Warning: Multiple '*bins.yaml' files found. Using the first one.")
         if not hists_files:
-            raise FileNotFoundError(f"No '*hists.yaml' file found in {config_dir}")
+            print(f"[run_combine] WARNING: No '*hists.yaml' file found in {config_dir}; continuing without it.", file=sys.stderr, flush=True)
         elif len(hists_files) > 1:
             print(f"[run_combine] Warning: Multiple '*hists.yaml' files found. Using the first one.")
         if not FDpatterns_files and args.make_FD:
@@ -787,13 +880,13 @@ def main(args, run_info, try_acquire_lock_or_exit, start_time):
         elif len(FDpatterns_files) > 1:
             print(f"[run_combine] Warning: Multiple '*FDpattern.yaml' files found. Using the first one.")
         if not processes_files:
-            raise FileNotFoundError(f"No '*processes.yaml' file found in {config_dir}")
+            print(f"[run_combine] WARNING: No '*processes.yaml' file found in {config_dir}; continuing without it.", file=sys.stderr, flush=True)
         elif len(processes_files) > 1:
             print(f"[run_combine] Warning: Multiple '*processes.yaml' files found. Using the first one.")
 
-        bins_cfg = bins_files[0]
-        hist_cfg = hists_files[0]
-        processes_cfg = processes_files[0]
+        bins_cfg = bins_files[0] if bins_files else None
+        hist_cfg = hists_files[0] if hists_files else None
+        processes_cfg = processes_files[0] if processes_files else None
         FDpattern_cfg = ""
         if len(FDpatterns_files) > 0:
             FDpattern_cfg = FDpatterns_files[0]
@@ -1059,18 +1152,35 @@ def main(args, run_info, try_acquire_lock_or_exit, start_time):
             signals = extract_signals(flattened_json)
             if not args.existing_BF_dir:
                 condor_time_start_BF = time.time()
+                mini_jsons = write_signal_mini_jsons(
+                    flattened_json, signals, condor_BF
+                )
+                mini_json_bytes = sum(
+                    os.path.getsize(path) for path in mini_jsons.values()
+                )
+                print(
+                    f"[run_combine] Created {len(mini_jsons)} signal-filtered "
+                    f"mini-JSON files ({mini_json_bytes / (1024 ** 3):.2f} GiB) "
+                    f"under {condor_BF}.",
+                    flush=True,
+                )
                 for sig in signals:
                     BF_condor_cmd = [
                         "python3", "python/submitBFJobs.py",
                         "--output-dir", output_dir,
                         "--executable", "./"+exe_dir+"/BF.x",
                         "--logs-dir", f'{condor_BF}/{sig}/',
-                        "--json", flattened_json, 
+                        "--json", mini_jsons[sig],
                         "--signal", sig,
                         "--submit-file", f'{condor_BF}/{sig}/job_{sig}.sub',
                         "--record-dir", f'{condor_BF}/{sig}/',
                     ]
-                    subprocess.run(BF_condor_cmd, check=True, capture_output=True, text=True)
+                    subprocess.run(
+                        BF_condor_cmd,
+                        check=True,
+                        stdout=sys.stdout,
+                        stderr=sys.stderr,
+                    )
 
                 # Run checkJobs loop and resubmit if necessary
                 idle_time_seconds_BF = wait_for_jobs(work_dirs=signals, condor=condor_BF)

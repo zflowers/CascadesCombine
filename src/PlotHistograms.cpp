@@ -313,7 +313,7 @@ int main(int argc, char* argv[]) {
             // Individual plots for 1D/2D histograms
             for(auto &pp : procmap){
                 TH1* h = pp.second; if(!h) continue;
-                if(h->InheritsFrom(TH2::Class())) Plot_Hist2D(dynamic_cast<TH2*>(h));
+                if(h->InheritsFrom(TH2::Class())) Plot_Hist2D(dynamic_cast<TH2*>(h), pp.first.find("Data") != std::string::npos);
                 //else Plot_Hist1D(h);
             }
             // 2D scatter overlays for this bin+var group

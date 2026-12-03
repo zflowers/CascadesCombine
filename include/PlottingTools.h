@@ -34,17 +34,19 @@ void Plot_Hist1D(TH1* h) {
 // ----------------------
 // Plot 2D
 // ----------------------
-void Plot_Hist2D(TH2* h) {
+void Plot_Hist2D(TH2* h, bool is_data = false) {
     if (!h) return;
     string title = h->GetName();
     TCanvas* can = new TCanvas(("can_"+title).c_str(), ("can_"+title).c_str(), 700, 600);
     can->SetLeftMargin(0.15); can->SetRightMargin(0.18); can->SetBottomMargin(0.15);
     can->SetGridx(); can->SetGridy();
-    DrawLogSmart(h, "COLZ");
+    h->Draw("COLZ");
+    // DrawLogSmart(h, "COLZ");
     h->SetMinimum(0.);
     h->Draw("COLZ");
     h->GetXaxis()->CenterTitle(); h->GetYaxis()->CenterTitle(); h->GetZaxis()->CenterTitle();
-    h->GetZaxis()->SetTitle(("N_{events} / "+std::to_string(int(lumi))+" fb^{-1}").c_str());
+    if (is_data) h->GetZaxis()->SetTitle(("N_{events}"));
+    else h->GetZaxis()->SetTitle(("N_{events} / "+std::to_string(int(lumi))+" fb^{-1}").c_str());
     h->GetXaxis()->SetTitleOffset(1.05);
     h->GetZaxis()->SetTitleOffset(1.05);
     double t_size = 0.06;

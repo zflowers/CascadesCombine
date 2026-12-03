@@ -18,6 +18,7 @@ python/__pycache__/
 !config/bin_cfgs/zach_Regions_CR_Run2.yaml
 !config/bin_cfgs/zach_Regions_CR_Run3.yaml
 root/*
+tests/*
 plots/*
 *.root
 *.err
