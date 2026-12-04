@@ -151,7 +151,8 @@ std::vector<std::string> BuildFit::WriteJsonAsFlatHists(
     const std::string &outFile,
     std::map<std::string,double>* out_obs_rates,
     const std::string& sig,
-    std::set<std::string>* skipped_bins
+    std::set<std::string>* skipped_bins,
+    bool write_syst_hists
 ) {
     constexpr int IDX_RAW  = 0;
     constexpr int IDX_SUMW = 1;
@@ -283,8 +284,8 @@ std::vector<std::string> BuildFit::WriteJsonAsFlatHists(
                 delete h;
                 ++nWritten;
 
-                // systematic variations
-                if (valsObj.contains("systematics")) {
+                // systematic variations (only needed when using shape nuisances, not lnN)
+                if (write_syst_hists && valsObj.contains("systematics")) {
                     const json &systs = valsObj["systematics"];
                     for (auto itS = systs.begin(); itS != systs.end(); ++itS) {
                         const std::string systNameOrig = itS.key();
@@ -591,6 +592,11 @@ void BuildFit::AddShapeSystsFromJSON(
         }
     }
 
+    // Snapshot processes without systematics so each filtered AddSyst() call is O(1) in syst count
+    // rather than copying an O(N)-growing cb.systs_ vector on every call.
+    ch::CombineHarvester cb_procs = cb.cp();
+    cb_procs.FilterSysts([](ch::Systematic const*) { return true; });
+
     std::map<std::string, std::vector<double>> errRatiosBySyst;
     for (const auto& [systAndGroup, yields] : yieldsBySystAndGroup) {
         const std::string& systKey = std::get<0>(systAndGroup);
@@ -612,8 +618,20 @@ void BuildFit::AddShapeSystsFromJSON(
 
         // if symmetrized err is 1 or unreasonable skip adding systematic
         if (err_Ratio == 1. || err_Ratio < 0.01 || err_Ratio > 1.99) continue;
+        // Group exact (bin, proc) pairs by sorted process list to preserve the exact set of
+        // affected entries without Cartesian-product leakage while minimizing CH filter calls.
+        std::map<std::string, std::vector<std::string>> procsByBin;
         for (const auto& [bin, proc] : yields.binProcs) {
-            cb.cp().bin({bin}).process({proc})
+            procsByBin[bin].push_back(proc);
+        }
+        std::map<std::vector<std::string>, std::vector<std::string>> binsByProcSet;
+        for (auto& [bin, procs] : procsByBin) {
+            std::sort(procs.begin(), procs.end());
+            procs.erase(std::unique(procs.begin(), procs.end()), procs.end());
+            binsByProcSet[procs].push_back(bin);
+        }
+        for (const auto& [procs, bins] : binsByProcSet) {
+            cb_procs.cp().bin(bins).process(procs)
                 .AddSyst(cb, systName, "lnN", SystMap<>::init(err_Ratio));
         }
     }
