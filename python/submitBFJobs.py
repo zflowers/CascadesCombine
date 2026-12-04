@@ -79,6 +79,9 @@ def make_submit_content(
     request_disk: str = "4GB",
     universe: str = "vanilla",
     cmssw_tarball="cmssw_runtime.tgz",
+    background_json: Optional[str] = None,
+    signal_json: Optional[str] = None,
+    run_limits: bool = False,
 ) -> str:
     """
     Build the text content for a Condor .sub file.
@@ -88,15 +91,25 @@ def make_submit_content(
     - output_dir: local directory on submit host where outputs should be remapped
     - transfer_output_files: list of filenames to transfer back; if None, defaults to [f"{signal}.txt"]
     """
+    split_json = background_json is not None or signal_json is not None
+    if split_json and (background_json is None or signal_json is None):
+        raise ValueError("background_json and signal_json must be provided together")
+    if run_limits and not split_json:
+        raise ValueError("combined BF and limits jobs require split JSON inputs")
     if transfer_output_files is None:
-        transfer_output_files = [f"{signal}.txt","json_shapes_flat.root"]
+        transfer_output_files = (
+            ["higgsCombine.limit.AsymptoticLimits.mH120.root"]
+            if run_limits
+            else [f"{signal}.txt", "json_shapes_flat.root"]
+        )
 
     formatted_files = [f.format(signal=signal) for f in transfer_output_files]
 
     submit_basename = submit_filename or f"job_{signal}.sub"
-    job_log = os.path.join(logs_dir, f"{signal}.log")
-    job_out = os.path.join(logs_dir, f"{signal}.out")
-    job_err = os.path.join(logs_dir, f"{signal}.err")
+    job_stem = Path(submit_basename).stem if run_limits else signal
+    job_log = os.path.join(logs_dir, f"{job_stem}.log")
+    job_out = os.path.join(logs_dir, f"{job_stem}.out")
+    job_err = os.path.join(logs_dir, f"{job_stem}.err")
 
     # Destination directory on submit host: output_dir/<signal>/
     dest_dir = os.path.join(output_dir, signal)
@@ -107,16 +120,41 @@ def make_submit_content(
     # Build transfer_output_remaps entries like: "name = /abs/path/to/dest"
     remaps = [f"{fname} = {os.path.join(dest_dir, fname)}" for fname in formatted_files]
     remaps_str = f'"{"; ".join(remaps)}"'
-    json_basename = os.path.basename(input_json)
+    if split_json:
+        python_dir = Path(__file__).resolve().parent
+        transfer_inputs = [
+            str(background_json),
+            str(signal_json),
+            str(python_dir / "merge_signal_json.py"),
+            str(python_dir / "flattened_json_stream.py"),
+            executable,
+            str(cmssw_tarball),
+        ]
+        if run_limits:
+            worker = "scripts/BFAndLimits.sh"
+            arguments = (
+                f"{os.path.basename(background_json)} "
+                f"{os.path.basename(signal_json)} {signal}"
+            )
+        else:
+            worker = "scripts/BF.sh"
+            arguments = (
+                f"{os.path.basename(background_json)} "
+                f"{os.path.basename(signal_json)} datacards/ {signal}"
+            )
+    else:
+        transfer_inputs = [input_json, executable, str(cmssw_tarball)]
+        worker = "scripts/BF.sh"
+        arguments = f"{os.path.basename(input_json)} datacards/ {signal}"
 
     submit = dedent(
         f"""\
         universe                = {universe}
-        executable              = scripts/BF.sh
+        executable              = {worker}
         should_transfer_files   = YES
         when_to_transfer_output = ON_EXIT
-        transfer_input_files    = {input_json}, {executable}, {cmssw_tarball}
-        arguments               = {json_basename} datacards/ {signal}
+        transfer_input_files    = {", ".join(transfer_inputs)}
+        arguments               = {arguments}
 
         request_cpus            = {request_cpus}
         request_memory          = {request_memory}
@@ -146,6 +184,9 @@ def make_submit_file(
     request_cpus: int = 1,
     request_memory: str = "8GB",
     request_disk: str = "4GB",
+    background_json: Optional[str] = None,
+    signal_json: Optional[str] = None,
+    run_limits: bool = False,
 ) -> str:
     """
     Write the submit file to the current directory and return its absolute path.
@@ -166,7 +207,10 @@ def make_submit_file(
         request_cpus=request_cpus,
         request_memory=request_memory,
         request_disk=request_disk,
-        cmssw_tarball = make_cmssw_runtime_tarball(logs_dir)
+        cmssw_tarball=cmssw_tarball,
+        background_json=background_json,
+        signal_json=signal_json,
+        run_limits=run_limits,
     )
 
     with open(submit_basename, "w") as f:
@@ -178,6 +222,7 @@ def submit_condor_with_retries(
     submit_path: str,
     *,
     dryrun: bool = False,
+    cwd: Optional[str] = None,
     record_dir: Optional[str] = None,
     known_schedds: Optional[List[str]] = None,
     max_retries: int = DEFAULT_MAX_RETRIES,
@@ -220,7 +265,8 @@ def submit_condor_with_retries(
         except Exception as e:
             print("[submitBFJobs WARN] condor_monitor.wait_until_jobs_below() raised:", e, flush=True)
     if dryrun:
-        print("[submitBFJobs] would run:", f"condor_submit {submit_path}", flush=True)
+        submit_arg = os.path.basename(submit_path) if cwd else submit_path
+        print("[submitBFJobs] would run:", f"condor_submit {submit_arg}", flush=True)
         return True
     attempt = 0
     success = False
@@ -238,16 +284,22 @@ def submit_condor_with_retries(
 
     while attempt < max_retries and not success:
         attempt += 1
+        submit_arg = os.path.basename(submit_path) if cwd else submit_path
         if force_schedd:
-            cmd = f"source /cvmfs/cms.cern.ch/cmsset_default.sh && condor_submit -name {force_schedd} {submit_path}"
+            cmd = f"source /cvmfs/cms.cern.ch/cmsset_default.sh && condor_submit -name {force_schedd} {submit_arg}"
             printed_name = force_schedd
         else:
-            cmd = f"source /cvmfs/cms.cern.ch/cmsset_default.sh && condor_submit {submit_path}"
+            cmd = f"source /cvmfs/cms.cern.ch/cmsset_default.sh && condor_submit {submit_arg}"
             printed_name = "(auto)"
 
         print(f"[submitBFJobs] Running attempt {attempt} submit (schedd={printed_name})...", flush=True)
         proc = subprocess.run(
-            cmd, shell=True, executable="/bin/bash", capture_output=True, text=True
+            cmd,
+            shell=True,
+            executable="/bin/bash",
+            cwd=cwd,
+            capture_output=True,
+            text=True,
         )
         last_proc = proc
         stdout = (proc.stdout or "").strip()
@@ -340,6 +392,13 @@ def _cli():
     parser.add_argument("--submit-file", help="Name of the submit file to write. Default job_<signal>.sub")
     parser.add_argument("--logs-dir", default="BF_condor_logs", help="Directory to store condor stdout/err/log files")
     parser.add_argument("--json", default="flattened.json", help="input flattened json file")
+    parser.add_argument("--background-json", help="compressed shared non-signal JSON input")
+    parser.add_argument("--signal-json", help="compressed per-signal JSON input")
+    parser.add_argument(
+        "--run-limits",
+        action="store_true",
+        help="run AsymptoticLimits in the BF job and transfer only the limit result",
+    )
     parser.add_argument("--cpus", type=int, default=1)
     parser.add_argument("--memory", default="8GB")
     parser.add_argument("--disk", default="4GB")
@@ -357,6 +416,9 @@ def _cli():
         request_cpus=args.cpus,
         request_memory=args.memory,
         request_disk=args.disk,
+        background_json=args.background_json,
+        signal_json=args.signal_json,
+        run_limits=args.run_limits,
     )
     print(f"Wrote submit file: {submit_path}")
 

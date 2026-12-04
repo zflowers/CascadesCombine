@@ -4,9 +4,21 @@ set -euo pipefail
 echo "[BF.sh] Starting BF job on $(hostname)"
 echo "[BF.sh] Working directory: $(pwd)"
 
-JSON_FILE="$1"
-DATACARDS_DIR="$2"
-SIGNAL="$3"
+if [ "$#" -eq 4 ]; then
+    BACKGROUND_JSON="$1"
+    SIGNAL_JSON="$2"
+    DATACARDS_DIR="$3"
+    SIGNAL="$4"
+    python3 merge_signal_json.py "$BACKGROUND_JSON" "$SIGNAL_JSON" flattened.json
+    JSON_FILE=flattened.json
+elif [ "$#" -eq 3 ]; then
+    JSON_FILE="$1"
+    DATACARDS_DIR="$2"
+    SIGNAL="$3"
+else
+    echo "[BF.sh] Expected either 3 legacy arguments or 4 split-JSON arguments" >&2
+    exit 2
+fi
 
 export SCRAM_ARCH=el9_amd64_gcc12
 CMSSW_VERSION=CMSSW_14_1_0_pre4

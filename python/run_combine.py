@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import sys, os, argparse, datetime, time, fcntl, subprocess, time, glob, json, yaml, re, shutil
+import sys, os, argparse, datetime, time, fcntl, subprocess, time, glob, json, yaml, re, shutil, gzip
 from contextlib import ExitStack
 from pathlib import Path
 from typing import Optional, Dict, Any, List, TextIO
@@ -473,17 +473,19 @@ def extract_signals(json_file):
                         signals.append(proc_name)
     return signals
 
-def write_signal_mini_jsons(
+def write_signal_job_jsons(
     json_file: str,
     signals: List[str],
     condor_bf_dir: str,
-) -> Dict[str, str]:
-    """Write one streamed JSON per signal, retaining all non-signal processes."""
+) -> tuple[str, Dict[str, str]]:
+    """Write a compressed shared background JSON and one compressed JSON per signal."""
     outputs: Dict[str, str] = {}
     if not signals:
-        return outputs
+        return "", outputs
 
     signal_names = set(signals)
+    background_path = (Path(condor_bf_dir) / "background.json.gz").resolve()
+    background_path.parent.mkdir(parents=True, exist_ok=True)
 
     def write_sample(output_file, encoded_sample, first_sample):
         if not first_sample:
@@ -496,11 +498,15 @@ def write_signal_mini_jsons(
 
     with ExitStack() as stack:
         output_files: Dict[str, TextIO] = {}
+        background_file = stack.enter_context(
+            gzip.open(background_path, "wt", encoding="utf-8")
+        )
+        background_file.write("{\n")
         for signal in signals:
-            output_path = (Path(condor_bf_dir) / signal / "mini.json").resolve()
+            output_path = (Path(condor_bf_dir) / signal / "signal.json.gz").resolve()
             output_path.parent.mkdir(parents=True, exist_ok=True)
             output_files[signal] = stack.enter_context(
-                output_path.open("w", encoding="utf-8")
+                gzip.open(output_path, "wt", encoding="utf-8")
             )
             outputs[signal] = str(output_path)
             output_files[signal].write("{\n")
@@ -534,6 +540,20 @@ def write_signal_mini_jsons(
                             )
                         )
 
+                if bin_index:
+                    background_file.write(",\n")
+                background_file.write("  ")
+                json.dump(bin_name, background_file, ensure_ascii=False)
+                background_file.write(": {")
+                first_background = True
+                for encoded_sample in background_samples:
+                    first_background = write_sample(
+                        background_file, encoded_sample, first_background
+                    )
+                if not first_background:
+                    background_file.write("\n  ")
+                background_file.write("}")
+
                 for signal, output_file in output_files.items():
                     if bin_index:
                         output_file.write(",\n")
@@ -542,10 +562,6 @@ def write_signal_mini_jsons(
                     output_file.write(": {")
 
                     first_sample = True
-                    for encoded_sample in background_samples:
-                        first_sample = write_sample(
-                            output_file, encoded_sample, first_sample
-                        )
                     signal_sample = signal_samples.get(signal)
                     if signal_sample is not None:
                         first_sample = write_sample(
@@ -556,10 +572,11 @@ def write_signal_mini_jsons(
                         output_file.write("\n  ")
                     output_file.write("}")
 
+        background_file.write("\n}\n")
         for output_file in output_files.values():
             output_file.write("\n}\n")
 
-    return outputs
+    return str(background_path), outputs
 
 def print_events(json_file):
     with open(json_file, "r") as f:
@@ -758,16 +775,15 @@ def run_checkjobs_loop_parallel_Combine(
     if checker_args is None:
         checker_args = []
 
-    attempt = 0
-
-    while attempt < max_resubmits:
-        attempt += 1
+    resubmits = 0
+    while True:
         print(
-            f"[run_combine] Running combine check ({attempt}/{max_resubmits})...",
+            f"[run_combine] Running combine check "
+            f"(verification {resubmits + 1}; retries {resubmits}/{max_resubmits})...",
             flush=True,
         )
 
-        resubmitted_dirs = []
+        failed_dirs = []
 
         for work_dir in work_dirs:
             check_cmd = [
@@ -775,9 +791,12 @@ def run_checkjobs_loop_parallel_Combine(
                 checker,
                 work_dir,
                 "--root-dir", condor_dir,
-            ] + checker_args
+            ] + [
+                arg.replace("{work_dir}", work_dir)
+                for arg in checker_args
+            ]
 
-            if no_resubmit:
+            if no_resubmit or resubmits >= max_resubmits:
                 check_cmd.append("--no-submit")
 
             proc = subprocess.run(check_cmd, capture_output=True, text=True)
@@ -793,7 +812,9 @@ def run_checkjobs_loop_parallel_Combine(
                 )
                 print(proc.stderr, file=sys.stderr, flush=True)
 
-            if proc.returncode != 0:
+            if proc.returncode == 1:
+                failed_dirs.append(work_dir)
+            elif proc.returncode != 0:
                 print(
                     f"[run_combine] Combine check returned non-zero "
                     f"({proc.returncode}) for {work_dir}",
@@ -802,17 +823,7 @@ def run_checkjobs_loop_parallel_Combine(
                 )
                 return False
 
-            resub_dir = os.path.join(condor_dir, work_dir)
-            if not os.path.isdir(resub_dir):
-                continue
-            resub_files = [
-                f for f in os.listdir(resub_dir)
-                if f.startswith("resubmit_") and f.endswith(".sub")
-            ]
-            if resub_files:
-                resubmitted_dirs.append(work_dir)
-
-        if not resubmitted_dirs:
+        if not failed_dirs:
             print(
                 "[run_combine] No failed combine jobs remaining. Proceeding.",
                 flush=True,
@@ -821,25 +832,28 @@ def run_checkjobs_loop_parallel_Combine(
 
         if no_resubmit:
             print(
-                f"[run_combine] Failed combine jobs in {resubmitted_dirs}, "
+                f"[run_combine] Failed combine jobs in {failed_dirs}, "
                 "but no_resubmit=True. Stopping.",
                 flush=True,
             )
             return False
 
+        if resubmits >= max_resubmits:
+            print(
+                f"[run_combine] Failed combine jobs remain after "
+                f"{max_resubmits} retries: {failed_dirs}.",
+                file=sys.stderr,
+                flush=True,
+            )
+            return False
+
+        resubmits += 1
         print(
-            f"[run_combine] Waiting for resubmitted combine jobs in {resubmitted_dirs}...",
+            f"[run_combine] Waiting for resubmitted combine jobs in {failed_dirs}...",
             flush=True,
         )
-        wait_for_jobs(work_dirs=work_dirs, condor=condor_dir)
+        wait_for_jobs(work_dirs=failed_dirs, condor=condor_dir)
         time.sleep(3)
-
-    print(
-        f"[run_combine] Reached max_resubmits ({max_resubmits}) for combine jobs.",
-        file=sys.stderr,
-        flush=True,
-    )
-    return False
 
 # ----- main workflow -----
 def main(args, run_info, try_acquire_lock_or_exit, start_time):
@@ -1129,6 +1143,9 @@ def main(args, run_info, try_acquire_lock_or_exit, start_time):
             subprocess.run(trig_fit_cmd, check=True, stdout=sys.stdout, stderr=sys.stderr)
 
     idle_time_seconds_BF = 0
+    condor_time_seconds_BF = 0
+    condor_time_seconds_combine = 0
+    combined_limit_jobs = False
 
     plot_yields_proc = None
     if make_json:
@@ -1152,29 +1169,44 @@ def main(args, run_info, try_acquire_lock_or_exit, start_time):
             signals = extract_signals(flattened_json)
             if not args.existing_BF_dir:
                 condor_time_start_BF = time.time()
-                mini_jsons = write_signal_mini_jsons(
+                background_json, signal_jsons = write_signal_job_jsons(
                     flattened_json, signals, condor_BF
                 )
-                mini_json_bytes = sum(
-                    os.path.getsize(path) for path in mini_jsons.values()
+                input_json_bytes = (
+                    os.path.getsize(background_json)
+                    + sum(os.path.getsize(path) for path in signal_jsons.values())
+                    if background_json
+                    else 0
                 )
                 print(
-                    f"[run_combine] Created {len(mini_jsons)} signal-filtered "
-                    f"mini-JSON files ({mini_json_bytes / (1024 ** 3):.2f} GiB) "
+                    f"[run_combine] Created compressed split JSON inputs for "
+                    f"{len(signal_jsons)} signals "
+                    f"({input_json_bytes / (1024 ** 3):.2f} GiB total) "
                     f"under {condor_BF}.",
                     flush=True,
                 )
+                combined_limit_jobs = (
+                    not make_FD and not make_impacts and len(signals) >= 30
+                )
                 for sig in signals:
+                    submit_file = (
+                        f"{condor_BF}/{sig}/job_{sig}_AsymptoticLimits.sub"
+                        if combined_limit_jobs
+                        else f"{condor_BF}/{sig}/job_{sig}.sub"
+                    )
                     BF_condor_cmd = [
                         "python3", "python/submitBFJobs.py",
                         "--output-dir", output_dir,
                         "--executable", "./"+exe_dir+"/BF.x",
                         "--logs-dir", f'{condor_BF}/{sig}/',
-                        "--json", mini_jsons[sig],
+                        "--background-json", background_json,
+                        "--signal-json", signal_jsons[sig],
                         "--signal", sig,
-                        "--submit-file", f'{condor_BF}/{sig}/job_{sig}.sub',
+                        "--submit-file", submit_file,
                         "--record-dir", f'{condor_BF}/{sig}/',
                     ]
+                    if combined_limit_jobs:
+                        BF_condor_cmd.append("--run-limits")
                     subprocess.run(
                         BF_condor_cmd,
                         check=True,
@@ -1182,22 +1214,47 @@ def main(args, run_info, try_acquire_lock_or_exit, start_time):
                         stderr=sys.stderr,
                     )
 
-                # Run checkJobs loop and resubmit if necessary
-                idle_time_seconds_BF = wait_for_jobs(work_dirs=signals, condor=condor_BF)
-                print("[run_combine] Checking for failed jobs and resubmitting if necessary...", flush=True)
-                ok = run_checkjobs_loop_parallel_BF(
-                    condor_dir=condor_BF,
-                    work_dirs=signals,
-                    no_resubmit=False,
-                    max_resubmits=args.max_resubmits,
+                idle_time_seconds_BF = wait_for_jobs(
+                    work_dirs=signals, condor=condor_BF
                 )
-                if not ok:
-                    print("[run_combine] BF checkJobs step did not complete successfully. Aborting further steps.", file=sys.stderr)
-                    sys.exit(1)
+                if combined_limit_jobs:
+                    print(
+                        "[run_combine] Checking combined BF+limit jobs and "
+                        "resubmitting failures if necessary...",
+                        flush=True,
+                    )
+                    ok = run_checkjobs_loop_parallel_Combine(
+                        condor_dir=condor_BF,
+                        work_dirs=signals,
+                        checker="python/checkJobsCombine.py",
+                        checker_args=[
+                            "--method", "AsymptoticLimits",
+                            "--output-dir", os.path.join(output_dir, "{work_dir}"),
+                        ],
+                        no_resubmit=False,
+                        max_resubmits=args.max_resubmits,
+                    )
+                    if not ok:
+                        print(
+                            "[run_combine] Combined BF+limit jobs failed. Aborting.",
+                            file=sys.stderr,
+                        )
+                        sys.exit(1)
+                else:
+                    print("[run_combine] Checking BF jobs and resubmitting if necessary...", flush=True)
+                    ok = run_checkjobs_loop_parallel_BF(
+                        condor_dir=condor_BF,
+                        work_dirs=signals,
+                        no_resubmit=False,
+                        max_resubmits=args.max_resubmits,
+                    )
+                    if not ok:
+                        print("[run_combine] BF checkJobs step did not complete successfully. Aborting further steps.", file=sys.stderr)
+                        sys.exit(1)
                 condor_time_end_BF = time.time()
                 condor_time_seconds_BF = condor_time_end_BF - condor_time_start_BF
 
-            if not make_FD and not make_impacts:
+            if not make_FD and not make_impacts and not combined_limit_jobs:
                 print("[run_combine] Launching limit jobs...", flush=True)
                 condor_time_start_combine = time.time()
                 
@@ -1236,7 +1293,10 @@ def main(args, run_info, try_acquire_lock_or_exit, start_time):
                     condor_dir=output_dir,
                     work_dirs=signals,
                     checker="python/checkJobsCombine.py",
-                    checker_args=["--method", "AsymptoticLimits"],
+                    checker_args=[
+                        "--method", "AsymptoticLimits",
+                        "--output-dir", os.path.join(output_dir, "{work_dir}"),
+                    ],
                     no_resubmit=False,
                     max_resubmits=args.max_resubmits,
                 )
@@ -1251,7 +1311,10 @@ def main(args, run_info, try_acquire_lock_or_exit, start_time):
                         condor_dir=output_dir,
                         work_dirs=signals,
                         checker="python/checkJobsCombine.py",
-                        checker_args=["--method", "Significance"],
+                        checker_args=[
+                            "--method", "Significance",
+                            "--output-dir", os.path.join(output_dir, "{work_dir}"),
+                        ],
                         no_resubmit=False,
                         max_resubmits=args.max_resubmits,
                     )
@@ -1406,9 +1469,19 @@ def main(args, run_info, try_acquire_lock_or_exit, start_time):
         if not args.existing_BF_dir:
             print("Time for all BF condor jobs to start running: {0:.2f} seconds = {1:.2f} minutes = {2:.2f} hours".format(
                 idle_time_seconds_BF, idle_time_seconds_BF/60, idle_time_seconds_BF/3600), flush=True)
-            print("Total for BF condor processing: {0:.2f} seconds = {1:.2f} minutes = {2:.2f} hours".format(
-                condor_time_seconds_BF, condor_time_seconds_BF/60, condor_time_seconds_BF/3600), flush=True)
-        if not make_FD and not make_impacts:
+            processing_label = (
+                "combined BF+limit"
+                if combined_limit_jobs
+                else "BF"
+            )
+            print(
+                f"Total for {processing_label} condor processing: "
+                f"{condor_time_seconds_BF:.2f} seconds = "
+                f"{condor_time_seconds_BF / 60:.2f} minutes = "
+                f"{condor_time_seconds_BF / 3600:.2f} hours",
+                flush=True,
+            )
+        if not make_FD and not make_impacts and not combined_limit_jobs:
             print("Total for combine condor processing: {0:.2f} seconds = {1:.2f} minutes = {2:.2f} hours".format(
                 condor_time_seconds_combine, condor_time_seconds_combine/60, condor_time_seconds_combine/3600), flush=True)
     print("Total time: {0:.2f} seconds = {1:.2f} minutes = {2:.2f} hours".format(

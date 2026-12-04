@@ -23,7 +23,7 @@ run_all() {
 }
 
 SLEEP=70
-VERSION="v433"
+VERSION="v434"
 make clean
 make all -j 8
 echo "Submitting Regions..."

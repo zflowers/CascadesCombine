@@ -1833,6 +1833,16 @@ SampleTool::SampleTool(){
     {pathPrefix + "Summer20UL18_106X_Data/MET_Run2018D-UL2018_MiniAODv2_NanoAODv9-v1_Summer20UL18_106X_Data_Summer20UL18_106X.root",1.},
   };
 
+  MasterDict["Data_2018_AB"] = {
+    {pathPrefix + "Summer20UL18_106X_Data/MET_Run2018A-UL2018_MiniAODv2_NanoAODv9-v2_Summer20UL18_106X_Data_Summer20UL18_106X.root",1.},
+    {pathPrefix + "Summer20UL18_106X_Data/MET_Run2018B-UL2018_MiniAODv2_NanoAODv9-v2_Summer20UL18_106X_Data_Summer20UL18_106X.root",1.},
+  };
+
+  MasterDict["Data_2018_CD"] = {
+    {pathPrefix + "Summer20UL18_106X_Data/MET_Run2018C-UL2018_MiniAODv2_NanoAODv9-v1_Summer20UL18_106X_Data_Summer20UL18_106X.root",1.},
+    {pathPrefix + "Summer20UL18_106X_Data/MET_Run2018D-UL2018_MiniAODv2_NanoAODv9-v1_Summer20UL18_106X_Data_Summer20UL18_106X.root",1.},
+  };
+
   MasterDict["Data_2022"] = {
     {pathPrefix + "Summer22_130X_Data/JetMET_Run2022C-22Sep2023-v1_Summer22_130X_Data_Summer22_130X.root",1.},
     {pathPrefix + "Summer22_130X_Data/JetMET_Run2022D-22Sep2023-v1_Summer22_130X_Data_Summer22_130X.root",1.},
@@ -3134,13 +3144,13 @@ SampleTool::SampleTool(){
       "Data_2016",
       "Data_2017",
       "Data_2018",
-      // "Data_2022",
-      // "Data_2022EE",
-      // "Data_2023",
-      // "Data_2023BPix",
-      // "Data_2024",
-      // "Data_2025",
-      // "Data_2026",
+      "Data_2022",
+      "Data_2022EE",
+      "Data_2023",
+      "Data_2023BPix",
+      "Data_2024",
+      "Data_2025",
+      "Data_2026",
     }
   );
 

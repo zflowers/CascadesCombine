@@ -7,12 +7,10 @@ and writes resubmit files for failed jobs.
 from __future__ import annotations
 import argparse
 import os
-import subprocess
 import sys
 import shutil
 from typing import List, Tuple, Optional
-
-CMS_ENV = "/cvmfs/cms.cern.ch/cmsset_default.sh"
+from submitBFJobs import submit_condor_with_retries
 
 # -------------------------
 # Argument parsing
@@ -22,6 +20,7 @@ def parse_args():
     p = argparse.ArgumentParser(description="Check and resubmit Combine jobs.")
     p.add_argument("submit_name", help="Submission folder name (e.g. signalName).")
     p.add_argument("--root-dir", default="condor", help="Top-level condor directory.")
+    p.add_argument("--output-dir", help="Directory containing transferred result files.")
     p.add_argument("--method", choices=["AsymptoticLimits", "Significance"], default=None, help="Combine method (affects success checks).")
     p.add_argument("--no-submit", action="store_true", help="Do not actually submit resubmits.")
     return p.parse_args()
@@ -73,6 +72,8 @@ def _combine_out_ok(out_path: str, method: Optional[str]) -> bool:
         return "Finished running combine" in data
 
 def _combine_root_ok(work_dir: str, method: str) -> bool:
+    if not os.path.isdir(work_dir):
+        return False
     return any(
         f.startswith("higgsCombine")
         and method in f
@@ -85,7 +86,12 @@ def _combine_root_ok(work_dir: str, method: str) -> bool:
 # Per-job check
 # -------------------------
 
-def check_job_ok(base_dir: str, job: str, method: Optional[str]) -> bool:
+def check_job_ok(
+    base_dir: str,
+    job: str,
+    method: Optional[str],
+    output_dir: Optional[str] = None,
+) -> bool:
     out_path = os.path.join(base_dir, f"{job}.out")
     err_path = os.path.join(base_dir, f"{job}.err")
 
@@ -96,7 +102,7 @@ def check_job_ok(base_dir: str, job: str, method: Optional[str]) -> bool:
             print("   ", l, flush=True)
 
     out_ok = _combine_out_ok(out_path, method)
-    root_ok = _combine_root_ok(base_dir, method)
+    root_ok = _combine_root_ok(output_dir or base_dir, method)
 
     return err_ok and (out_ok or root_ok)
 
@@ -110,11 +116,13 @@ def main():
 
     if not os.path.isdir(base_dir):
         print(f"[checkJobsCombine] ERROR: {base_dir} not found.", file=sys.stderr)
-        sys.exit(2)
+        return 2
 
     submit_files = [
         f for f in os.listdir(base_dir)
-        if f.endswith(".sub") and (args.method is None or args.method in f)
+        if f.endswith(".sub")
+        and not f.startswith("resubmit_")
+        and (args.method is None or args.method in f)
     ]
 
     if not submit_files:
@@ -122,21 +130,27 @@ def main():
             f"[checkJobsCombine] No .sub files found in {base_dir} "
             f"for method '{args.method}'. Skipping."
         )
-        sys.exit(0)
+        return 0
 
     failed_jobs: List[str] = []
 
     for submit_file in submit_files:
         job_name = os.path.splitext(submit_file)[0]
-        if not check_job_ok(base_dir, job_name, args.method):
+        if not check_job_ok(
+            base_dir, job_name, args.method, output_dir=args.output_dir
+        ):
             failed_jobs.append(job_name)
 
     if not failed_jobs:
-        sys.exit(0)
+        return 0
 
     print(f"[checkJobsCombine] Failed jobs ({len(failed_jobs)}):", flush=True)
     for j in failed_jobs:
         print("  ", j, flush=True)
+
+    if args.no_submit:
+        print("[checkJobsCombine] Failed jobs remain; resubmission disabled.", flush=True)
+        return 1
 
     for job in failed_jobs:
         orig_submit = os.path.join(base_dir, f"{job}.sub")
@@ -145,22 +159,19 @@ def main():
         shutil.copyfile(orig_submit, resubmit)
         print(f"[checkJobsCombine] Resubmit file written: {resubmit}", flush=True)
 
-        if not args.no_submit:
-            cmd = f"source {CMS_ENV} && condor_submit {resubmit}"
-            proc = subprocess.run(
-                cmd,
-                shell=True,
-                executable="/bin/bash",
-                capture_output=True,
-                text=True,
-            )
-            if proc.returncode != 0:
-                print(f"[checkJobsCombine] condor_submit failed for {job}", file=sys.stderr)
-                print(proc.stdout, file=sys.stderr)
-                print(proc.stderr, file=sys.stderr)
-            else:
-                print(f"[checkJobsCombine] Resubmit for {job} submitted successfully.", flush=True)
+        with open(orig_submit, "r", encoding="utf-8") as submit_file:
+            combined_bf_limits_job = "scripts/BFAndLimits.sh" in submit_file.read()
+        submit_cwd = None if combined_bf_limits_job else base_dir
+        if not submit_condor_with_retries(
+            resubmit,
+            cwd=submit_cwd,
+            record_dir=base_dir,
+        ):
+            print(f"[checkJobsCombine] Resubmission failed for {job}.", file=sys.stderr)
+            return 2
+        print(f"[checkJobsCombine] Resubmit for {job} submitted successfully.", flush=True)
+    return 1
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
 
