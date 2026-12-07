@@ -75,8 +75,8 @@ def make_submit_content(
     input_json: str = "flattened.json",
     logs_dir: str = "BF_condor_logs",
     request_cpus: int = 1,
-    request_memory: str = "8GB",
-    request_disk: str = "4GB",
+    request_memory: str = "4GB",
+    request_disk: str = "1GB",
     universe: str = "vanilla",
     cmssw_tarball="cmssw_runtime.tgz",
     background_json: Optional[str] = None,
@@ -182,8 +182,8 @@ def make_submit_file(
     logs_dir: str = "BF_condor_logs",
     transfer_output_files: Optional[List[str]] = None,
     request_cpus: int = 1,
-    request_memory: str = "8GB",
-    request_disk: str = "4GB",
+    request_memory: str = "4GB",
+    request_disk: str = "1GB",
     background_json: Optional[str] = None,
     signal_json: Optional[str] = None,
     run_limits: bool = False,
@@ -400,8 +400,8 @@ def _cli():
         help="run AsymptoticLimits in the BF job and transfer only the limit result",
     )
     parser.add_argument("--cpus", type=int, default=1)
-    parser.add_argument("--memory", default="8GB")
-    parser.add_argument("--disk", default="4GB")
+    parser.add_argument("--memory", default="4GB")
+    parser.add_argument("--disk", default="1GB")
     parser.add_argument("--dryrun", action="store_true", help="Don't actually condor_submit; just write the submit file")
     parser.add_argument("--record-dir", default=None, help="Where to record submitted_clusters.txt (defaults to cwd)")
     args = parser.parse_args()
