@@ -563,8 +563,9 @@ void BuildFit::AddShapeSystsFromJSON(
                                      systKey.find("UnClust") != std::string::npos ||
                                      systKey.find("METtrig") != std::string::npos ||
                                      systKey.find("Pile") != std::string::npos ||
+                                     systKey.find("Btag") != std::string::npos ||
                                      systKey.find("MuF") != std::string::npos;
-                const bool btag = systKey.find("Btag") != std::string::npos;
+                const bool btag = false; //systKey.find("Btag") != std::string::npos;
                 const bool kinematic = false; // systKey.find("Pile") != std::string::npos; // ||
                                     //    systKey.find("Jes") != std::string::npos ||
                                     //    systKey.find("Jer") != std::string::npos ||
