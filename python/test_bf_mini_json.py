@@ -132,7 +132,7 @@ class SignalMiniJsonTest(unittest.TestCase):
             submit,
         )
         self.assertNotIn("json_shapes_flat.root", submit)
-        self.assertIn("request_disk            = 4GB", submit)
+        self.assertIn("request_disk            = 1GB", submit)
 
     def test_submit_file_accepts_runtime_tarball_path(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -178,6 +178,27 @@ class SignalMiniJsonTest(unittest.TestCase):
                     "AsymptoticLimits",
                     output_dir=str(outputs),
                 )
+            )
+
+    def test_combine_checker_ignores_nvidia_driver_lines_but_keeps_real_errors(self):
+        import checkJobsCombine
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            err_file = Path(temp_dir) / "job.err"
+            err_file.write_text(
+                "nvidia-drivers: unable to load driver metadata\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(checkJobsCombine._err_file_ok(str(err_file)), (True, []))
+
+            err_file.write_text(
+                "nvidia-drivers: unable to load driver metadata\n"
+                "Fatal error: combine failed\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                checkJobsCombine._err_file_ok(str(err_file)),
+                (False, ["Fatal error: combine failed"]),
             )
 
     def test_checker_ignores_persisted_resubmit_submit_files(self):

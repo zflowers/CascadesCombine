@@ -46,6 +46,7 @@ def _err_file_ok(err_path: str) -> Tuple[bool, List[str]]:
         "WARNING",
         "TClass::Init",
         "cling::",
+        "nvidia-drivers",
     ]
     filtered = [
         ln for ln in lines
