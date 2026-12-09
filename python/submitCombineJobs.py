@@ -152,6 +152,7 @@ def make_submit_content(
 
         transfer_input_files    = {card},{shapes},{cmssw_runtime},{executable}
         arguments               = {card} {mass} {method} {extra_args}
+        environment             = "COMBINE_STRATEGY_ZERO={int(os.environ.get('COMBINE_STRATEGY_ZERO') == '1')}"
 
         request_cpus            = {request_cpus}
         request_memory          = {request_memory}

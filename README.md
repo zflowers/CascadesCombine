@@ -104,6 +104,8 @@ python3 python/run_combine.py --help
   - run to make calls to createJobs for each bin
 - src/flattenJSONs.cpp & src/mergeJSONs.cpp
   - helpers to merge JSON outputs from BFI_condor.cpp
+  - mergeJSONs adds per-year `lumi_<year>` variations to simulated files: 2016 1.2%, 2017 0.82%, 2018 0.84%, 2022 1.6%, 2023 1.3%, and 2024 1.4%. Data, 2025, and 2026 receive no luminosity variation.
+  - The file's campaign directory determines its year (including APV, EE, and BPix eras). Only that year's contributions are varied; counts stay unchanged and statistical errors scale with the weights. Existing input systematics with the same generated name are rejected.
   - createJobs and submitJobs automatically creates .sh scripts with relevant commands for calling mergers
   - submitJobs also places a master_merge file in the condor/ dir for a one bash call script
   - JSON flattening runs once per group, then streams the disjoint bin objects into flattened.json; duplicate top-level bin names are rejected
@@ -113,6 +115,12 @@ python3 python/run_combine.py --help
   - This BF design avoids shapes templates and ROOT histograms -- we do everything by hand, which is way faster
 - running combine macro
   - examples to run/collect limits and significance is in macros folder
+  - Export `COMBINE_STRATEGY_ZERO=1` before launching the workflow to opt in to
+    `--cminDefaultMinimizerStrategy 0` for limits, significances, impacts, and
+    fit diagnostics, including Condor jobs. The default retains Combine's
+    normal strategy. Check fit convergence and results before relying on this
+    faster, less robust setting. Combine v10 already enables analytic
+    Barlow-Beeston minimization by default.
 
 ### Further Documentation
 Further documentation in the form of slides is provided in docs/

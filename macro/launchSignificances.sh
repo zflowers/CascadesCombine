@@ -36,6 +36,7 @@ for d in "$dcdir"/*/ ; do
         -d "$d"/*.txt \
         --there \
         -m "$mass" \
+        "${minimizer_args[@]}" \
         --parallel 4 \
         --job-dir "${rundir}/combine/$base"
 done

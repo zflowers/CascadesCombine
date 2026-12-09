@@ -36,6 +36,7 @@ for d in "$dcdir"/*/ ; do
         --there \
         -n .limit \
         -m "$mass" \
+        "${minimizer_args[@]}" \
         --job-dir "${rundir}/combine/$base"
 
 done

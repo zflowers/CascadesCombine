@@ -17,6 +17,7 @@ for WS in "${dcdir}"/*/*_workspace.root; do
       -d "$WSFILE" \
       -m "120" \
       --doInitialFit \
+      "${minimizer_args[@]}" \
       --robustHesse 1
     popd > /dev/null || exit 1
     break
@@ -32,6 +33,7 @@ for WS in "${dcdir}"/*/*_workspace.root; do
       -d "$WSFILE" \
       -m "120" \
       --doFits \
+      "${minimizer_args[@]}" \
       --robustHesse 1
     popd > /dev/null || exit 1
     break

@@ -9,6 +9,7 @@
 #include <vector>
 #include <unordered_set>
 #include <cmath>
+#include <cctype>
 #include <set>
 #include <nlohmann/json.hpp>
 #include "SampleTool.h"
@@ -381,6 +382,75 @@ bool mergeJSONsFlattenedWithFileBreakdown(
         } // end binItem
     } // end inputFiles loop
 
+    // Generate luminosity variations from accumulated file-level nominal yields.
+    // The directory, not the filename, identifies the campaign: some reused
+    // Summer24 datasets have Summer25 or Summer26 appended to their names.
+    const std::map<std::string, std::pair<std::string, double>> lumiCampaigns = {
+        {"Summer16_102X", {"2016", 0.012}},
+        {"Summer20UL16_106X", {"2016", 0.012}},
+        {"Summer20UL16APV_106X", {"2016", 0.012}},
+        {"Fall17_102X", {"2017", 0.0082}},
+        {"Summer20UL17_106X", {"2017", 0.0082}},
+        {"Autumn18_102X", {"2018", 0.0084}},
+        {"Summer20UL18_106X", {"2018", 0.0084}},
+        {"Summer22_130X", {"2022", 0.016}},
+        {"Summer22EE_130X", {"2022", 0.016}},
+        {"Summer23_130X", {"2023", 0.013}},
+        {"Summer23BPix_130X", {"2023", 0.013}},
+        {"Summer24_130X", {"2024", 0.014}},
+    };
+    std::map<std::string, std::set<std::string>> inputSystNames;
+    std::map<std::string, std::set<std::string>> generatedLumiNames;
+    for (const auto &binPair : fileSystContribs)
+        for (const auto &groupPair : binPair.second)
+            for (const auto &syst : groupPair.second)
+                inputSystNames[groupPair.first].insert(syst.first);
+
+    for (const auto &binPair : fileContribs) {
+        for (const auto &groupPair : binPair.second) {
+            std::string groupLower = groupPair.first;
+            std::transform(groupLower.begin(), groupLower.end(), groupLower.begin(),
+                           [](unsigned char c) { return std::tolower(c); });
+            if (groupLower.find("data_obs") != std::string::npos) continue;
+            auto &systs = fileSystContribs[binPair.first][groupPair.first];
+
+            for (const auto &filePair : groupPair.second) {
+                const fs::path path(filePair.first);
+                std::string directory = path.parent_path().filename().string();
+                std::string lowerPath = directory + "/" + path.filename().string();
+                std::transform(lowerPath.begin(), lowerPath.end(), lowerPath.begin(),
+                               [](unsigned char c) { return std::tolower(c); });
+                if (lowerPath.find("data") != std::string::npos) continue;
+
+                for (const std::string suffix : {"_SMS", "_Cascades"}) {
+                    if (directory.size() >= suffix.size() &&
+                        directory.compare(directory.size() - suffix.size(), suffix.size(), suffix) == 0) {
+                        directory.erase(directory.size() - suffix.size());
+                        break;
+                    }
+                }
+                const auto campaign = lumiCampaigns.find(directory);
+                if (campaign == lumiCampaigns.end()) continue;
+
+                const std::string systName = "lumi_" + campaign->second.first;
+                if (inputSystNames[groupPair.first].count(systName)) {
+                    std::cerr << "[mergeJSONs] Input already contains reserved systematic "
+                              << systName << " (bin=" << binPair.first
+                              << ", group=" << groupPair.first << ")\n";
+                    return false;
+                }
+                generatedLumiNames[groupPair.first].insert(systName);
+                for (const auto &variation : {std::make_pair("Up", 1. + campaign->second.second),
+                                               std::make_pair("Down", 1. - campaign->second.second)}) {
+                    Triple varied = filePair.second;
+                    varied[1] *= variation.second;
+                    varied[2] *= variation.second * variation.second;
+                    systs[systName][variation.first][filePair.first] = varied;
+                }
+            }
+        }
+    }
+
     // Build merged totals by summing file-level contributions.
     std::map<std::string, std::map<std::string, Triple>> merged; // merged[bin][group] -> arr
     for (const auto &binPair : fileContribs) {
@@ -415,6 +485,10 @@ bool mergeJSONsFlattenedWithFileBreakdown(
 
             for (const auto &systPair : itGroupSysts->second) {
                 const std::string &systName = systPair.first;
+                if (generatedLumiNames[group].count(systName) &&
+                    !fileSystContribs.at(binName).at(group).count(systName)) {
+                    continue;
+                }
                 for (const std::string &direction : systPair.second) {
                     // Start from nominal contributions of ALL files in this (bin, group)
                     auto effectiveFiles = groupPair.second;

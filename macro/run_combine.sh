@@ -2,6 +2,7 @@
 # run_combine.sh
 set -euo pipefail
 : "${PYTHONPATH:=}"
+WORK_DIR="$(pwd)"
 
 datacard="$1"
 mass="$2"
@@ -59,18 +60,38 @@ export PYTHONPATH="$CMSSW_BASE/src:${PYTHONPATH:-}"
 # --- Run combine ---
 out_suffix=".${method,,}"   # e.g. .asymptoticlimits
 combine_cmd=( combineTool.py -M "$method" -d "$datacard" --there -m "$mass" )
+case "$method" in
+    AsymptoticLimits|Significance|FitDiagnostics|Impacts)
+        if [[ "${COMBINE_STRATEGY_ZERO:-0}" == 1 ]]; then
+            combine_cmd+=( --cminDefaultMinimizerStrategy 0 )
+        fi
+        ;;
+esac
 if [[ -n "$extra_args" ]]; then
     combine_cmd+=( $extra_args )
 fi
 
 echo "[run_combine.sh] COMMAND: ${combine_cmd[*]}"
 "${combine_cmd[@]}"
-cd /srv/
 
 # --- Collect outputs ---
 shopt -s nullglob
-cp -a $CMSSW_VERSION/src/higgsCombine*.root . || true
-cp -a $CMSSW_VERSION/src/*.txt . || true
+results=(higgsCombine*.root)
+if (( ${#results[@]} == 0 )); then
+    echo "[run_combine.sh] ERROR: combine produced no higgsCombine ROOT output" >&2
+    exit 1
+fi
+for RESULT in "${results[@]}"; do
+    cp -a "$RESULT" "$WORK_DIR/"
+    if ! test -s "$WORK_DIR/$RESULT"; then
+        echo "[run_combine.sh] ERROR: output is empty: $WORK_DIR/$RESULT" >&2
+        exit 1
+    fi
+done
+text_outputs=(*.txt)
+if (( ${#text_outputs[@]} )); then
+    cp -a "${text_outputs[@]}" "$WORK_DIR/"
+fi
 shopt -u nullglob
 
 echo "[run_combine.sh] Finished running combine"

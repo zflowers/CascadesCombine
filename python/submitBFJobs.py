@@ -155,6 +155,7 @@ def make_submit_content(
         when_to_transfer_output = ON_EXIT
         transfer_input_files    = {", ".join(transfer_inputs)}
         arguments               = {arguments}
+        environment             = "COMBINE_STRATEGY_ZERO={int(os.environ.get('COMBINE_STRATEGY_ZERO') == '1')}"
 
         request_cpus            = {request_cpus}
         request_memory          = {request_memory}

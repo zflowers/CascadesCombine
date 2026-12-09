@@ -489,6 +489,7 @@ void BuildFit::AddShapeSystsFromJSON(
     const std::string& signalPoint
 ) {
     constexpr int IDX_SUMW = 1;
+    const std::regex lumiToken(R"(lumi_[0-9]+)");
 
     struct SystYields {
         double nominal = 0.;
@@ -496,11 +497,6 @@ void BuildFit::AddShapeSystsFromJSON(
         double down = 0.;
         std::vector<std::pair<std::string, std::string>> binProcs;
     };
-
-    const std::regex rToken(R"(_R(lt)?[0-9]+(_[0-9]+)?(?=_|$))");
-    const std::regex mToken(R"(_M(lt)?[0-9]+(_[0-9]+)?(?=_|$))");
-    const std::regex qualityToken(R"(_(Gold|Silver|Bronze)(?=_|$))");
-    const std::regex channelSuffix(R"(_(OS_(ee|emu|mumu)|OSOF[a-zA-Z]*|OSSF[a-zA-Z]*|SS[a-zA-Z]*)$)");
 
     std::set<std::string> kept_set(kept_bins.begin(), kept_bins.end());
     std::map<std::tuple<std::string, std::string, std::string>, SystYields> yieldsBySystAndGroup;
@@ -558,32 +554,29 @@ void BuildFit::AddShapeSystsFromJSON(
                 const bool allBins = systKey.find("tnp_") != std::string::npos ||
                                      systKey.find("PDF") != std::string::npos ||
                                      systKey.find("MuR") != std::string::npos ||
-                                     systKey.find("Jes") != std::string::npos ||
-                                     systKey.find("Jer") != std::string::npos ||
-                                     systKey.find("UnClust") != std::string::npos ||
                                      systKey.find("METtrig") != std::string::npos ||
                                      systKey.find("Pile") != std::string::npos ||
-                                     systKey.find("Btag") != std::string::npos ||
                                      systKey.find("MuF") != std::string::npos;
-                const bool btag = false; //systKey.find("Btag") != std::string::npos;
-                const bool kinematic = false; // systKey.find("Pile") != std::string::npos; // ||
-                                    //    systKey.find("Jes") != std::string::npos ||
-                                    //    systKey.find("Jer") != std::string::npos ||
-                                    //    systKey.find("UnClust") != std::string::npos;
+                const bool btag =    systKey.find("Btag") != std::string::npos;
+                const bool sjet = systKey.find("Jes") != std::string::npos ||
+                                     systKey.find("Jer") != std::string::npos ||
+                                     systKey.find("UnClust") != std::string::npos;
+                                    
 
                 std::string groupKey = bin;
-                if (allBins) {
+                std::string processGroup = chProc;
+                if (std::regex_search(systKey, lumiToken)) {
+                    // average over bins, keep each process separate
                     groupKey.clear();
-                } else if (btag || kinematic) {
-                    groupKey = std::regex_replace(groupKey, rToken, "");
-                    groupKey = std::regex_replace(groupKey, mToken, "");
-                    if (btag) {
-                        groupKey = std::regex_replace(groupKey, qualityToken, "");
-                        groupKey = std::regex_replace(groupKey, channelSuffix, "");
-                    }
+                } else if (allBins) {
+                    groupKey.clear();
+                    processGroup = isSignalProc ? chProc : "";
+                } else if (btag) {
+                    groupKey = bin.find("Btag") != std::string::npos ? "Btag" : "noBtag";
+                } else if (sjet) {
+                    groupKey = bin.find("0J") != std::string::npos ? "0J" : "not0J";
                 }
 
-                const std::string processGroup = isSignalProc ? chProc : "";
                 SystYields& yields = yieldsBySystAndGroup[{systKey, groupKey, processGroup}];
                 yields.nominal += nominalYield;
                 yields.up += upYield;

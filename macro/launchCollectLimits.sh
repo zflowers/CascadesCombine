@@ -3,6 +3,7 @@
 dcdir="${1:-datacards_cascades}"
 rundir="${2:-runs/latest}"
 
+dcdir="${dcdir%/}"
 echo "[launchCollectLimits] Using datacard directory: $dcdir"
 
 # -------------------
@@ -14,11 +15,7 @@ files=( "${dcdir}"/*/higgsCombine*AsymptoticLimits*.root )
 shopt -u nullglob
 
 if (( ${#files[@]} )); then
-    combineTool.py \
-        -M CollectLimits \
-        -d "${dcdir}"/*/higgsCombine*AsymptoticLimits*.root \
-        -o "${dcdir}"_Limits.json \
-        --job-dir "${rundir}/combine"
+    python3 "$(dirname "$0")/CollectLimits.py" "${dcdir}" -o "${dcdir}_Limits.json"
 fi
 
 if (( ${#files[@]} >= 50 )); then

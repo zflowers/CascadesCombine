@@ -54,8 +54,12 @@ test -s "$SHAPES"
 rm -f -- "$WORK_DIR/flattened.json"
 
 cd "$WORK_DIR/datacards/$SIGNAL"
+minimizer_args=()
+if [[ "${COMBINE_STRATEGY_ZERO:-0}" == 1 ]]; then
+    minimizer_args+=(--cminDefaultMinimizerStrategy 0)
+fi
 combineTool.py -M AsymptoticLimits \
-    -d "$SIGNAL.txt" --there -m 120 -n .limit
+    -d "$SIGNAL.txt" --there -m 120 -n .limit "${minimizer_args[@]}"
 LIMIT_RESULT="higgsCombine.limit.AsymptoticLimits.mH120.root"
 test -s "$LIMIT_RESULT"
 cp "$LIMIT_RESULT" "$WORK_DIR/"

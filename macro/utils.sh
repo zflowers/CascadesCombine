@@ -2,6 +2,11 @@
 [[ -n "${UTILS_SH_LOADED:-}" ]] && return
 UTILS_SH_LOADED=1
 
+minimizer_args=()
+if [[ "${COMBINE_STRATEGY_ZERO:-0}" == 1 ]]; then
+    minimizer_args+=(--cminDefaultMinimizerStrategy 0)
+fi
+
 extract_mass() {
     local sig="$1"
     local mass=""

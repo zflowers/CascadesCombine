@@ -21,6 +21,7 @@ for WS in "${dcdir}"/*/*_workspace.root; do
       --saveWithUncertainties \
       --robustFit 1 \
       --robustHesse 1 \
+      "${minimizer_args[@]}" \
       --saveNormalizations
     popd > /dev/null || exit 1
     break
