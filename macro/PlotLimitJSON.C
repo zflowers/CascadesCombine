@@ -36,8 +36,8 @@ std::string popstring(std::string& line);
 enum LimitType { kObs, kExp, kExpUp, kExpDn };
 enum PlotType { kTChiWZ, kTSlSl, kTChiWW, kHN2C1, kTSlSnu};
 
-TCanvas* Plot2DHist_MCvMP(const string& can, TH2D* hist, PlotType ptype);
-TCanvas* Plot2DHist_dMvMP(const string& can, TH2D* hist, PlotType ptype);
+TCanvas* Plot2DHist_MCvMP(const string& can, TH2D* hist, PlotType ptype, bool UseRun3);
+TCanvas* Plot2DHist_dMvMP(const string& can, TH2D* hist, PlotType ptype, bool UseRun3);
 
 void Invert2DHist(TH2D* hist);
 
@@ -450,7 +450,7 @@ private:
   
 };
 
-void PlotLimitJSON(const string& json, bool inclObs = false, PlotType ptype = kTChiWZ, const string& outfile="out.root"){
+void PlotLimitJSON(const string& json, bool inclObs = false, PlotType ptype = kTChiWZ, const string& outfile="out.root", bool UseRun3 = false){
   InitXsecTool();
   std::cout << "Initialized XsecTool\n";
   gStyle->SetPalette(kViridis);  
@@ -473,7 +473,7 @@ void PlotLimitJSON(const string& json, bool inclObs = false, PlotType ptype = kT
   TGraph* gr_exp_MC_dn   = limit_def->Get2DContour_MCvMP(kExpDn);
   TGraph* gr_exp_MC_obs   = limit_def->Get2DContour_MCvMP(kObs);
   
-  TCanvas* can_MC = Plot2DHist_MCvMP("can_MC", hist_exp_MC, ptype);
+  TCanvas* can_MC = Plot2DHist_MCvMP("can_MC", hist_exp_MC, ptype, UseRun3);
   can_MC->cd();
   gr_exp_MC->SetLineColor(7043);
   gr_exp_MC->SetLineWidth(5);
@@ -531,7 +531,7 @@ void PlotLimitJSON(const string& json, bool inclObs = false, PlotType ptype = kT
   gStyle->SetOptStat(0);
   //gROOT->ForceStyle(); 
   gStyle->SetPalette(kViridis);
-  TCanvas* can_dM = Plot2DHist_dMvMP("can_dM", hist_exp_dM, ptype);
+  TCanvas* can_dM = Plot2DHist_dMvMP("can_dM", hist_exp_dM, ptype, UseRun3);
   gStyle->SetPalette(kViridis);
   can_dM->cd();
   gStyle->SetPalette(kViridis);
@@ -738,7 +738,7 @@ void Invert2DHist(TH2D* hist){
   }
 }
 
-TCanvas* Plot2DHist_MCvMP(const string& name, TH2D* hist, PlotType ptype){
+TCanvas* Plot2DHist_MCvMP(const string& name, TH2D* hist, PlotType ptype, bool UseRun3){
   TCanvas* can = (TCanvas*) new TCanvas(name.c_str(),name.c_str(),700.,600);
 
   string xlabel = "m_{P} [GeV]";
@@ -775,13 +775,13 @@ TCanvas* Plot2DHist_MCvMP(const string& name, TH2D* hist, PlotType ptype){
     double MP = hist->GetXaxis()->GetBinCenter(x+1);
     double xsec = 1.;
     if(ptype == kTChiWZ)
-      xsec = g_Xsec->GetXsec_SMS("TChiWZ", MP);
+      xsec = g_Xsec->GetXsec_SMS("TChiWZ", MP, UseRun3);
     if(ptype == kTSlSl)
-      xsec = g_Xsec->GetXsec_SMS("TSlepSlep", MP);
+      xsec = g_Xsec->GetXsec_SMS("TSlepSlep", MP, UseRun3);
     if(ptype == kTChiWW)
-      xsec = g_Xsec->GetXsec_SMS("TChipmWW",MP);
+      xsec = g_Xsec->GetXsec_SMS("TChipmWW",MP, UseRun3);
     if(ptype == kTSlSnu)
-      xsec = g_Xsec->GetXsec_SMS("TChipmSlepSnu",MP);
+      xsec = g_Xsec->GetXsec_SMS("TChipmSlepSnu",MP, UseRun3);
 
     for(int y = 0; y < Ny; y++){
       if(hist->GetBinContent(x+1,y+1) > 0.){
@@ -810,7 +810,10 @@ TCanvas* Plot2DHist_MCvMP(const string& name, TH2D* hist, PlotType ptype){
   hist->GetZaxis()->SetTitleOffset(1.15);
   hist->GetZaxis()->SetLabelFont(42);
   hist->GetZaxis()->SetLabelSize(0.045);
-  hist->GetZaxis()->SetTitle("95% C.L. cross-section U.L. [fb]");
+  if (UseRun3)
+    hist->GetZaxis()->SetTitle("95% C.L. cross-section U.L. for 13.6 TeV[fb]");
+  else
+    hist->GetZaxis()->SetTitle("95% C.L. cross-section U.L. for 13 TeV[fb]");
   if(ptype == kTSlSnu){
 	hist->GetYaxis()->SetTitleOffset(1.23);
 	 hist->SetMinimum(10);
@@ -831,7 +834,7 @@ TCanvas* Plot2DHist_MCvMP(const string& name, TH2D* hist, PlotType ptype){
   tl.SetTextAlign(31);
   tl.SetTextSize(0.04);
   tl.SetTextFont(42);
-  tl.DrawLatex(0.8, 0.95, "138 fb^{-1} (13 TeV)");
+  tl.DrawLatex(0.8, 0.95, "138 fb^{-1} (13TeV) + 307 fb^{-1} (13.6TeV)");
   tl.SetTextAlign(11);
   tl.SetTextSize(0.04);
   tl.SetTextFont(42);
@@ -868,7 +871,7 @@ TCanvas* Plot2DHist_MCvMP(const string& name, TH2D* hist, PlotType ptype){
   return can;
 }
 
-TCanvas* Plot2DHist_dMvMP(const string& name, TH2D* hist, PlotType ptype){
+TCanvas* Plot2DHist_dMvMP(const string& name, TH2D* hist, PlotType ptype, bool UseRun3){
   gStyle->SetPalette(kViridis);
   TCanvas* can = (TCanvas*) new TCanvas(name.c_str(),name.c_str(),700.,600);
 
@@ -916,15 +919,15 @@ TCanvas* Plot2DHist_dMvMP(const string& name, TH2D* hist, PlotType ptype){
     double MP = hist->GetXaxis()->GetBinCenter(x+1);
     double xsec = 1.;
     if(ptype == kTChiWZ)
-      xsec = g_Xsec->GetXsec_SMS("TChiWZ", MP);
+      xsec = g_Xsec->GetXsec_SMS("TChiWZ", MP, UseRun3);
     if(ptype == kTSlSl)
-      xsec = g_Xsec->GetXsec_SMS("TSlepSlep", MP);
+      xsec = g_Xsec->GetXsec_SMS("TSlepSlep", MP, UseRun3);
     if(ptype == kTChiWW)
-      xsec = g_Xsec->GetXsec_SMS("TChipmWW", MP);  
+      xsec = g_Xsec->GetXsec_SMS("TChipmWW", MP, UseRun3);  
     if(ptype == kHN2C1)
-      xsec = g_Xsec->GetXsec_SMS("HinoN2C1", MP);
+      xsec = g_Xsec->GetXsec_SMS("HinoN2C1", MP, UseRun3);
     if(ptype == kTSlSnu)
-      xsec = g_Xsec->GetXsec_SMS("TChipmSlepSnu",MP); 
+      xsec = g_Xsec->GetXsec_SMS("TChipmSlepSnu",MP, UseRun3); 
  
     for(int y = 0; y < Ny; y++){
       if(hist->GetBinContent(x+1,y+1) > 0.){
