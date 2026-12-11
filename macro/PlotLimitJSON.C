@@ -777,9 +777,11 @@ TCanvas* Plot2DHist_MCvMP(const string& name, TH2D* hist, PlotType ptype, bool U
     if(ptype == kTChiWZ)
       xsec = g_Xsec->GetXsec_SMS("TChiWZ", MP, UseRun3);
     if(ptype == kTSlSl)
-      xsec = g_Xsec->GetXsec_SMS("TSlepSlep", MP, UseRun3);
+      xsec = 2.77 * g_Xsec->GetXsec_SMS("TSlepSlep", MP, UseRun3); // 4-fold degenerate L+R slepton scaling
     if(ptype == kTChiWW)
       xsec = g_Xsec->GetXsec_SMS("TChipmWW",MP, UseRun3);
+    if(ptype == kHN2C1)
+      xsec = g_Xsec->GetXsec_SMS("HinoN2C1", MP, UseRun3);
     if(ptype == kTSlSnu)
       xsec = g_Xsec->GetXsec_SMS("TChipmSlepSnu",MP, UseRun3);
 
@@ -921,7 +923,7 @@ TCanvas* Plot2DHist_dMvMP(const string& name, TH2D* hist, PlotType ptype, bool U
     if(ptype == kTChiWZ)
       xsec = g_Xsec->GetXsec_SMS("TChiWZ", MP, UseRun3);
     if(ptype == kTSlSl)
-      xsec = g_Xsec->GetXsec_SMS("TSlepSlep", MP, UseRun3);
+      xsec = 2.77 * g_Xsec->GetXsec_SMS("TSlepSlep", MP, UseRun3); // 4-fold degenerate L+R slepton scaling
     if(ptype == kTChiWW)
       xsec = g_Xsec->GetXsec_SMS("TChipmWW", MP, UseRun3);  
     if(ptype == kHN2C1)
