@@ -15,6 +15,8 @@
 #include <TStyle.h>
 #include <iostream>
 #include <fstream>
+#include <cmath>
+#include <stdexcept>
 #include <string>
 #include <algorithm>
 #include <string>
@@ -40,6 +42,34 @@ TCanvas* Plot2DHist_MCvMP(const string& can, TH2D* hist, PlotType ptype, bool Us
 TCanvas* Plot2DHist_dMvMP(const string& can, TH2D* hist, PlotType ptype, bool UseRun3);
 
 void Invert2DHist(TH2D* hist);
+
+double POI_threshold = 1.;
+
+vector<double> ContourThresholds(const TH2D* hist, PlotType ptype, bool UseRun3){
+  vector<double> thresholds(hist->GetNbinsX(), POI_threshold);
+  if(ptype != kHN2C1)
+    return thresholds;
+
+  for(int x = 1; x <= hist->GetNbinsX(); ++x){
+    bool hasLimit = false;
+    for(int y = 1; y <= hist->GetNbinsY(); ++y)
+      if(hist->GetBinContent(x, y) > 0.){
+        hasLimit = true;
+        break;
+      }
+    if(!hasLimit)
+      continue;
+
+    double mass = hist->GetXaxis()->GetBinCenter(x);
+    double hino = g_Xsec->GetXsec_SMS("HinoN2C1", mass, UseRun3);
+    double wino = g_Xsec->GetXsec_SMS("TChiWZ", mass, UseRun3);
+    if(!std::isfinite(hino) || !std::isfinite(wino) || hino <= 0. || wino <= 0.)
+      throw std::runtime_error("Missing or invalid HinoN2C1 or TChiWZ cross section at mass " +
+                               std::to_string(mass) + (UseRun3 ? " GeV (Run 3)" : " GeV (Run 2)"));
+    thresholds[x-1] = hino / wino;
+  }
+  return thresholds;
+}
 
 map<int,int> MP;
 map<int,int> MC;
@@ -139,11 +169,12 @@ public:
   
   virtual ~Limit(){ }
 
-  TGraph* Get2DContour_MCvMP(LimitType type = kExp){
+  TGraph* Get2DContour_MCvMP(LimitType type = kExp, PlotType ptype = kTChiWZ, bool UseRun3 = false){
     TH2D* hist = Get2DHist_MCvMP("temp_2D", type);
 
     int Nx = hist->GetNbinsX();
     int Ny = hist->GetNbinsY();
+    vector<double> thresholds = ContourThresholds(hist, ptype, UseRun3);
 
     vector<double> X;
     vector<double> Y;
@@ -157,7 +188,7 @@ public:
 	  b_on = false;
 	}
 	if(hist->GetBinContent(x+1,y+1) > 0. && b_zero){
-	  if(hist->GetBinContent(x+1,y+1) <= 1.){
+	  if(hist->GetBinContent(x+1,y+1) <= thresholds[x]){
 	//    std::cout<<x+1<<" "<<y+1<<" "<<hist->GetBinContent(x+1,y+1)<<" b_zero \n";
 	    X.push_back(hist->GetXaxis()->GetBinCenter(x+1));
 	    Y.push_back(hist->GetYaxis()->GetBinCenter(y+1));
@@ -167,7 +198,7 @@ public:
 	    b_on = true;
 	  }
 	}
-	if(hist->GetBinContent(x+1,y+1) <= 1. && b_on){
+	if(hist->GetBinContent(x+1,y+1) <= thresholds[x] && b_on){
 //	  std::cout<<x+1<<" "<<y+1<<" "<<hist->GetBinContent(x+1,y+1)<<" b_on \n";
 
 	  X.push_back(hist->GetXaxis()->GetBinCenter(x+1));
@@ -179,9 +210,9 @@ public:
     for(int y = Ny-1; y >= 0; y--){
       bool b_on = false;
       for(int x = Nx-1; x >= 0; x--){
-	if(hist->GetBinContent(x+1,y+1) > 1.)
+	if(hist->GetBinContent(x+1,y+1) > thresholds[x])
 	  b_on = true;
-	if(hist->GetBinContent(x+1,y+1) <= 1. &&
+	if(hist->GetBinContent(x+1,y+1) <= thresholds[x] &&
 	   hist->GetBinContent(x+1,y+1) > 0. && b_on){
   //         std::cout<<x+1<<" "<<y+1<<" "<<hist->GetBinContent(x+1,y+1)<<" b_on 2 \n";
 
@@ -193,16 +224,17 @@ public:
     }
 	
     delete hist;
-    TGraph* gr = new TGraph(X.size(), &X[0], &Y[0]);
+    TGraph* gr = new TGraph(X.size(), X.data(), Y.data());
     return gr;
   }
 
-  TGraph* Get2DContour_dMvMP(LimitType type = kExp){
+  TGraph* Get2DContour_dMvMP(LimitType type = kExp, PlotType ptype = kTChiWZ, bool UseRun3 = false){
      gStyle->SetPalette(kViridis);
     TH2D* hist = Get2DHist_dMvMP("temp_2D", type);
    gStyle->SetPalette(kViridis);
     int Nx = hist->GetNbinsX();
     int Ny = hist->GetNbinsY();
+    vector<double> thresholds = ContourThresholds(hist, ptype, UseRun3);
 
     vector<double> X;
     vector<double> Y;
@@ -216,7 +248,7 @@ public:
 	  b_on = false;
 	}
 	if(hist->GetBinContent(x+1,y+1) > 0. && b_zero){
-	  if(hist->GetBinContent(x+1,y+1) <= 1.){
+	  if(hist->GetBinContent(x+1,y+1) <= thresholds[x]){
 	                //std::cout<<x+1<<" "<<y+1<<" "<<hist->GetBinContent(x+1,y+1)<<" b_zero \n";
 
 	    //X.push_back(hist->GetXaxis()->GetBinCenter(x+1));
@@ -227,7 +259,7 @@ public:
 	    b_on = true;
 	  }
 	}
-	if(hist->GetBinContent(x+1,y+1) <= 1. && b_on){
+	if(hist->GetBinContent(x+1,y+1) <= thresholds[x] && b_on){
 		            //std::cout<<x+1<<" "<<y+1<<" "<<hist->GetBinContent(x+1,y+1)<<" b_on \n";
 
 	  X.push_back(hist->GetXaxis()->GetBinCenter(x+1));
@@ -239,9 +271,9 @@ public:
     for(int y = Ny-1; y >= 0; y--){
       bool b_on = false;
       for(int x = Nx-1; x >= 0; x--){
-	if(hist->GetBinContent(x+1,y+1) > 1.)
+	if(hist->GetBinContent(x+1,y+1) > thresholds[x])
 	  b_on = true;
-	if(hist->GetBinContent(x+1,y+1) <= 1. &&
+	if(hist->GetBinContent(x+1,y+1) <= thresholds[x] &&
 	   hist->GetBinContent(x+1,y+1) > 0. && b_on){
 		            //std::cout<<x+1<<" "<<y+1<<" "<<hist->GetBinContent(x+1,y+1)<<" b_on2 \n";
 
@@ -253,7 +285,7 @@ public:
     }
 	
     delete hist;
-    TGraph* gr = new TGraph(X.size(), &X[0], &Y[0]);
+    TGraph* gr = new TGraph(X.size(), X.data(), Y.data());
     return gr;
   }
   
@@ -468,10 +500,10 @@ void PlotLimitJSON(const string& json, bool inclObs = false, PlotType ptype = kT
   // MC vs. MP
   /////////////
   TH2D*   hist_exp_MC = limit_def->Get2DHist_MCvMP("h_exp_MC", kExp);
-  TGraph* gr_exp_MC   = limit_def->Get2DContour_MCvMP(kExp);
-  TGraph* gr_exp_MC_up   = limit_def->Get2DContour_MCvMP(kExpUp);
-  TGraph* gr_exp_MC_dn   = limit_def->Get2DContour_MCvMP(kExpDn);
-  TGraph* gr_exp_MC_obs   = limit_def->Get2DContour_MCvMP(kObs);
+  TGraph* gr_exp_MC   = limit_def->Get2DContour_MCvMP(kExp, ptype, UseRun3);
+  TGraph* gr_exp_MC_up   = limit_def->Get2DContour_MCvMP(kExpUp, ptype, UseRun3);
+  TGraph* gr_exp_MC_dn   = limit_def->Get2DContour_MCvMP(kExpDn, ptype, UseRun3);
+  TGraph* gr_exp_MC_obs   = limit_def->Get2DContour_MCvMP(kObs, ptype, UseRun3);
   
   TCanvas* can_MC = Plot2DHist_MCvMP("can_MC", hist_exp_MC, ptype, UseRun3);
   can_MC->cd();
@@ -523,10 +555,10 @@ void PlotLimitJSON(const string& json, bool inclObs = false, PlotType ptype = kT
  // TH2D*   hist_exp_dM = limit_def->Get2DHist_dMvMP("h_exp_dM", kExp);
   TH2D*   hist_exp_dM = limit_def->Get2DHist_dMvMP("", kObs);
   hist_exp_dM->SetStats(false);
-  TGraph* gr_exp_dM   = limit_def->Get2DContour_dMvMP(kExp);
-  TGraph* gr_exp_dM_up   = limit_def->Get2DContour_dMvMP(kExpUp);
-  TGraph* gr_exp_dM_dn   = limit_def->Get2DContour_dMvMP(kExpDn);
-  TGraph* gr_exp_dM_obs   = limit_def->Get2DContour_dMvMP(kObs);
+  TGraph* gr_exp_dM   = limit_def->Get2DContour_dMvMP(kExp, ptype, UseRun3);
+  TGraph* gr_exp_dM_up   = limit_def->Get2DContour_dMvMP(kExpUp, ptype, UseRun3);
+  TGraph* gr_exp_dM_dn   = limit_def->Get2DContour_dMvMP(kExpDn, ptype, UseRun3);
+  TGraph* gr_exp_dM_obs   = limit_def->Get2DContour_dMvMP(kObs, ptype, UseRun3);
   
   gStyle->SetOptStat(0);
   //gROOT->ForceStyle(); 
@@ -687,6 +719,12 @@ void PlotLimitJSON(const string& json, bool inclObs = false, PlotType ptype = kT
   out->WriteTObject(gr_exp_dM_obs,"gr_obs");
   out->Close();
 
+  string pngfile = outfile;
+  if(pngfile.size() >= 5 && pngfile.compare(pngfile.size()-5, 5, ".root") == 0)
+    pngfile.erase(pngfile.size()-5);
+  pngfile += "_can_dM.png";
+  can_dM->SaveAs(pngfile.c_str());
+
   gApplication->Terminate();
 }
 
@@ -780,6 +818,8 @@ TCanvas* Plot2DHist_MCvMP(const string& name, TH2D* hist, PlotType ptype, bool U
       xsec = g_Xsec->GetXsec_SMS("TSlepSlep", MP, UseRun3);
     if(ptype == kTChiWW)
       xsec = g_Xsec->GetXsec_SMS("TChipmWW",MP, UseRun3);
+    if(ptype == kHN2C1)
+      xsec = g_Xsec->GetXsec_SMS("HinoN2C1", MP, UseRun3);
     if(ptype == kTSlSnu)
       xsec = g_Xsec->GetXsec_SMS("TChipmSlepSnu",MP, UseRun3);
 
@@ -964,24 +1004,24 @@ hist->GetZaxis()->SetTitle("95% CL upper limit [fb]");
 	hist->GetXaxis()->SetRangeUser(100.,500.);
 	hist->GetYaxis()->SetRangeUser(3.,150.);
 //	hist->SetMaximum(5000.);
-  //      hist->SetMinimum(50.);
+       hist->SetMinimum(1.);
   }
   if(ptype == kHN2C1){
 	hist->GetXaxis()->SetRangeUser(100.,300);
         hist->GetYaxis()->SetRangeUser(3.,140.);
   //      hist->SetMaximum(5000.);
-        hist->SetMinimum(10.);
+        hist->SetMinimum(1.);
   }
   if(ptype == kTChiWW){
 	hist->GetXaxis()->SetRangeUser(100.,400.);
         hist->GetYaxis()->SetRangeUser(5.,150.);	 
-	hist->SetMinimum(9.); 
+	hist->SetMinimum(1.); 
   }
   if(ptype == kTSlSnu){
 	 hist->GetXaxis()->SetRangeUser(100.,695.);
         hist->GetYaxis()->SetRangeUser(55.,400.);
 	hist->GetYaxis()->SetTitleOffset(1.23);
-         hist->SetMinimum(5);
+         hist->SetMinimum(1);
   }	
   if(ptype == kTSlSl){
 	 hist->GetXaxis()->SetRangeUser(100.,350.);
