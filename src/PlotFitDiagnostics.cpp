@@ -82,7 +82,7 @@ int main(int argc, char* argv[]) {
 
     YamlConfig cfg = LoadYamlConfig(patternFile);
     auto binLookup = BuildBinLookup(cfg);
-    auto risrNeighborMap = BuildRISRNeighborMap(cfg);
+    auto risrNeighborMap = BuildRISRNeighborMap(allBinNames);
 
     if (patternFile.empty()) { std::cout << "[PlotFitDiagnostics] NEED TO SUPPLY CONFIG FILE FOR RULES\n"; return 1; }
     vector<MergedBinGroup> groups = BuildMergedBinGroupsFromYaml(allBinNames, cfg);

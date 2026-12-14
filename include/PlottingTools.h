@@ -215,7 +215,7 @@ void Plot_Stack(const string& hname,
                 bool isFD_Stack = false,
                 const std::string& groupTitle = "",
                 const std::unordered_map<std::string, const YamlBinPattern*>& binLookup = {},
-                const std::map<std::string, std::set<int>>& risrNeighborMap = {},
+                const RISRNeighborMap& risrNeighborMap = {},
                 const YamlBinPattern* groupPattern = {}
                )
 {
@@ -531,7 +531,7 @@ void PlotMergedStack(const std::string&       mergedName,
                      const YamlBinPattern&    pattern,
                      const std::vector<std::string>& binNames,
                      const std::unordered_map<std::string, const YamlBinPattern*>& binLookup,
-                     const std::map<std::string, std::set<int>>& risrNeighborMap,
+                     const RISRNeighborMap& risrNeighborMap,
                      const YamlBinPattern* groupPattern,
                      double signalBoost = 1.0)
 {

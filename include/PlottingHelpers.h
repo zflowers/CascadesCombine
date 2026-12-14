@@ -15,6 +15,7 @@
 #include <fnmatch.h>
 #include <unordered_set>
 #include <optional>
+#include <tuple>
 
 #include <TFile.h>
 #include <TH1.h>
@@ -1052,23 +1053,21 @@ inline double FindNextERatioBoundary(
 // Build once after LoadYamlConfig, pass into BuildBracketTiers
 // Key: include pattern with R-token replaced by placeholder
 // Value: sorted set of all R integer values seen across all YAML entries sharing that pattern shape
-std::map<std::string, std::set<int>> BuildRISRNeighborMap(const YamlConfig& cfg)
-{
-    std::regex rToken("_R(\\d+)(?=[^\\d]|$)");
-    std::map<std::string, std::set<int>> out;
+using RISRParent      = std::tuple<int, int, int, int, int>;   // needs <tuple>
+using RISRNeighborMap = std::map<RISRParent, std::set<int>>;
 
-    for (const auto& b : cfg.bins) {
-        for (const auto& inc : b.include) {
-            std::smatch m;
-            if (std::regex_search(inc, m, rToken)) {
-                int raw = std::stoi(m[1].str());
-                // Normalize to the same scale as ExtractRISR:
-                // single-digit (R8) -> multiply by 10; two-digit (R85) -> keep as-is
-                int rval = (raw < 10) ? raw * 10 : raw;
-                std::string key = std::regex_replace(inc, rToken, "_R{X}");
-                out[key].insert(rval);
-            }
-        }
+inline RISRParent MakeRISRParent(const BinTokens::BinKey& k)
+{
+    return {k.run, k.lep, k.quality, k.jets, k.ptisr};
+}
+
+RISRNeighborMap BuildRISRNeighborMap(const std::vector<std::string>& allBins)
+{
+    RISRNeighborMap out;
+    for (const auto& bin : allBins) {
+        const auto k = BinTokens::MakeKey(bin);
+        if (k.risr < 999)
+            out[MakeRISRParent(k)].insert(k.risr);
     }
     return out;
 }
@@ -1155,11 +1154,10 @@ struct BracketTierSet {
 /// across the bins, so a single-Run plot won't waste a row on "Run 2".
 inline BracketTierSet BuildBracketTiers(
     const std::vector<std::string>& sortedBins,
-    const std::unordered_map<std::string,
-    const YamlBinPattern*>& binLookup,
-    const std::map<std::string, std::set<int>>& risrNeighborMap,
-    const YamlBinPattern* groupPattern 
-   ){
+    const std::unordered_map<std::string, const YamlBinPattern*>& binLookup,
+    const RISRNeighborMap& risrNeighborMap,
+    const YamlBinPattern* groupPattern)
+{
 
     int n = (int)sortedBins.size();
     if (n == 0) return {};
@@ -1247,7 +1245,7 @@ inline BracketTierSet BuildBracketTiers(
             sp.binLast  = rawSpans[s].binLast;
             if (s == 0)
                 sp.sideLabel = rawSpans[s].hasEratio
-                    ? "#splitline{M_{#perp}}{E_{ratio}}"
+                    ? "#splitline{M_{#perp}}{R_{L J}}"
                     : "M_{#perp}";
  
             std::string mLabel;
@@ -1296,22 +1294,21 @@ inline BracketTierSet BuildBracketTiers(
         } 
         if (!AllSame(spans)) { out.tiers.push_back(spans); out.tierNames.push_back("Mperp"); }
     }
-
     // --- Tier: RISR ---
     {
-        // First pass: collect raw spans with their risr value (same grouping as before)
+        // First pass: collect raw spans with their risr value
         struct RisrSpanRaw { int binFirst; int binLast; int risr; };
         std::vector<RisrSpanRaw> rawRisr;
         {
             int start = 0;
             for (int i = 1; i <= n; ++i) {
                 bool newGroup = (i == n) || !(
-                    keys[i].run    == keys[i-1].run    &&
-                    keys[i].lep    == keys[i-1].lep    &&
+                    keys[i].run     == keys[i-1].run     &&
+                    keys[i].lep     == keys[i-1].lep     &&
                     keys[i].quality == keys[i-1].quality &&
-                    keys[i].jets   == keys[i-1].jets   &&
-                    keys[i].ptisr  == keys[i-1].ptisr  &&
-                    keys[i].risr   == keys[i-1].risr
+                    keys[i].jets    == keys[i-1].jets    &&
+                    keys[i].ptisr   == keys[i-1].ptisr   &&
+                    keys[i].risr    == keys[i-1].risr
                 );
                 if (newGroup) {
                     rawRisr.push_back({start + 1, i, keys[start].risr});
@@ -1319,62 +1316,32 @@ inline BracketTierSet BuildBracketTiers(
                 }
             }
         }
- 
-        // Second pass: build range labels.
-        // Bins are sorted low-RISR -> high-RISR (ascending), so the upper bound
-        // of span[s] is the lower bound of span[s+1]; the last span caps at 1.0.
-        // Pre-compute: for this group's include patterns, what is the next R value
-        // in the global YAML neighbor map?
-        auto FindYamlNextRISR = [&](int maxRisr) -> int {
-            std::regex rToken("_R(\\d+)(?=[^\\d]|$)");
-            
-            // Collect all R values from ALL shape keys that match any include 
-            // pattern of this group (with R token wildcarded)
-            std::set<int> allRvals;
-            
-            for (const auto& inc : groupPattern->include) {
-                std::smatch m;
-                if (std::regex_search(inc, m, rToken)) {
-                    std::string key = std::regex_replace(inc, rToken, "_R{X}");
-                    auto it = risrNeighborMap.find(key);
-                    if (it != risrNeighborMap.end()) {
-                        allRvals.insert(it->second.begin(), it->second.end());
-                    }
-                }
-            }
-            
-            // Find the first value greater than maxRisr
-            auto pos = allRvals.upper_bound(maxRisr);
-            if (pos != allRvals.end())
-                return *pos;
-            
-            return -1; // no successor -> caller uses 1.0
-        }; 
+
+        // Second pass: the upper edge is the next R value that exists
+        // for the same parent category, or 1.0 for the top bin
         std::vector<BracketSpan> spans;
-        for (int s = 0; s < (int)rawRisr.size(); ++s) {
-            int lo = rawRisr[s].risr;
+        for (const auto& raw : rawRisr) {
+            int lo = raw.risr;
             if (lo >= 999) continue;
-        
-            double nextRisr = FindNextRISRBoundary(rawRisr[s].binFirst - 1, keys);
-        
-            double hi;
-            if (nextRisr < 999) {
-                // Neighbor exists within this group's bins
-                hi = nextRisr / 100.0;
-            } else {
-                // No in-group neighbor: ask the YAML map what comes after the max R token
-                int yamlSucc = FindYamlNextRISR(lo);
-                hi = (yamlSucc > 0) ? yamlSucc / 100.0 : 1.0;
+
+            double hi = 1.0;
+            auto it = risrNeighborMap.find(MakeRISRParent(keys[raw.binFirst - 1]));
+            if (it != risrNeighborMap.end()) {
+                auto next = it->second.upper_bound(lo);
+                if (next != it->second.end())
+                    hi = *next / 100.0;
             }
-        
+
             std::ostringstream ss;
             ss << "[" << (lo / 100.0) << "," << hi << "]";
+
             BracketSpan sp;
-            sp.binFirst  = rawRisr[s].binFirst;
-            sp.binLast   = rawRisr[s].binLast;
-            sp.label     = ss.str();
+            sp.binFirst = raw.binFirst;
+            sp.binLast  = raw.binLast;
+            sp.label    = ss.str();
             spans.push_back(sp);
         }
+
         if (!spans.empty())
             spans.front().sideLabel = "R_{ISR}";
         if (!spans.empty() && (spans.size() == 1 || !AllSame(spans))) {
@@ -1512,12 +1479,11 @@ inline BracketTierSet BuildBracketTiers(
 inline void DrawBinAxisBrackets(TPad* pad,
                                 TH1* axisHist,
                                 const std::vector<std::string>& sortedBins,
-                                const std::unordered_map<std::string,
-                                const YamlBinPattern*>& binLookup,
-                                const std::map<std::string, std::set<int>>& risrNeighborMap,
+                                const std::unordered_map<std::string, const YamlBinPattern*>& binLookup,
+                                const RISRNeighborMap& risrNeighborMap,
                                 const YamlBinPattern* groupPattern,
-                                double bottomFrac = 1.0, double tickClearance = -1.0
-)
+                                double bottomFrac = 1.0,
+                                double tickClearance = -1.0)
 {
     if (!pad || !axisHist || sortedBins.empty()) return;
     int n = (int)sortedBins.size();
