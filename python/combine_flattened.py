@@ -39,9 +39,12 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INPUTS = (
     # "runs/run_Cascades_234L_CR_Run2Run3_BFI_data_November21_2026_0911/flattened.json",
     # "runs/run_Cascades_234L_Run2Run3_AllSysts_BFI_TChiWZ_30000_25000_November24_2026_0907/flattened.json",
-    "runs/run_Cascades_234L_Run2_AllSysts_BFI_Bkg_November20_2026_1247/flattened.json",
-    "runs/run_Cascades_234L_Run3_AllSysts_BFI_Bkg_November23_2026_1943/flattened.json",
-    "runs/run_Cascades_234L_Run2Run3_AllSysts_BFI_TChiWZ_November28_2026_0953/flattened.json",
+    # "runs/run_Cascades_234L_Run2_AllSysts_BFI_Bkg_November20_2026_1247/flattened.json",
+    # "runs/run_Cascades_234L_Run3_AllSysts_BFI_Bkg_November23_2026_1943/flattened.json",
+    # "runs/run_Cascades_234L_Run2Run3_AllSysts_BFI_TChiWZ_November28_2026_0953/flattened.json",
+    "runs/run_Cascades_BFI_Run2Run3_v437_AllSyst_bkg_December09_2026_1548/flattened.json",
+    "runs/run_Cascades_234L_Run2Run3_AllSysts_BFI_TChiWZ_50000_45000_December09_2026_1048/flattened.json",
+    "runs/run_Cascades_234L_CR_Run2Run3_BFI_data_v2_December06_2026_1219/flattened.json",
 )
 
 

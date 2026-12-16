@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-run_plotImpacts.py.py
+run_plotImpacts.py
 
 Wrapper around plotImpacts.py that loops over multiple impact JSON files
 and plots a set of predefined nuisance groups for each.
@@ -15,9 +15,9 @@ Outputs are written to:
   <run_dir>/plots/pdfs/impacts/<mass_point>/<group_name>.pdf/.root
 
 Usage:
-  python run_plotImpacts.py.py -j path/to/impacts.json [more impacts.json ...]
-  python run_plotImpacts.py.py -j runs/.../datacards/*/impacts.json --dry-run
-  python run_plotImpacts.py.py -j path/to/impacts.json --only-groups Btag PTISR
+  python run_plotImpacts.py -j path/to/impacts.json [more impacts.json ...]
+  python run_plotImpacts.py -j runs/.../datacards/*/impacts.json --dry-run
+  python run_plotImpacts.py -j path/to/impacts.json --only-groups Btag PTISR
 """
 
 from __future__ import print_function
@@ -49,7 +49,19 @@ SHARED = {
 NUISANCE_GROUPS = [
     {
         "name":       "Btag",
-        "substrings": ["Btag"],
+        "substrings": ["Run_Btag"],
+        "use_all":    False,
+        "overrides":  {},
+    },
+    {
+        "name":       "Btag_HF",
+        "substrings": ["Btag_HF"],
+        "use_all":    False,
+        "overrides":  {},
+    },
+    {
+        "name":       "Btag_LF",
+        "substrings": ["Btag_LF"],
         "use_all":    False,
         "overrides":  {},
     },

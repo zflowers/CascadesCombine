@@ -5,7 +5,12 @@ source "macro/utils.sh"
 dcdir="${1:-datacards_cascades}"
 # Second argument = run_dir (default: runs/latest)
 rundir="${2:-runs/latest}"
-echo "[launchImpacts] Using datacard directory: $dcdir"
+# Third argument = stage: all (default), initial, fits, fitlist, collect
+#   fitlist writes impacts_fit_commands.txt (for condor) instead of running the fits
+stage="${3:-all}"
+want() { [[ "$stage" == "all" || "$stage" == "$1" ]]; }
+echo "[launchImpacts] Using datacard directory: $dcdir (stage: $stage)"
+if want initial; then
 # Run Impacts initial fit for first workspace
 for WS in "${dcdir}"/*/*_workspace.root; do
     WSDIR="$(dirname "$WS")"
@@ -22,6 +27,8 @@ for WS in "${dcdir}"/*/*_workspace.root; do
     popd > /dev/null || exit 1
     break
 done
+fi
+if want fits; then
 # Run Impacts fits for first workspace
 for WS in "${dcdir}"/*/*_workspace.root; do
     WSDIR="$(dirname "$WS")"
@@ -38,6 +45,28 @@ for WS in "${dcdir}"/*/*_workspace.root; do
     popd > /dev/null || exit 1
     break
 done
+fi
+if [[ "$stage" == "fitlist" ]]; then
+# List Impacts fit commands (for condor) for first workspace
+for WS in "${dcdir}"/*/*_workspace.root; do
+    WSDIR="$(dirname "$WS")"
+    WSFILE="$(basename "$WS")"
+    echo "[launchImpacts] Listing Impacts fit commands in $WSDIR for $WSFILE"
+    pushd "$WSDIR" > /dev/null || exit 1
+    combineTool.py \
+      -M Impacts \
+      -d "$WSFILE" \
+      -m "120" \
+      --doFits \
+      --dry-run \
+      "${minimizer_args[@]}" \
+      --robustHesse 1 \
+      | sed -n 's/^\[DRY-RUN\]: //p' > impacts_fit_commands.txt
+    popd > /dev/null || exit 1
+    break
+done
+fi
+if want collect; then
 # Make Impacts results for first workspace
 for WS in "${dcdir}"/*/*_workspace.root; do
     WSDIR="$(dirname "$WS")"
@@ -78,4 +107,5 @@ if python3 $CMSSW_BASE/src/HiggsAnalysis/CombinedLimit/scripts/plotImpacts.py --
         popd > /dev/null || exit 1
         break
     done
+fi
 fi

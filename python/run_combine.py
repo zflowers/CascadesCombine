@@ -1361,14 +1361,33 @@ def main(args, run_info, try_acquire_lock_or_exit, start_time):
             # Impacts
             if make_impacts:
                 # Impacts
-                impacts_cmd = [
-                    "bash",
-                    macro_dir+"/launchImpacts.sh",
-                    output_dir,
-                    run_dir
-                ]
-                print("[run_combine] Running impacts with command:", " ".join(impacts_cmd), flush=True)
-                subprocess.run(impacts_cmd, check=True, stdout=sys.stdout, stderr=sys.stderr)
+                def run_impacts_stage(stage):
+                    cmd = ["bash", macro_dir+"/launchImpacts.sh", output_dir, run_dir, stage]
+                    print("[run_combine] Running impacts with command:", " ".join(cmd), flush=True)
+                    subprocess.run(cmd, check=True, stdout=sys.stdout, stderr=sys.stderr)
+
+                run_impacts_stage("initial")
+                run_impacts_stage("fitlist")
+
+                # Impacts fits only run on the first workspace (same as launchImpacts.sh)
+                fit_ws = sorted(glob.glob(os.path.join(output_dir, "*", "*_workspace.root")))[0]
+                fit_ws_dir = os.path.dirname(fit_ws)
+                fit_cmd = ["python3", "python/submitImpactsFits.py", "--ws-dir", fit_ws_dir]
+                print("[run_combine] Submitting parallel Impacts fits to condor...", flush=True)
+                for attempt in range(args.max_resubmits + 1):
+                    rc = subprocess.run(fit_cmd).returncode
+                    if rc == 0:
+                        break
+                    if rc != 2:
+                        print("[run_combine] Impacts fit submission failed. Aborting.", file=sys.stderr)
+                        sys.exit(1)
+                    wait_for_jobs(work_dirs=[os.path.basename(fit_ws_dir)], condor=output_dir)
+                else:
+                    if subprocess.run(fit_cmd + ["--check-only"]).returncode != 0:
+                        print("[run_combine] Impacts fits still missing after resubmits. Aborting.", file=sys.stderr)
+                        sys.exit(1)
+
+                run_impacts_stage("collect")
 
                 # Collect all impacts.pdf into plots/pdfs/impacts
                 impacts_src_root = output_dir  # datacards dir
