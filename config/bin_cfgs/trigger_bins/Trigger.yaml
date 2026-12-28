@@ -1,0 +1,415 @@
+TriggerBin_Electron2:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    >=2Elec;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Electron2_0B:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Nbjet==0"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    >=2Elec;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Electron2_1B:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Nbjet>1"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    >=2Elec;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Electron2_0SJ:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Njet_S==0"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    >=2Elec;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Electron2_1SJ:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Njet_S>=1"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    >=2Elec;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Electron2_Gold:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    >=2Elec;
+    =0Silver;
+    =0Bronze;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Electron2_Silver:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    >=2Elec;
+    >=1Silver;
+    =0Bronze;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Electron2_Bronze:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    >=2Elec;
+    >=1Bronze;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerBin_Electron1:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||SingleMuontrigger==1||EMutrigger==1||EMuMutrigger==1||DiMuEleLowPTtrigger==1||DiMuEleHighPTtrigger==1;"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =1Elec;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Electron1_0B:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Nbjet==0"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =1Elec;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Electron1_1B:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Nbjet>1"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =1Elec;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Electron1_0SJ:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||SingleMuontrigger==1||EMutrigger==1||EMuMutrigger==1||DiMuEleLowPTtrigger==1||DiMuEleHighPTtrigger==1;Njet_S==0"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =1Elec;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Electron1_1SJ:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||SingleMuontrigger==1||EMutrigger==1||EMuMutrigger==1||DiMuEleLowPTtrigger==1||DiMuEleHighPTtrigger==1;Njet_S>=1"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =1Elec;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Electron1_Gold:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||SingleMuontrigger==1||EMutrigger==1||EMuMutrigger==1||DiMuEleLowPTtrigger==1||DiMuEleHighPTtrigger==1;"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =1Elec;
+    =0Silver;
+    =0Bronze;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Electron1_Silver:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||SingleMuontrigger==1||EMutrigger==1||EMuMutrigger==1||DiMuEleLowPTtrigger==1||DiMuEleHighPTtrigger==1;"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =1Elec;
+    >=1Silver;
+    =0Bronze;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Electron1_Bronze:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||SingleMuontrigger==1||EMutrigger==1||EMuMutrigger==1||DiMuEleLowPTtrigger==1||DiMuEleHighPTtrigger==1;"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =1Elec;
+    >=1Bronze;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerBin_Electron0:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleMuontrigger==1||DoubleMuontrigger==1||TripleMuonHighPTtrigger==1;"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =0Elec;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Electron0_0B:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Nbjet==0"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =0Elec;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Electron0_1B:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Nbjet>1"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =0Elec;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Electron0_0SJ:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleMuontrigger==1||DoubleMuontrigger==1||TripleMuonHighPTtrigger==1;Njet_S==0"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =0Elec;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Electron0_1SJ:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleMuontrigger==1||DoubleMuontrigger==1||TripleMuonHighPTtrigger==1;Njet_S>=1"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =0Elec;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Electron0_Gold:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleMuontrigger==1||DoubleMuontrigger==1||TripleMuonHighPTtrigger==1;"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =0Elec;
+    =0Silver;
+    =0Bronze;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Electron0_Silver:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleMuontrigger==1||DoubleMuontrigger==1||TripleMuonHighPTtrigger==1;"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =0Elec;
+    >=1Silver;
+    =0Bronze;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Electron0_Bronze:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleMuontrigger==1||DoubleMuontrigger==1||TripleMuonHighPTtrigger==1;"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =0Elec;
+    >=1Bronze;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerBin_Muon2:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleMuontrigger==1||DoubleMuontrigger==1||TripleMuonHighPTtrigger==1;"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    >=2Muon;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Muon2_0B:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Nbjet==0"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    >=2Muon;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Muon2_1B:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Nbjet>1"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    >=2Muon;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Muon2_0SJ:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleMuontrigger==1||DoubleMuontrigger==1||TripleMuonHighPTtrigger==1;Njet_S==0"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    >=2Muon;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Muon2_1SJ:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleMuontrigger==1||DoubleMuontrigger==1||TripleMuonHighPTtrigger==1;Njet_S>=1"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    >=2Muon;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Muon2_Gold:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleMuontrigger==1||DoubleMuontrigger==1||TripleMuonHighPTtrigger==1;"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    >=2Muon;
+    =0Silver;
+    =0Bronze;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Muon2_Silver:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleMuontrigger==1||DoubleMuontrigger==1||TripleMuonHighPTtrigger==1;"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    >=2Muon;
+    >=1Silver;
+    =0Bronze;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Muon2_Bronze:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleMuontrigger==1||DoubleMuontrigger==1||TripleMuonHighPTtrigger==1;"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    >=2Muon;
+    >=1Bronze;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerBin_Muon1:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleMuontrigger==1||SingleElectrontrigger==1||EMutrigger==1||EMuMutrigger==1||DiMuEleLowPTtrigger==1||DiMuEleHighPTtrigger==1;"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =1Muon;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Muon1_0B:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Nbjet==0"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =1Muon;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Muon1_1B:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Nbjet>1"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =1Muon;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Muon1_0SJ:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleMuontrigger==1||SingleElectrontrigger==1||EMutrigger==1||EMuMutrigger==1||DiMuEleLowPTtrigger==1||DiMuEleHighPTtrigger==1;Njet_S==0"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =1Muon;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Muon1_1SJ:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleMuontrigger==1||SingleElectrontrigger==1||EMutrigger==1||EMuMutrigger==1||DiMuEleLowPTtrigger==1||DiMuEleHighPTtrigger==1;Njet_S>=1"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =1Muon;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Muon1_Gold:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleMuontrigger==1||SingleElectrontrigger==1||EMutrigger==1||EMuMutrigger==1||DiMuEleLowPTtrigger==1||DiMuEleHighPTtrigger==1;"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =1Muon;
+    =0Silver;
+    =0Bronze;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Muon1_Silver:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleMuontrigger==1||SingleElectrontrigger==1||EMutrigger==1||EMuMutrigger==1||DiMuEleLowPTtrigger==1||DiMuEleHighPTtrigger==1;"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =1Muon;
+    =0Gold;
+    >=1Silver;
+    =0Bronze;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Muon1_Bronze:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleMuontrigger==1||SingleElectrontrigger==1||EMutrigger==1||EMuMutrigger==1||DiMuEleLowPTtrigger==1||DiMuEleHighPTtrigger==1;"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =1Muon;
+    >=1Bronze;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerBin_Muon0:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =0Muon;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Muon0_0B:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Nbjet==0"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =0Muon;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Muon0_1B:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Nbjet>1"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =0Muon;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Muon0_0SJ:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Njet_S==0"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =0Muon;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Muon0_1SJ:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Njet_S>=1"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =0Muon;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Muon0_Gold:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =0Muon;
+    =0Silver;
+    =0Bronze;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Muon0_Silver:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =0Muon;
+    =0Gold;
+    >=1Silver;
+    =0Bronze;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
+
+TriggerSystBin_Muon0_Bronze:
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;"
+  lep-cuts: |
+    =0OSSF|mass>=3|mass<=3.2;
+    =0Muon;
+    >=1Bronze;
+  predefined-cuts: "Cleaning_LEP;dphiMETV_LEP;"
+  user-cuts: "minMll_minDR_2D_low;HEM_Veto;"

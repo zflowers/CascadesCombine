@@ -1,0 +1,32 @@
+histograms:
+#x_bins: [150.,160.,170.,175.,180.,185.,190.,195.,200.,205.,210.,215.,220.,225.,230.,235.,240.,245.,250.,275.,300.,350.,400.,500.]
+  - name: MET
+    type: "1D"
+    expr: "MET"
+    x_bins: [150.,160.,170.,180.,190.,200.,210.,220.,230.,240.,250.,275.,300.,350.,400.,500.]
+    x_title: "p_{T}^{miss} [GeV]"
+    y_title: "MET trigger #epsilon"
+    cuts: ""
+    lep-cuts: ""
+    predefined-cuts: ""
+    user-cuts: ""
+
+  - name: MET_trigger
+    type: "1D"
+    expr: "MET"
+    x_bins: [150.,160.,170.,180.,190.,200.,210.,220.,230.,240.,250.,275.,300.,350.,400.,500.]
+    x_title: "p_{T}^{miss} [GeV]"
+    cuts: "METORtrigger==1;"
+    lep-cuts: ""
+    predefined-cuts: ""
+    user-cuts: ""
+
+ratios:
+
+  - name: MET_trigger_eff
+    kind: efficiency
+    type: "1D"
+    numerator: MET_trigger
+    denominator: MET
+    bins: []
+    processes: []
