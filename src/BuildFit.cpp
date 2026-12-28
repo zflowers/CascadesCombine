@@ -489,7 +489,7 @@ void BuildFit::AddShapeSystsFromJSON(
     const std::string& signalPoint
 ) {
     constexpr int IDX_SUMW = 1;
-    const std::regex lumiToken(R"(lumi_[0-9]+)");
+    const std::regex lumiToken(R"(^lumi_)");
 
     struct SystYields {
         double nominal = 0.;
@@ -556,6 +556,7 @@ void BuildFit::AddShapeSystsFromJSON(
                                      systKey.find("MuR") != std::string::npos ||
                                      systKey.find("METtrig") != std::string::npos ||
                                      systKey.find("Pile") != std::string::npos ||
+                                     systKey.find("PUJetID") != std::string::npos ||
                                      systKey.find("MuF") != std::string::npos;
                 const bool btag =    systKey.find("Btag") != std::string::npos;
                 const bool sjet = systKey.find("Jes") != std::string::npos ||

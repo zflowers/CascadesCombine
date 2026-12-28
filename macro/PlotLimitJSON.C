@@ -127,7 +127,7 @@ public:
 	if(m_MP[mass] > m_max_MP || m_max_MP < 0)
 	  m_max_MP = m_MP[mass];
 	if(m_MP[mass] < m_min_MP || m_min_MP < 0)
-	  min_MP = MP[mass];
+	  m_min_MP = m_MP[mass];
 	if(m_MC[mass] > m_max_MC || m_max_MC < 0)
 	  m_max_MC = m_MC[mass];
 	if(m_MC[mass] < m_min_MC || m_min_MC < 0)
@@ -553,7 +553,7 @@ void PlotLimitJSON(const string& json, bool inclObs = false, PlotType ptype = kT
   /////////////
   gStyle->SetPalette(kViridis);
  // TH2D*   hist_exp_dM = limit_def->Get2DHist_dMvMP("h_exp_dM", kExp);
-  TH2D*   hist_exp_dM = limit_def->Get2DHist_dMvMP("", kObs);
+  TH2D*   hist_exp_dM = limit_def->Get2DHist_dMvMP("", inclObs ? kObs : kExp);
   hist_exp_dM->SetStats(false);
   TGraph* gr_exp_dM   = limit_def->Get2DContour_dMvMP(kExp, ptype, UseRun3);
   TGraph* gr_exp_dM_up   = limit_def->Get2DContour_dMvMP(kExpUp, ptype, UseRun3);

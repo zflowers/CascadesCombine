@@ -385,19 +385,23 @@ bool mergeJSONsFlattenedWithFileBreakdown(
     // Generate luminosity variations from accumulated file-level nominal yields.
     // The directory, not the filename, identifies the campaign: some reused
     // Summer24 datasets have Summer25 or Summer26 appended to their names.
-    const std::map<std::string, std::pair<std::string, double>> lumiCampaigns = {
-        {"Summer16_102X", {"2016", 0.012}},
-        {"Summer20UL16_106X", {"2016", 0.012}},
-        {"Summer20UL16APV_106X", {"2016", 0.012}},
-        {"Fall17_102X", {"2017", 0.0082}},
-        {"Summer20UL17_106X", {"2017", 0.0082}},
-        {"Autumn18_102X", {"2018", 0.0084}},
-        {"Summer20UL18_106X", {"2018", 0.0084}},
-        {"Summer22_130X", {"2022", 0.016}},
-        {"Summer22EE_130X", {"2022", 0.016}},
-        {"Summer23_130X", {"2023", 0.013}},
-        {"Summer23BPix_130X", {"2023", 0.013}},
-        {"Summer24_130X", {"2024", 0.014}},
+    // Run 2 UL uses the official CMS 5-nuisance correlated uncertainty matrix;
+    // Run 3 uses per-year uncertainties, with Summer25_130X intentionally
+    // omitted as the un-varied anchor.
+    const std::map<std::string, std::vector<std::pair<std::string, double>>> lumiCampaigns = {
+        {"Summer16_102X", {{"lumi_13TeV_2016", 0.010}, {"lumi_13TeV_correlated", 0.006}}},
+        {"Summer20UL16APV_106X", {{"lumi_13TeV_2016", 0.010}, {"lumi_13TeV_correlated", 0.006}}},
+        {"Summer20UL16_106X", {{"lumi_13TeV_2016", 0.010}, {"lumi_13TeV_correlated", 0.006}}},
+        {"Fall17_102X", {{"lumi_13TeV_2017", 0.020}, {"lumi_13TeV_correlated", 0.009}, {"lumi_13TeV_1718", 0.006}}},
+        {"Summer20UL17_106X", {{"lumi_13TeV_2017", 0.020}, {"lumi_13TeV_correlated", 0.009}, {"lumi_13TeV_1718", 0.006}}},
+        {"Autumn18_102X", {{"lumi_13TeV_2018", 0.015}, {"lumi_13TeV_correlated", 0.020}, {"lumi_13TeV_1718", 0.002}}},
+        {"Summer20UL18_106X", {{"lumi_13TeV_2018", 0.015}, {"lumi_13TeV_correlated", 0.020}, {"lumi_13TeV_1718", 0.002}}},
+        {"Summer22_130X", {{"lumi_2022", 0.016}}},
+        {"Summer22EE_130X", {{"lumi_2022", 0.016}}},
+        {"Summer23_130X", {{"lumi_2023", 0.013}}},
+        {"Summer23BPix_130X", {{"lumi_2023", 0.013}}},
+        {"Summer24_130X", {{"lumi_2024", 0.014}}},
+        // Summer25_130X is intentionally omitted as the un-varied anchor.
     };
     std::map<std::string, std::set<std::string>> inputSystNames;
     std::map<std::string, std::set<std::string>> generatedLumiNames;
@@ -432,20 +436,21 @@ bool mergeJSONsFlattenedWithFileBreakdown(
                 const auto campaign = lumiCampaigns.find(directory);
                 if (campaign == lumiCampaigns.end()) continue;
 
-                const std::string systName = "lumi_" + campaign->second.first;
-                if (inputSystNames[groupPair.first].count(systName)) {
-                    std::cerr << "[mergeJSONs] Input already contains reserved systematic "
-                              << systName << " (bin=" << binPair.first
-                              << ", group=" << groupPair.first << ")\n";
-                    return false;
-                }
-                generatedLumiNames[groupPair.first].insert(systName);
-                for (const auto &variation : {std::make_pair("Up", 1. + campaign->second.second),
-                                               std::make_pair("Down", 1. - campaign->second.second)}) {
-                    Triple varied = filePair.second;
-                    varied[1] *= variation.second;
-                    varied[2] *= variation.second * variation.second;
-                    systs[systName][variation.first][filePair.first] = varied;
+                for (const auto &[systName, uncertainty] : campaign->second) {
+                    if (inputSystNames[groupPair.first].count(systName)) {
+                        std::cerr << "[mergeJSONs] Input already contains reserved systematic "
+                                  << systName << " (bin=" << binPair.first
+                                  << ", group=" << groupPair.first << ")\n";
+                        return false;
+                    }
+                    generatedLumiNames[groupPair.first].insert(systName);
+                    for (const auto &variation : {std::make_pair("Up", 1. + uncertainty),
+                                                   std::make_pair("Down", 1. - uncertainty)}) {
+                        Triple varied = filePair.second;
+                        varied[1] *= variation.second;
+                        varied[2] *= variation.second * variation.second;
+                        systs[systName][variation.first][filePair.first] = varied;
+                    }
                 }
             }
         }

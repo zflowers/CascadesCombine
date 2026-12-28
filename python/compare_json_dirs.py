@@ -47,25 +47,25 @@ def compare_dirs_multi_bin(dir1, dir2):
             files1_dict = samples1.get(sample, {})
             files2_dict = samples2.get(sample, {})
 
-        # compute totals
-        arr1 = [0.0]*6
-        for farr in files1_dict.values():
-            for i in range(6):
-                arr1[i] += farr[i]
-        arr1[2] = math.sqrt(arr1[5]) if arr1[5] > 0 else 0.0
-        
-        arr2 = [0.0]*6
-        for farr in files2_dict.values():
-            for i in range(6):
-                arr2[i] += farr[i]
-        arr2[2] = math.sqrt(arr2[5]) if arr2[5] > 0 else 0.0
-        
-        if arr1 != arr2:
-            bin_has_diff = True
-            output_lines = [f"  SAMPLE: {sample}"]
-            output_lines.append(f"    dir1 total: raw={arr1[0]}  weight={arr1[1]}  (files={len(files1_dict)})")
-            output_lines.append(f"    dir2 total: raw={arr2[0]}  weight={arr2[1]}  (files={len(files2_dict)})")
-            sample_outputs.extend(output_lines)
+            # compute totals
+            arr1 = [0.0]*6
+            for farr in files1_dict.values():
+                for i in range(6):
+                    arr1[i] += farr[i]
+            arr1[2] = math.sqrt(arr1[5]) if arr1[5] > 0 else 0.0
+            
+            arr2 = [0.0]*6
+            for farr in files2_dict.values():
+                for i in range(6):
+                    arr2[i] += farr[i]
+            arr2[2] = math.sqrt(arr2[5]) if arr2[5] > 0 else 0.0
+            
+            if arr1 != arr2:
+                bin_has_diff = True
+                output_lines = [f"  SAMPLE: {sample}"]
+                output_lines.append(f"    dir1 total: raw={arr1[0]}  weight={arr1[1]}  (files={len(files1_dict)})")
+                output_lines.append(f"    dir2 total: raw={arr2[0]}  weight={arr2[1]}  (files={len(files2_dict)})")
+                sample_outputs.extend(output_lines)
 
         if bin_has_diff:
             print(f"BIN: {binname}")

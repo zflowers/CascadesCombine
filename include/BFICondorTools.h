@@ -350,6 +350,7 @@ struct SystInfo {
 
 static const std::vector<SystInfo> kDefaultSFSystematics = {
     {"PileUp", "PUweight", "PUweight_up", "PUweight_down"},
+    // v12: {"PUJetID", "PUJetIDSFweight", "PUJetIDSFweight_up", "PUJetIDSFweight_down"},
     {"METtrig", "MetTrigSFweight", "MetTrigSFweight_up", "MetTrigSFweight_down"},
     {"MuF", "MuFweight", "MuFweight_up", "MuFweight_down"},
     {"MuR", "MuRweight", "MuRweight_up", "MuRweight_down"},
@@ -357,6 +358,11 @@ static const std::vector<SystInfo> kDefaultSFSystematics = {
     {"Prefire", "PrefireWeight", "PrefireWeight_up", "PrefireWeight_down"},
     {"BtagHF", "BtagHFSFweight", "BtagHFSFweight_up", "BtagHFSFweight_down"},
     {"BtagLF", "BtagLFSFweight", "BtagLFSFweight_up", "BtagLFSFweight_down"},
+    // v12: replace BtagHF/BtagLF above with correlated + uncorrelated split:
+    // v12: {"BtagHF_corr", "BtagHFSFweight", "BtagHFSFweight_up", "BtagHFSFweight_down"},
+    // v12: {"BtagHF_uncorr", "BtagHFSFweight", "BtagHFSFweight_uncorr_up", "BtagHFSFweight_uncorr_down"},
+    // v12: {"BtagLF_corr", "BtagLFSFweight", "BtagLFSFweight_up", "BtagLFSFweight_down"},
+    // v12: {"BtagLF_uncorr", "BtagLFSFweight", "BtagLFSFweight_uncorr_up", "BtagLFSFweight_uncorr_down"},
     {"tnp_elBLP_over_COL", "elBLP_over_COL_SFweight", "elBLP_over_COL_SFweight_up", "elBLP_over_COL_SFweight_down"},
     {"tnp_elID_over_BLP", "elID_over_BLP_SFweight", "elID_over_BLP_SFweight_up", "elID_over_BLP_SFweight_down"},
     {"tnp_elISO_over_ID", "elISO_over_ID_SFweight", "elISO_over_ID_SFweight_up", "elISO_over_ID_SFweight_down"},
@@ -375,6 +381,12 @@ static const std::vector<SystInfo> kDefaultSFSystematics = {
     {"tnp_muPrompt_ISOID", "muPrompt_ISOID_SFweight", "muPrompt_ISOID_SFweight_up", "muPrompt_ISOID_SFweight_down"},
     {"tnp_muNOT_Prompt_ISOID", "muNOT_Prompt_ISOID_SFweight", "muNOT_Prompt_ISOID_SFweight_up", "muNOT_Prompt_ISOID_SFweight_down"},
     {"tnp_muNOT_ID_nor_ISO", "muNOT_ID_nor_ISO_SFweight", "muNOT_ID_nor_ISO_SFweight_up", "muNOT_ID_nor_ISO_SFweight_down"},
+    // v12: {"tnp_muBLP_over_COL_fs", "muBLP_over_COL_SF_fs_weight", "muBLP_over_COL_SF_fs_weight_up", "muBLP_over_COL_SF_fs_weight_down"},
+    // v12: {"tnp_muID_over_BLP_fs", "muID_over_BLP_SF_fs_weight", "muID_over_BLP_SF_fs_weight_up", "muID_over_BLP_SF_fs_weight_down"},
+    // v12: {"tnp_muISO_over_ID_fs", "muISO_over_ID_SF_fs_weight", "muISO_over_ID_SF_fs_weight_up", "muISO_over_ID_SF_fs_weight_down"},
+    // v12: {"tnp_muPrompt_ISOID_fs", "muPrompt_ISOID_SF_fs_weight", "muPrompt_ISOID_SF_fs_weight_up", "muPrompt_ISOID_SF_fs_weight_down"},
+    // v12: {"tnp_muNOT_Prompt_ISOID_fs", "muNOT_Prompt_ISOID_SF_fs_weight", "muNOT_Prompt_ISOID_SF_fs_weight_up", "muNOT_Prompt_ISOID_SF_fs_weight_down"},
+    // v12: {"tnp_muNOT_ID_nor_ISO_fs", "muNOT_ID_nor_ISO_SF_fs_weight", "muNOT_ID_nor_ISO_SF_fs_weight_up", "muNOT_ID_nor_ISO_SF_fs_weight_down"},
 };
 
 static std::vector<SystInfo> SFSystematicsForYear(const std::vector<SystInfo>& systs, int year)
@@ -382,7 +394,9 @@ static std::vector<SystInfo> SFSystematicsForYear(const std::vector<SystInfo>& s
     std::vector<SystInfo> yearSysts = systs;
     if (year > 0) {
         for (auto& syst : yearSysts) {
-            if (syst.tag == "PileUp" || syst.tag == "BtagHF" || syst.tag == "BtagLF") {
+            if (syst.tag == "PileUp" || syst.tag == "BtagHF" || syst.tag == "BtagLF"
+                // v12: || syst.tag == "PUJetID" || syst.tag == "BtagHF_uncorr" || syst.tag == "BtagLF_uncorr"
+            ) {
                 syst.tag += "_" + std::to_string(year);
             }
         }
@@ -394,6 +408,7 @@ static const std::vector<std::string> kDefaultTreeSystematics = {
     "JesUncer_CMS_scale_j_Total",
     "JerUncertaintySetTotal",
     "METUncer_UnClust",
+    // v12: "METUncer_GenMET", // FastSim-only one-sided GenMET systematic tree
 };
 
 // Combined container so callers can pass a single object
@@ -430,6 +445,8 @@ ROOT::RDF::RNode MultiSystWeights(ROOT::RDF::RNode node,
             double elBLP_over_COL, double elID_over_BLP, double elISO_over_ID, double elPrompt_ISOID, double elNOT_Prompt_ISOID, double elNOT_ID_nor_ISO,
             double elBLP_over_COL_fs, double elID_over_BLP_fs, double elISO_over_ID_fs, double elPrompt_ISOID_fs, double elNOT_Prompt_ISOID_fs, double elNOT_ID_nor_ISO_fs,
             double muBLP_over_COL, double muID_over_BLP, double muISO_over_ID, double muPrompt_ISOID, double muNOT_Prompt_ISOID, double muNOT_ID_nor_ISO,
+            // v12: double muBLP_over_COL_fs, double muID_over_BLP_fs, double muISO_over_ID_fs, double muPrompt_ISOID_fs, double muNOT_Prompt_ISOID_fs, double muNOT_ID_nor_ISO_fs,
+            // v12: double puJetID,
             double prefire
           ) {
               const auto nominalFactor = [](double factor) {
@@ -461,6 +478,13 @@ ROOT::RDF::RNode MultiSystWeights(ROOT::RDF::RNode node,
                    * nominalFactor(muPrompt_ISOID)
                    * nominalFactor(muNOT_Prompt_ISOID)
                    * nominalFactor(muNOT_ID_nor_ISO)
+                   // v12: * nominalFactor(muBLP_over_COL_fs)
+                   // v12: * nominalFactor(muID_over_BLP_fs)
+                   // v12: * nominalFactor(muISO_over_ID_fs)
+                   // v12: * nominalFactor(muPrompt_ISOID_fs)
+                   // v12: * nominalFactor(muNOT_Prompt_ISOID_fs)
+                   // v12: * nominalFactor(muNOT_ID_nor_ISO_fs)
+                   // v12: * nominalFactor(puJetID)
                    * nominalFactor(prefire)
                    ;
         },
@@ -470,6 +494,8 @@ ROOT::RDF::RNode MultiSystWeights(ROOT::RDF::RNode node,
           "elBLP_over_COL_SFweight", "elID_over_BLP_SFweight", "elISO_over_ID_SFweight", "elPrompt_ISOID_SFweight", "elNOT_Prompt_ISOID_SFweight", "elNOT_ID_nor_ISO_SFweight",
           "elBLP_over_COL_SF_fs_weight", "elID_over_BLP_SF_fs_weight", "elISO_over_ID_SF_fs_weight", "elPrompt_ISOID_SF_fs_weight", "elNOT_Prompt_ISOID_SF_fs_weight", "elNOT_ID_nor_ISO_SF_fs_weight",
           "muBLP_over_COL_SFweight", "muID_over_BLP_SFweight", "muISO_over_ID_SFweight", "muPrompt_ISOID_SFweight", "muNOT_Prompt_ISOID_SFweight", "muNOT_ID_nor_ISO_SFweight",
+          // v12: "muBLP_over_COL_SF_fs_weight", "muID_over_BLP_SF_fs_weight", "muISO_over_ID_SF_fs_weight", "muPrompt_ISOID_SF_fs_weight", "muNOT_Prompt_ISOID_SF_fs_weight", "muNOT_ID_nor_ISO_SF_fs_weight",
+          // v12: "PUJetIDSFweight",
           "PrefireWeight",
         }
     );
@@ -492,11 +518,11 @@ ROOT::RDF::RNode MultiSystWeights(ROOT::RDF::RNode node,
         std::string colDown = "weight_scaled_" + s.tag + "Down";
 
         auto safeRatio = [](double wnom, double nomVal, double varVal) {
-            const double safeNom = (nomVal == 0.0) ? 1.0 : nomVal;
-            const double safeVar = (varVal == 0.0) ? 1.0 : varVal;
-            double ratio = safeVar / safeNom;
+            if (nomVal == 0.0 || !std::isfinite(nomVal) || !std::isfinite(varVal))
+                return wnom;
+            const double ratio = varVal / nomVal;
             if (!std::isfinite(ratio))
-                ratio = 1.0;
+                return wnom;
             return wnom * ratio;
         };
 

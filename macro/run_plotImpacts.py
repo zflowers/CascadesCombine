@@ -49,7 +49,7 @@ SHARED = {
 NUISANCE_GROUPS = [
     {
         "name":       "Btag",
-        "substrings": ["Run_Btag"],
+        "substrings": ["Btag"],
         "use_all":    False,
         "overrides":  {},
     },

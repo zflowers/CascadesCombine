@@ -42,7 +42,7 @@ if args.toys is None:
     cmd = f"combine -M GoodnessOfFit {args.datacard} --algo=saturated -n {toys_oname} --toys {args.nToys} --seed {args.seed}"
     print("Running toys for test statistic distribution")
     subprocess.run(cmd.split(" "))
-    toys_file = f"higgsCombine{toys_oname}.GoodnessOfFit.mH120.{seed}.root"
+    toys_file = f"higgsCombine{toys_oname}.GoodnessOfFit.mH120.{args.seed}.root"
 else:
     toys_file = args.toys
 

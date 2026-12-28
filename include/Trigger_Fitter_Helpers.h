@@ -536,8 +536,8 @@ TGraphErrors* Get_Bands_Ratio(double x_min, double x_max, TGraphAsymmErrors* /*g
 
     for (int i = 0; i < N; i++) {
         double x       = x_min + x_err * i;
-        double y_upper = (x > b1) ? 1.015 : (a1*(x-b1)*(x-b1) + c1);
-        double y_lower = (x > b2) ? 0.99  : (a2*(x-b2)*(x-b2) + c2);
+        double y_upper = (x > b1) ? c1 : (a1*(x-b1)*(x-b1) + c1);
+        double y_lower = (x > b2) ? c2 : (a2*(x-b2)*(x-b2) + c2);
         double ratio   = (Bkg_Nominal->Eval(x) > 0.)
                          ? Data_Nominal->Eval(x) / Bkg_Nominal->Eval(x) : 1.;
         y_upper *= ratio;
@@ -560,8 +560,8 @@ TGraphErrors* Get_Bands(double x_min, double x_max, TF1* Data_Nominal, int N,
 
     for (int i = 0; i < N; i++) {
         double x       = x_min + x_err * i;
-        double y_upper = (x > b1) ? 1.01 : (a1*(x-b1)*(x-b1) + c1);
-        double y_lower = (x > b2) ? 0.99 : (a2*(x-b2)*(x-b2) + c2);
+        double y_upper = (x > b1) ? c1 : (a1*(x-b1)*(x-b1) + c1);
+        double y_lower = (x > b2) ? c2 : (a2*(x-b2)*(x-b2) + c2);
         y_upper = std::min(1., Data_Nominal->Eval(x) * y_upper);
         y_lower = Data_Nominal->Eval(x) * y_lower;
         double y     = (y_upper + y_lower) / 2.;

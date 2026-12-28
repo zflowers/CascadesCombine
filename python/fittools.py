@@ -44,7 +44,7 @@ def getChisq(df, countThreshold,n_nuisances):
     #chipre['ratio'] = chipre['sqdiff']/chipre['variance_pre']
     chipre['ratio'] = chipre['sqdiff']/chipre['expected_pre']
     chi2pre = chipre['ratio'].sum()
-    chi2preNDF = chi2pre/(float(SelectedBins_pre-n_nuisances))
+    chi2preNDF = chi2pre/(float(SelectedBins_pre))
     pvalue_pre = 1- stats.chi2.cdf(chi2pre,SelectedBins_pre)
     
     #calculate columns for post chisq
@@ -56,7 +56,7 @@ def getChisq(df, countThreshold,n_nuisances):
     #chipost['ratio'] = chipost['sqdiff']/chidf['variance_post']
     chi2post = chipost['ratio'].sum()
     chi2postNDF = chi2post/(float(SelectedBins_post-n_nuisances))
-    pvalue_post = 1- stats.chi2.cdf(chi2post,SelectedBins_post)
+    pvalue_post = 1- stats.chi2.cdf(chi2post,SelectedBins_post-n_nuisances)
     
     print("Chi2  (O-E)^2 / E")
     print('{0: <12}'.format(" "),'{0: <12}'.format("Chisq"), '{0: <12}'.format("Chisq/NDF"), '{0: <12}'.format("P-val"),end='')
@@ -75,8 +75,8 @@ def getMyChisq(df, countThreshold,n_nuisances):
     chidf['variance_post'] = chidf['variance_post'].apply(lambda x:x*x)
     chidf = chidf.loc[ chidf['expected_pre'] > (10e-5) ]
     TotalBins = chidf.shape[0]
-    chipre = chidf.loc[ chidf['expected_pre'] > countThreshold]
-    chipost = chidf.loc[ chidf['expected_post'] > countThreshold]
+    chipre = chidf.loc[ chidf['expected_pre'] > countThreshold].copy()
+    chipost = chidf.loc[ chidf['expected_post'] > countThreshold].copy()
     SelectedBins_pre = chipre.shape[0]
     SelectedBins_post = chipost.shape[0]
     
@@ -86,7 +86,7 @@ def getMyChisq(df, countThreshold,n_nuisances):
     chipre['sqdiff'] = chipre['diff']*chipre['diff']
 	#chipre['ratio'] = chipre['sqdiff']/chipre['variance_pre']
     #chipre['ratio'] = chipre['sqdiff']/chipre['expected_pre']
-    chipre['ratio'] = chipre['sqdiff'] / (chipre['expected_pre'] + df['bprefit_err']**2)
+    chipre['ratio'] = chipre['sqdiff'] / (chipre['expected_pre'] + chipre['variance_pre'])
     chi2pre = chipre['ratio'].sum()
 	#chi2preNDF = chi2pre/(float(SelectedBins_pre-n_nuisances))
     chi2preNDF = chi2pre/(float(SelectedBins_pre))
@@ -99,7 +99,7 @@ def getMyChisq(df, countThreshold,n_nuisances):
 	#chipost['ratio'] = chipost['sqdiff']/(chidf['expected_post'] - chidf['variance_post'] )
 	#chipost['ratio'] = chipost['sqdiff']/chipost['expected_post']
 	#chipost['ratio'] = chipost['sqdiff']/chidf['variance_post']
-    chipost['ratio'] = chipost['sqdiff'] / (chipost['expected_post'] + df['bpostfit_err']**2)
+    chipost['ratio'] = chipost['sqdiff'] / (chipost['expected_post'] + chipost['variance_post'])
     chi2post = chipost['ratio'].sum()
     chi2postNDF = chi2post/(float(SelectedBins_post-n_nuisances))
     pvalue_post = 1- stats.chi2.cdf(chi2post,SelectedBins_post - n_nuisances)
@@ -161,8 +161,7 @@ def getPoissonPull(MUB,NOBS,SIGMAB,FRACERROR, rg, NGENERATED):
 		mu = MUB;
 		if(FRACERROR > 1.0e-4):
 			mu = rg.Gaus(MUB, SIGMAB)  # Choose Poisson mean, mu, from Gaussian with mean and rms of MUB and SIGMAB
-        
-			n = rg.Poisson(mu)         # Generate Poisson distributed random number, n, based on Poisson mean of mu  
+		n = rg.Poisson(mu)         # Generate Poisson distributed random number, n, based on Poisson mean of mu  
 		if(n >= NOBS):
 			nuppertail =nuppertail+1;       # Count toys with n exceeding or equal to the observed counts
 		if(n <= NOBS):
@@ -272,13 +271,14 @@ def getPlots(df,tfile,tag,DO_POISSON):
 	
 def doGaussCounts(sigmaCuts, res):
 	NTRIALS = 100
-	ensembledf = pd.DataFrame(columns = ['Trial_Num', 'Sigma Cut', 'Average True Counts '+str(NTRIALS)+' Trials'])
+	rows = []
 	for trial in range(0,NTRIALS):
 		gaus = np.random.normal(0, 1.0, size=res.shape[0])
 		gaus = np.absolute(gaus)
 		#print(trial,gaus)
 		for cut in sigmaCuts:
-			ensembledf = ensembledf.append({'Trial_Num' : trial, 'Sigma Cut' : cut, 'Average True Counts '+str(NTRIALS)+' Trials' : gaus[gaus >cut].size }, ignore_index = True)
+			rows.append({'Trial_Num' : trial, 'Sigma Cut' : cut, 'Average True Counts '+str(NTRIALS)+' Trials' : gaus[gaus >cut].size })
+	ensembledf = pd.DataFrame(rows, columns = ['Trial_Num', 'Sigma Cut', 'Average True Counts '+str(NTRIALS)+' Trials'])
 			
 	ensembledf = ensembledf.groupby(['Sigma Cut']).mean()
 	ensembledf = ensembledf.reset_index()

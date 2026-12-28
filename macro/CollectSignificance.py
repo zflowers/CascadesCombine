@@ -30,8 +30,8 @@ os.makedirs(output_dir, exist_ok=True)
 output_file = os.path.join(output_dir, f"Significance_{os.path.basename(datacard_dir)}.txt")
 
 with open(output_file, "w") as file:
-    sig = -1
     for subdir in datacard_subdir_list:
+        sig = -1
         pattern = os.path.join(datacard_dir, subdir, "higgsCombine.Test.Significance.mH*.root")
         matches = glob.glob(pattern)
         if not matches:
@@ -39,9 +39,16 @@ with open(output_file, "w") as file:
             continue
         fpath = matches[0]
         f = rt.TFile.Open(fpath)
+        if not f or f.IsZombie():
+            print(f"[WARN] Could not open significance file {fpath}")
+            if f:
+                f.Close()
+            continue
         tree = f.Get("limit")
-        for entry in tree:
-            sig = entry.limit
+        if tree:
+            for entry in tree:
+                sig = entry.limit
+        f.Close()
         line = f"{subdir} {sig}\n"
         print(line, end='')
         file.write(line)

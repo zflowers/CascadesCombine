@@ -317,7 +317,7 @@ int main(int argc, char** argv) {
             // nominal always zero
             fy.nominal = {0.0, 0.0, 0.0};
             // internal SF systematics
-            if (!IsData && !isSignal && runInternalSysts) {
+            if (!IsData && runInternalSysts) {
                 for (const auto &s : sysCfg.sf) {
                     fy.systs[s.tag].up   = {0.0, 0.0, 0.0};
                     fy.systs[s.tag].down = {0.0, 0.0, 0.0};
@@ -336,7 +336,7 @@ int main(int argc, char** argv) {
             // totals set to zero
             auto &tot = totalsByBin[bin][proc_key];
             tot.nominal = {0.0, 0.0, 0.0};
-            if (!IsData && !isSignal && runInternalSysts) {
+            if (!IsData && runInternalSysts) {
                 for (const auto &s : sysCfg.sf) {
                     tot.systs[s.tag].up   = {0.0, 0.0, 0.0};
                     tot.systs[s.tag].down = {0.0, 0.0, 0.0};
@@ -832,7 +832,7 @@ int main(int argc, char** argv) {
                     dp.sumW2 = proc_json_node.Sum<double>("weight_sq_scaled");
             
                     // 3. Book all systematic sums
-                    if (treeSystTag.empty() && !IsData && !isSignal && runInternalSysts) {
+                    if (treeSystTag.empty() && !IsData && runInternalSysts) {
                         for (const auto &s : sysCfg.sf) {
                             DeferredSyst ds;
                             std::string colUp   = "weight_scaled_" + s.tag + "Up";
@@ -874,7 +874,7 @@ int main(int argc, char** argv) {
                 FileYields fy;
                 fy.nominal = { (double)n_entries, sW, err };
 
-                if (treeSystTag.empty() && !IsData && !isSignal && runInternalSysts) {
+                if (treeSystTag.empty() && !IsData && runInternalSysts) {
                     for (const auto &s : sysCfg.sf) {
                         auto &ds = dp.systs[s.tag];
 

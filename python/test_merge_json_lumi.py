@@ -33,21 +33,35 @@ class MergeLumiTest(unittest.TestCase):
             self.assertAlmostEqual(value, reference)
 
     def test_years_eras_and_data(self):
+        run2_2016 = {
+            "lumi_13TeV_2016": 0.010,
+            "lumi_13TeV_correlated": 0.006,
+        }
+        run2_2017 = {
+            "lumi_13TeV_2017": 0.020,
+            "lumi_13TeV_correlated": 0.009,
+            "lumi_13TeV_1718": 0.006,
+        }
+        run2_2018 = {
+            "lumi_13TeV_2018": 0.015,
+            "lumi_13TeV_correlated": 0.020,
+            "lumi_13TeV_1718": 0.002,
+        }
         campaigns = {
-            "Summer16_102X": ("2016", 0.012),
-            "Summer20UL16_106X": ("2016", 0.012),
-            "Summer20UL16APV_106X_SMS": ("2016", 0.012),
-            "Fall17_102X": ("2017", 0.0082),
-            "Summer20UL17_106X": ("2017", 0.0082),
-            "Autumn18_102X": ("2018", 0.0084),
-            "Summer20UL18_106X": ("2018", 0.0084),
-            "Summer22_130X": ("2022", 0.016),
-            "Summer22EE_130X": ("2022", 0.016),
-            "Summer23_130X": ("2023", 0.013),
-            "Summer23BPix_130X": ("2023", 0.013),
-            "Summer24_130X": ("2024", 0.014),
-            "Summer25_130X": (None, 0),
-            "Summer26_130X": (None, 0),
+            "Summer16_102X": run2_2016,
+            "Summer20UL16_106X": run2_2016,
+            "Summer20UL16APV_106X_SMS": run2_2016,
+            "Fall17_102X": run2_2017,
+            "Summer20UL17_106X": run2_2017,
+            "Autumn18_102X": run2_2018,
+            "Summer20UL18_106X": run2_2018,
+            "Summer22_130X": {"lumi_2022": 0.016},
+            "Summer22EE_130X": {"lumi_2022": 0.016},
+            "Summer23_130X": {"lumi_2023": 0.013},
+            "Summer23BPix_130X": {"lumi_2023": 0.013},
+            "Summer24_130X": {"lumi_2024": 0.014},
+            "Summer25_130X": {},
+            "Summer26_130X": {},
         }
         bins = {}
         for campaign in campaigns:
@@ -67,21 +81,108 @@ class MergeLumiTest(unittest.TestCase):
         root, result = self.run_merge([bins], per_file=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         breakdown = json.loads((root / "merged_files.json").read_text())
-        for campaign, (year, uncertainty) in campaigns.items():
+        for campaign, expected_systs in campaigns.items():
             output = json.loads((root / f"merged_{campaign}.json").read_text())
             sample = output[campaign]["test_sample"]
             self.assertTriple(sample["nominal"], [10, 100, 4])
-            if year is None:
+            if not expected_systs:
                 self.assertNotIn("systematics", sample)
                 continue
-            variations = sample["systematics"][f"lumi_{year}"]
-            self.assertTriple(variations["Up"], [10, 100 * (1 + uncertainty), 4 * (1 + uncertainty)])
-            self.assertTriple(variations["Down"], [10, 100 * (1 - uncertainty), 4 * (1 - uncertainty)])
+            self.assertEqual(set(sample["systematics"].keys()), set(expected_systs.keys()))
             file_entry = next(iter(breakdown[campaign]["test_sample"].values()))
-            self.assertEqual(file_entry["systematics"][f"lumi_{year}"], variations)
+            self.assertEqual(set(file_entry["systematics"].keys()), set(expected_systs.keys()))
+            for syst_name, uncertainty in expected_systs.items():
+                variations = sample["systematics"][syst_name]
+                self.assertTriple(variations["Up"], [10, 100 * (1 + uncertainty), 4 * (1 + uncertainty)])
+                self.assertTriple(variations["Down"], [10, 100 * (1 - uncertainty), 4 * (1 - uncertainty)])
+                self.assertEqual(file_entry["systematics"][syst_name], variations)
         for bin_name, sample_name in [("data_path", "test_sample"), ("data_name", "data_obs")]:
             output = json.loads((root / f"merged_{bin_name}.json").read_text())
             self.assertNotIn("systematics", output[bin_name][sample_name])
+
+    def test_run2_correlated_matrix_combination(self):
+        file_16apv = "/ntuples/Summer20UL16APV_106X/sample_Summer20UL16APV_106X.root"
+        file_16 = "/ntuples/Summer20UL16_106X/sample_Summer20UL16_106X.root"
+        file_17 = "/ntuples/Summer20UL17_106X/sample_Summer20UL17_106X.root"
+        file_18 = "/ntuples/Summer20UL18_106X/sample_Summer20UL18_106X.root"
+        inputs = [{"bin": {"test_sample": {"files": {
+            file_16apv: [10, 100, 2],
+            file_16: [20, 200, 3],
+            file_17: [30, 300, 4],
+            file_18: [40, 400, 5],
+        }}}}]
+        root, result = self.run_merge(inputs, per_file=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        sample = json.loads((root / "merged_bin.json").read_text())["bin"]["test_sample"]
+        self.assertTriple(sample["nominal"], [100, 1000, math.sqrt(4 + 9 + 16 + 25)])
+        expected_nuisances = {
+            "lumi_13TeV_2016",
+            "lumi_13TeV_2017",
+            "lumi_13TeV_2018",
+            "lumi_13TeV_correlated",
+            "lumi_13TeV_1718",
+        }
+        self.assertEqual(set(sample["systematics"].keys()), expected_nuisances)
+
+        # Uncorrelated per-year shifts (2016APV + 2016 move together under lumi_13TeV_2016)
+        self.assertTriple(
+            sample["systematics"]["lumi_13TeV_2016"]["Up"],
+            [100, 100 * 1.010 + 200 * 1.010 + 300 + 400,
+             math.sqrt((2 * 1.010) ** 2 + (3 * 1.010) ** 2 + 16 + 25)],
+        )
+        self.assertTriple(
+            sample["systematics"]["lumi_13TeV_2016"]["Down"],
+            [100, 100 * 0.990 + 200 * 0.990 + 300 + 400,
+             math.sqrt((2 * 0.990) ** 2 + (3 * 0.990) ** 2 + 16 + 25)],
+        )
+        self.assertTriple(
+            sample["systematics"]["lumi_13TeV_2017"]["Up"],
+            [100, 100 + 200 + 300 * 1.020 + 400,
+             math.sqrt(4 + 9 + (4 * 1.020) ** 2 + 25)],
+        )
+        self.assertTriple(
+            sample["systematics"]["lumi_13TeV_2018"]["Up"],
+            [100, 100 + 200 + 300 + 400 * 1.015,
+             math.sqrt(4 + 9 + 16 + (5 * 1.015) ** 2)],
+        )
+
+        # Full Run 2 correlated nuisance shifts 2016APV, 2016, 2017, and 2018 simultaneously
+        self.assertTriple(
+            sample["systematics"]["lumi_13TeV_correlated"]["Up"],
+            [100, 100 * 1.006 + 200 * 1.006 + 300 * 1.009 + 400 * 1.020,
+             math.sqrt((2 * 1.006) ** 2 + (3 * 1.006) ** 2 + (4 * 1.009) ** 2 + (5 * 1.020) ** 2)],
+        )
+        self.assertTriple(
+            sample["systematics"]["lumi_13TeV_correlated"]["Down"],
+            [100, 100 * 0.994 + 200 * 0.994 + 300 * 0.991 + 400 * 0.980,
+             math.sqrt((2 * 0.994) ** 2 + (3 * 0.994) ** 2 + (4 * 0.991) ** 2 + (5 * 0.980) ** 2)],
+        )
+
+        # 2017+2018 correlated nuisance shifts 2017 and 2018 while keeping 2016APV/2016 nominal
+        self.assertTriple(
+            sample["systematics"]["lumi_13TeV_1718"]["Up"],
+            [100, 100 + 200 + 300 * 1.006 + 400 * 1.002,
+             math.sqrt(4 + 9 + (4 * 1.006) ** 2 + (5 * 1.002) ** 2)],
+        )
+        self.assertTriple(
+            sample["systematics"]["lumi_13TeV_1718"]["Down"],
+            [100, 100 + 200 + 300 * 0.994 + 400 * 0.998,
+             math.sqrt(4 + 9 + (4 * 0.994) ** 2 + (5 * 0.998) ** 2)],
+        )
+
+        breakdown = json.loads((root / "merged_files.json").read_text())["bin"]["test_sample"]
+        self.assertEqual(
+            set(breakdown[file_16apv]["systematics"].keys()),
+            {"lumi_13TeV_2016", "lumi_13TeV_correlated"},
+        )
+        self.assertEqual(
+            set(breakdown[file_17]["systematics"].keys()),
+            {"lumi_13TeV_2017", "lumi_13TeV_correlated", "lumi_13TeV_1718"},
+        )
+        self.assertEqual(
+            set(breakdown[file_18]["systematics"].keys()),
+            {"lumi_13TeV_2018", "lumi_13TeV_correlated", "lumi_13TeV_1718"},
+        )
 
     def test_mixed_years_and_repeated_file_contributions(self):
         file_2022 = "/ntuples/Summer22EE_130X/a.root"
@@ -122,15 +223,19 @@ class MergeLumiTest(unittest.TestCase):
         self.assertNotIn("systematics", breakdown["bin"]["test_sample"][file_2025])
 
     def test_existing_lumi_systematic_is_rejected(self):
-        inputs = [{"bin": {"test_sample": {"files": {
-            "/ntuples/Summer22_130X/a.root": {
-                "nominal": [1, 2, 1],
-                "systematics": {"lumi_2022": {"Up": [1, 2.1, 1]}},
-            }
-        }}}}]
-        _, result = self.run_merge(inputs)
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("Input already contains reserved systematic lumi_2022", result.stderr)
+        for campaign, syst_name in [
+            ("Summer22_130X", "lumi_2022"),
+            ("Summer20UL17_106X", "lumi_13TeV_correlated"),
+        ]:
+            inputs = [{"bin": {"test_sample": {"files": {
+                f"/ntuples/{campaign}/a.root": {
+                    "nominal": [1, 2, 1],
+                    "systematics": {syst_name: {"Up": [1, 2.1, 1]}},
+                }
+            }}}}]
+            _, result = self.run_merge(inputs)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(f"Input already contains reserved systematic {syst_name}", result.stderr)
 
 
 if __name__ == "__main__":

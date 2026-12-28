@@ -9,10 +9,10 @@ SampleTool::SampleTool(){
   LumiDict["Summer16_102X"] = 16.8+19.5;
   LumiDict["Fall17_102X"] = 41.479680529;
   LumiDict["Autumn18_102X"] = 59.832475339;
-  LumiDict["Summer20UL16APV_106X"] = 19.5;
-  LumiDict["Summer20UL16_106X"] = 16.8;
-  LumiDict["Summer20UL17_106X"] = 42.07;
-  LumiDict["Summer20UL18_106X"] = 59.56;
+  LumiDict["Summer20UL16APV_106X"] = 19.52;
+  LumiDict["Summer20UL16_106X"] = 16.81;
+  LumiDict["Summer20UL17_106X"] = 41.48;
+  LumiDict["Summer20UL18_106X"] = 59.83;
   LumiDict["Summer22_130X"] = 7.99;
   LumiDict["Summer22EE_130X"] = 26.68;
   LumiDict["Summer23_130X"] = 17.96;
@@ -128,27 +128,6 @@ SampleTool::SampleTool(){
     {pathPrefix + "Summer20UL18_106X/TTJets_DiLept_TuneCP5_13TeV-madgraphMLM-pythia8_Summer20UL18_106X.root",1.},
   };
 
-  MasterDict["ttbar_2026"] = {
-    {pathPrefix + "Summer26_130X/TTG-1Jets_TuneCP5_13p6TeV_amcatnloFXFXold-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/TTGG_TuneCP5_13p6TeV_madgraph-madspin-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/TTH-Hto2B-TTto2L2Nu_Par-M-125_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/TTH-Hto2B-TTto4Q_Par-M-125_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/TTH-Hto2B-TTtoLNu2Q_Par-M-125_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/TTH-HtoNon2B_Par-M-125_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/TTLL_Bin-MLL-4to50_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/TTLL_Bin-MLL-50_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/TTLNu-1Jets_TuneCP5_13p6TeV_amcatnloFXFX-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/TTTT_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/TTW-WtoQQ-1Jets_TuneCP5_13p6TeV_amcatnloFXFXold-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/TTWW_TuneCP5_13p6TeV_madgraph-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/TTZ-ZtoQQ-1Jets_TuneCP5_13p6TeV_amcatnloFXFXold-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/TTto2L2Nu-3Jets_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/TTto4Q-3Jets_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/TTtoLminusNu2Q-3Jets_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/TTtoLplusNu2Q-3Jets_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/TZQB-ZtoLL-TtoL-CPV_TuneCP5_13p6TeV_madgraph-pythia8_Summer24_Summer26_130X.root",1.},
-  };
-
   MasterDict["ttbar_2025"] = {
     {pathPrefix + "Summer25_130X/TTG-1Jets_TuneCP5_13p6TeV_amcatnloFXFXold-pythia8_Summer25_130X.root",1.},
     {pathPrefix + "Summer25_130X/TTGG_TuneCP5_13p6TeV_madgraph-madspin-pythia8_Summer25_130X.root",1.},
@@ -167,7 +146,7 @@ SampleTool::SampleTool(){
     {pathPrefix + "Summer25_130X/TTto4Q-3Jets_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
     {pathPrefix + "Summer25_130X/TTtoLminusNu2Q-3Jets_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
     {pathPrefix + "Summer25_130X/TTtoLplusNu2Q-3Jets_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/TZQB-ZtoLL-TtoL-CPV_TuneCP5_13p6TeV_madgraph-pythia8_Summer25_130X.root",1.},
+    //{pathPrefix + "Summer25_130X/TZQB-ZtoLL-TtoL-CPV_TuneCP5_13p6TeV_madgraph-pythia8_Summer25_130X.root",1.},
   };
 
   MasterDict["ttbar_2024"] = {
@@ -188,10 +167,12 @@ SampleTool::SampleTool(){
     {pathPrefix + "Summer24_130X/TTto4Q-3Jets_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
     {pathPrefix + "Summer24_130X/TTtoLminusNu2Q-3Jets_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
     {pathPrefix + "Summer24_130X/TTtoLplusNu2Q-3Jets_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/TZQB-ZtoLL-TtoL-CPV_TuneCP5_13p6TeV_madgraph-pythia8_Summer24_130X.root",1.},
+    //{pathPrefix + "Summer24_130X/TZQB-ZtoLL-TtoL-CPV_TuneCP5_13p6TeV_madgraph-pythia8_Summer24_130X.root",1.},
   };
 
   MasterDict["ttbar_2023BPix"] = {
+    {pathPrefix + "Summer23BPix_130X/TTG-1Jets_PTG-100to200_TuneCP5_13p6TeV_amcatnloFXFXold-pythia8_Summer23BPix_130X.root",1.},
+    {pathPrefix + "Summer23BPix_130X/TTG-1Jets_PTG-10to100_TuneCP5_13p6TeV_amcatnloFXFXold-pythia8_Summer23BPix_130X.root",1.},
     {pathPrefix + "Summer23BPix_130X/TTto2L2Nu-2Jets_TuneCP5_13p6TeV_amcatnloFXFX-pythia8_Summer23BPix_130X.root",1.},
     {pathPrefix + "Summer23BPix_130X/TTtoLminusNu2Q-2Jets_TuneCP5_13p6TeV_amcatnloFXFX-pythia8_Summer23BPix_130X.root",1.},
     {pathPrefix + "Summer23BPix_130X/TTtoLplusNu2Q-2Jets_TuneCP5_13p6TeV_amcatnloFXFX-pythia8_Summer23BPix_130X.root",1.},
@@ -199,7 +180,7 @@ SampleTool::SampleTool(){
     {pathPrefix + "Summer23BPix_130X/TTTT_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer23BPix_130X.root",1.},
     {pathPrefix + "Summer23BPix_130X/TTWW_TuneCP5_13p6TeV_madgraph-madspin-pythia8_Summer23BPix_130X.root",1.},
     {pathPrefix + "Summer23BPix_130X/TTZ-ZtoQQ-1Jets_TuneCP5_13p6TeV_amcatnloFXFX-pythia8_Summer23BPix_130X.root",1.},
-    {pathPrefix + "Summer23BPix_130X/TZQB-ZtoLL-TtoL-CPV_TuneCP5_13p6TeV_madgraph-pythia8_Summer23BPix_130X.root",1.},
+    //{pathPrefix + "Summer23BPix_130X/TZQB-ZtoLL-TtoL-CPV_TuneCP5_13p6TeV_madgraph-pythia8_Summer23BPix_130X.root",1.},
     {pathPrefix + "Summer23BPix_130X/TTLL_MLL-4to50_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer23BPix_130X.root",1.},
     {pathPrefix + "Summer23BPix_130X/TTLL_MLL-50_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer23BPix_130X.root",1.},
     {pathPrefix + "Summer23BPix_130X/TTLNu-1Jets_TuneCP5_13p6TeV_amcatnloFXFX-pythia8_Summer23BPix_130X.root",1.},
@@ -222,7 +203,7 @@ SampleTool::SampleTool(){
     {pathPrefix + "Summer23_130X/TTto4Q_TuneCP5_13p6TeV_powheg-pythia8_Summer23_130X.root",1.},
     {pathPrefix + "Summer23_130X/TTtoLminusNu2Q-2Jets_TuneCP5_13p6TeV_amcatnloFXFX-pythia8_Summer23_130X.root",1.},
     {pathPrefix + "Summer23_130X/TTtoLplusNu2Q-2Jets_TuneCP5_13p6TeV_amcatnloFXFX-pythia8_Summer23_130X.root",1.},
-    {pathPrefix + "Summer23_130X/TZQB-ZtoLL-TtoL-CPV_TuneCP5_13p6TeV_madgraph-pythia8_Summer23_130X.root",1.},
+    //{pathPrefix + "Summer23_130X/TZQB-ZtoLL-TtoL-CPV_TuneCP5_13p6TeV_madgraph-pythia8_Summer23_130X.root",1.},
     {pathPrefix + "Summer23_130X/TTW-WtoQQ-1Jets_TuneCP5_13p6TeV_amcatnloFXFXold-pythia8_Summer23_130X.root",1.},
   };
   MasterDict["ttbar_2022EE"] = {
@@ -237,9 +218,10 @@ SampleTool::SampleTool(){
     {pathPrefix + "Summer22EE_130X/TTWW_TuneCP5_13p6TeV_madgraph-madspin-pythia8_Summer22EE_130X.root",1.},
     {pathPrefix + "Summer22EE_130X/TTZ-ZtoQQ-1Jets_TuneCP5_13p6TeV_amcatnloFXFX-pythia8_Summer22EE_130X.root",1.},
     {pathPrefix + "Summer22EE_130X/TTto2L2Nu-3Jets_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer22EE_130X.root",1.},
+    {pathPrefix + "Summer22EE_130X/TTto4Q_TuneCP5_13p6TeV_powheg-pythia8_Summer22EE_130X.root",1.},
     {pathPrefix + "Summer22EE_130X/TTtoLminusNu2Q-3Jets_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer22EE_130X.root",1.},
     {pathPrefix + "Summer22EE_130X/TTtoLplusNu2Q-3Jets_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer22EE_130X.root",1.},
-    {pathPrefix + "Summer22EE_130X/TZQB-ZtoLL-TtoL-CPV_TuneCP5_13p6TeV_madgraph-pythia8_Summer22EE_130X.root",1.},
+    //{pathPrefix + "Summer22EE_130X/TZQB-ZtoLL-TtoL-CPV_TuneCP5_13p6TeV_madgraph-pythia8_Summer22EE_130X.root",1.},
     {pathPrefix + "Summer22EE_130X/TTW-WtoQQ-1Jets_TuneCP5_13p6TeV_amcatnloFXFXold-pythia8_Summer22EE_130X.root",1.},
   };
   MasterDict["ttbar_2022"] = {
@@ -257,7 +239,7 @@ SampleTool::SampleTool(){
     {pathPrefix + "Summer22_130X/TTtoLminusNu2Q-3Jets_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer22_130X.root",1.},
     {pathPrefix + "Summer22_130X/TTtoLplusNu2Q-3Jets_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer22_130X.root",1.},
     {pathPrefix + "Summer22_130X/TTto2L2Nu-3Jets_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer22_130X.root",1.},
-    {pathPrefix + "Summer22_130X/TZQB-ZtoLL-TtoL-CPV_TuneCP5_13p6TeV_madgraph-pythia8_Summer22_130X.root",1.},
+    //{pathPrefix + "Summer22_130X/TZQB-ZtoLL-TtoL-CPV_TuneCP5_13p6TeV_madgraph-pythia8_Summer22_130X.root",1.},
     {pathPrefix + "Summer22_130X/TTW-WtoQQ-1Jets_TuneCP5_13p6TeV_amcatnloFXFXold-pythia8_Summer22_130X.root",1.},
   };
   MasterDict["ttbar_2018"] = {
@@ -280,8 +262,6 @@ SampleTool::SampleTool(){
     {pathPrefix + "Summer20UL17_106X/tZq_ll_4f_ckm_NLO_TuneCP5_13TeV-amcatnlo-pythia8_Summer20UL17_106X.root",1.},
     {pathPrefix + "Summer20UL17_106X/ttHToNonbb_M125_TuneCP5_13TeV-powheg-pythia8_Summer20UL17_106X.root",1.},
     {pathPrefix + "Summer20UL17_106X/ttHTobb_M125_TuneCP5_13TeV-powheg-pythia8_Summer20UL17_106X.root",1.},
-    {pathPrefix + "Summer20UL17_106X/ttWJets_TuneCP5_13TeV_madgraphMLM_pythia8_Summer20UL17_106X.root",1.},
-    {pathPrefix + "Summer20UL17_106X/ttZJets_TuneCP5_13TeV_madgraphMLM_pythia8_Summer20UL17_106X.root",1.},
     {pathPrefix + "Summer20UL17_106X/TGJets_TuneCP5_13TeV-amcatnlo-madspin-pythia8_Summer20UL17_106X.root",1.},
     {pathPrefix + "Summer20UL17_106X/TTGJets_TuneCP5_13TeV-amcatnloFXFX-madspin-pythia8_Summer20UL17_106X.root",1.},
     {pathPrefix + "Summer20UL17_106X/TTJets_DiLept_TuneCP5_13TeV-madgraphMLM-pythia8_Summer20UL17_106X.root",1.},
@@ -298,8 +278,6 @@ SampleTool::SampleTool(){
     {pathPrefix + "Summer20UL16_106X/tZq_ll_4f_ckm_NLO_TuneCP5_13TeV-amcatnlo-pythia8_Summer20UL16_106X.root",1.},
     {pathPrefix + "Summer20UL16_106X/ttHToNonbb_M125_TuneCP5_13TeV-powheg-pythia8_Summer20UL16_106X.root",1.},
     {pathPrefix + "Summer20UL16_106X/ttHTobb_M125_TuneCP5_13TeV-powheg-pythia8_Summer20UL16_106X.root",1.},
-    {pathPrefix + "Summer20UL16_106X/ttWJets_TuneCP5_13TeV_madgraphMLM_pythia8_Summer20UL16_106X.root",1.},
-    {pathPrefix + "Summer20UL16_106X/ttZJets_TuneCP5_13TeV_madgraphMLM_pythia8_Summer20UL16_106X.root",1.},
     {pathPrefix + "Summer20UL16_106X/TGJets_TuneCP5_13TeV-amcatnlo-madspin-pythia8_Summer20UL16_106X.root",1.},
     {pathPrefix + "Summer20UL16_106X/TTGJets_TuneCP5_13TeV-amcatnloFXFX-madspin-pythia8_Summer20UL16_106X.root",1.},
     {pathPrefix + "Summer20UL16_106X/TTJets_DiLept_TuneCP5_13TeV-madgraphMLM-pythia8_Summer20UL16_106X.root",1.},
@@ -316,8 +294,6 @@ SampleTool::SampleTool(){
     {pathPrefix + "Summer20UL16APV_106X/tZq_ll_4f_ckm_NLO_TuneCP5_13TeV-amcatnlo-pythia8_Summer20UL16APV_106X.root",1.},
     {pathPrefix + "Summer20UL16APV_106X/ttHToNonbb_M125_TuneCP5_13TeV-powheg-pythia8_Summer20UL16APV_106X.root",1.},
     {pathPrefix + "Summer20UL16APV_106X/ttHTobb_M125_TuneCP5_13TeV-powheg-pythia8_Summer20UL16APV_106X.root",1.},
-    {pathPrefix + "Summer20UL16APV_106X/ttWJets_TuneCP5_13TeV_madgraphMLM_pythia8_Summer20UL16APV_106X.root",1.},
-    {pathPrefix + "Summer20UL16APV_106X/ttZJets_TuneCP5_13TeV_madgraphMLM_pythia8_Summer20UL16APV_106X.root",1.},
     {pathPrefix + "Summer20UL16APV_106X/TGJets_TuneCP5_13TeV-amcatnlo-madspin-pythia8_Summer20UL16APV_106X.root",1.},
     {pathPrefix + "Summer20UL16APV_106X/TTGJets_TuneCP5_13TeV-amcatnloFXFX-madspin-pythia8_Summer20UL16APV_106X.root",1.},
     {pathPrefix + "Summer20UL16APV_106X/TTJets_DiLept_TuneCP5_13TeV-madgraphMLM-pythia8_Summer20UL16APV_106X.root",1.},
@@ -334,6 +310,8 @@ SampleTool::SampleTool(){
   MasterDict["ttbar"] = mergeEntriesList(
     MasterDict,
     {
+      "ttbar_2025",
+      "ttbar_2024",
       "ttbar_2023BPix",
       "ttbar_2023",
       "ttbar_2022EE",
@@ -345,45 +323,34 @@ SampleTool::SampleTool(){
     }
   );
 
-  MasterDict["ST_2026"] = {
-    {pathPrefix + "Summer26_130X/TBbarQto2Q-t-channel-4FS_TuneCP5_13p6TeV_powheg-madspin-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/TBbarQtoLNu-t-channel-4FS_TuneCP5_13p6TeV_powheg-madspin-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/TBbartoLNu-s-channel_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/TBbartoLplusNuBbar-s-channel-4FS_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/TbarBtoLNu-s-channel_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/TbarBtoLminusNuB-s-channel-4FS_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/TbarWplusto2L2Nu_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/TbarWplusto4Q_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/TbarWplustoLNu2Q_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-  };
   MasterDict["ST_2025"] = {
     {pathPrefix + "Summer25_130X/TBbarQto2Q-t-channel-4FS_TuneCP5_13p6TeV_powheg-madspin-pythia8_Summer25_130X.root",1.},
     {pathPrefix + "Summer25_130X/TBbarQtoLNu-t-channel-4FS_TuneCP5_13p6TeV_powheg-madspin-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/TBbartoLNu-s-channel_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
     {pathPrefix + "Summer25_130X/TBbartoLplusNuBbar-s-channel-4FS_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/TbarBtoLNu-s-channel_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
     {pathPrefix + "Summer25_130X/TbarBtoLminusNuB-s-channel-4FS_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer25_130X.root",1.},
     {pathPrefix + "Summer25_130X/TbarWplusto2L2Nu_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
     {pathPrefix + "Summer25_130X/TbarWplusto4Q_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
     {pathPrefix + "Summer25_130X/TbarWplustoLNu2Q_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/TWminusto2L2Nu_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/TWminusto4Q_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/TWminustoLNu2Q_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
   };
   MasterDict["ST_2024"] = {
     {pathPrefix + "Summer24_130X/TBbarQto2Q-t-channel-4FS_TuneCP5_13p6TeV_powheg-madspin-pythia8_Summer24_130X.root",1.},
     {pathPrefix + "Summer24_130X/TBbarQtoLNu-t-channel-4FS_TuneCP5_13p6TeV_powheg-madspin-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/TBbartoLNu-s-channel_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
     {pathPrefix + "Summer24_130X/TBbartoLplusNuBbar-s-channel-4FS_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/TbarBtoLNu-s-channel_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
     {pathPrefix + "Summer24_130X/TbarBtoLminusNuB-s-channel-4FS_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer24_130X.root",1.},
     {pathPrefix + "Summer24_130X/TbarWplusto2L2Nu_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
     {pathPrefix + "Summer24_130X/TbarWplusto4Q_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
     {pathPrefix + "Summer24_130X/TbarWplustoLNu2Q_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/TWminusto2L2Nu_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/TWminusto4Q_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/TWminustoLNu2Q_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
   };
   MasterDict["ST_2023BPix"] = {
     {pathPrefix + "Summer23BPix_130X/TBbartoLplusNuBbar-s-channel-4FS_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer23BPix_130X.root",1.},
     {pathPrefix + "Summer23BPix_130X/TQbarto2Q-t-channel_TuneCP5_13p6TeV_powheg-pythia8_Summer23BPix_130X.root",1.},
     {pathPrefix + "Summer23BPix_130X/TQbartoLNu-t-channel_TuneCP5_13p6TeV_powheg-pythia8_Summer23BPix_130X.root",1.},
-    {pathPrefix + "Summer23BPix_130X/TBbarQ_t-channel_4FS_TuneCP5_13p6TeV_powheg-madspin-pythia8_Summer23BPix_130X.root",1.},
-    {pathPrefix + "Summer23BPix_130X/TbarBQ_t-channel_4FS_TuneCP5_13p6TeV_powheg-madspin-pythia8_Summer23BPix_130X.root",1.},
     {pathPrefix + "Summer23BPix_130X/TbarBtoLminusNuB-s-channel-4FS_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer23BPix_130X.root",1.},
     {pathPrefix + "Summer23BPix_130X/TbarQto2Q-t-channel_TuneCP5_13p6TeV_powheg-pythia8_Summer23BPix_130X.root",1.},
     {pathPrefix + "Summer23BPix_130X/TbarQtoLNu-t-channel_TuneCP5_13p6TeV_powheg-pythia8_Summer23BPix_130X.root",1.},
@@ -395,11 +362,9 @@ SampleTool::SampleTool(){
     {pathPrefix + "Summer23BPix_130X/TWminustoLNu2Q_TuneCP5_13p6TeV_powheg-pythia8_Summer23BPix_130X.root",1.},
   };
   MasterDict["ST_2023"] = {
-    {pathPrefix + "Summer23_130X/TBbarQ_t-channel_4FS_TuneCP5_13p6TeV_powheg-madspin-pythia8_Summer23_130X.root",1.},
     {pathPrefix + "Summer23_130X/TBbartoLplusNuBbar-s-channel-4FS_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer23_130X.root",1.},
     {pathPrefix + "Summer23_130X/TQbarto2Q-t-channel_TuneCP5_13p6TeV_powheg-pythia8_Summer23_130X.root",1.},
     {pathPrefix + "Summer23_130X/TQbartoLNu-t-channel_TuneCP5_13p6TeV_powheg-pythia8_Summer23_130X.root",1.},
-    {pathPrefix + "Summer23_130X/TbarBQ_t-channel_4FS_TuneCP5_13p6TeV_powheg-madspin-pythia8_Summer23_130X.root",1.},
     {pathPrefix + "Summer23_130X/TbarBtoLminusNuB-s-channel-4FS_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer23_130X.root",1.},
     {pathPrefix + "Summer23_130X/TbarQto2Q-t-channel_TuneCP5_13p6TeV_powheg-pythia8_Summer23_130X.root",1.},
     {pathPrefix + "Summer23_130X/TbarQtoLNu-t-channel_TuneCP5_13p6TeV_powheg-pythia8_Summer23_130X.root",1.},
@@ -411,14 +376,12 @@ SampleTool::SampleTool(){
     {pathPrefix + "Summer23_130X/TWminustoLNu2Q_TuneCP5_13p6TeV_powheg-pythia8_Summer23_130X.root",1.},
   };
   MasterDict["ST_2022EE"] = {
-    {pathPrefix + "Summer22EE_130X/TBbarQ_t-channel_4FS_TuneCP5_13p6TeV_powheg-madspin-pythia8_Summer22EE_130X.root",1.},
     {pathPrefix + "Summer22EE_130X/TBbartoLplusNuBbar-s-channel-4FS_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer22EE_130X.root",1.},
     {pathPrefix + "Summer22EE_130X/TQbarto2Q-t-channel_TuneCP5_13p6TeV_powheg-pythia8_Summer22EE_130X.root",1.},
     {pathPrefix + "Summer22EE_130X/TQbartoLNu-t-channel_TuneCP5_13p6TeV_powheg-pythia8_Summer22EE_130X.root",1.},
     {pathPrefix + "Summer22EE_130X/TWminusto2L2Nu_TuneCP5_13p6TeV_powheg-pythia8_Summer22EE_130X.root",1.},
     {pathPrefix + "Summer22EE_130X/TWminusto4Q_TuneCP5_13p6TeV_powheg-pythia8_Summer22EE_130X.root",1.},
     {pathPrefix + "Summer22EE_130X/TWminustoLNu2Q_TuneCP5_13p6TeV_powheg-pythia8_Summer22EE_130X.root",1.},
-    {pathPrefix + "Summer22EE_130X/TbarBQ_t-channel_4FS_TuneCP5_13p6TeV_powheg-madspin-pythia8_Summer22EE_130X.root",1.},
     {pathPrefix + "Summer22EE_130X/TbarBtoLminusNuB-s-channel-4FS_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer22EE_130X.root",1.},
     {pathPrefix + "Summer22EE_130X/TbarQto2Q-t-channel_TuneCP5_13p6TeV_powheg-pythia8_Summer22EE_130X.root",1.},
     {pathPrefix + "Summer22EE_130X/TbarQtoLNu-t-channel_TuneCP5_13p6TeV_powheg-pythia8_Summer22EE_130X.root",1.},
@@ -427,11 +390,9 @@ SampleTool::SampleTool(){
     {pathPrefix + "Summer22EE_130X/TbarWplustoLNu2Q_TuneCP5_13p6TeV_powheg-pythia8_Summer22EE_130X.root",1.},
   };
   MasterDict["ST_2022"] = {
-    {pathPrefix + "Summer22_130X/TBbarQ_t-channel_4FS_TuneCP5_13p6TeV_powheg-madspin-pythia8_Summer22_130X.root",1.},
     {pathPrefix + "Summer22_130X/TBbartoLplusNuBbar-s-channel-4FS_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer22_130X.root",1.},
     {pathPrefix + "Summer22_130X/TQbarto2Q-t-channel_TuneCP5_13p6TeV_powheg-pythia8_Summer22_130X.root",1.},
     {pathPrefix + "Summer22_130X/TQbartoLNu-t-channel_TuneCP5_13p6TeV_powheg-pythia8_Summer22_130X.root",1.},
-    {pathPrefix + "Summer22_130X/TbarBQ_t-channel_4FS_TuneCP5_13p6TeV_powheg-madspin-pythia8_Summer22_130X.root",1.},
     {pathPrefix + "Summer22_130X/TbarBtoLminusNuB-s-channel-4FS_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer22_130X.root",1.},
     {pathPrefix + "Summer22_130X/TbarQto2Q-t-channel_TuneCP5_13p6TeV_powheg-pythia8_Summer22_130X.root",1.},
     {pathPrefix + "Summer22_130X/TbarQtoLNu-t-channel_TuneCP5_13p6TeV_powheg-pythia8_Summer22_130X.root",1.},
@@ -474,6 +435,8 @@ SampleTool::SampleTool(){
   MasterDict["ST"] = mergeEntriesList(
     MasterDict,
     {
+      "ST_2025",
+      "ST_2024",
       "ST_2023BPix",
       "ST_2023",
       "ST_2022EE",
@@ -485,103 +448,52 @@ SampleTool::SampleTool(){
     }
   );
 
-  MasterDict["DY_2026"] = {
-    {pathPrefix + "Summer26_130X/DYto2E_Bin-MLL-10to50_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2E_Bin-MLL-50to120_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2E_Bin-MLL-120to200_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2E_Bin-MLL-200to400_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2E_Bin-MLL-400to800_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2E_Bin-MLL-800to1500_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2E_Bin-MLL-1500to2500_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2E_Bin-MLL-2500to4000_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2E_Bin-MLL-4000to6000_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2E_Bin-MLL-6000_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2Mu_Bin-MLL-10to50_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2Mu_Bin-MLL-50to120_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2Mu_Bin-MLL-120to200_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2Mu_Bin-MLL-200to400_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2Mu_Bin-MLL-400to800_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2Mu_Bin-MLL-800to1500_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2Mu_Bin-MLL-1500to2500_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2Mu_Bin-MLL-2500to4000_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2Mu_Bin-MLL-4000to6000_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2Mu_Bin-MLL-6000_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2Tau_Bin-MLL-10to50_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2Tau_Bin-MLL-50to120_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2Tau_Bin-MLL-120to200_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2Tau_Bin-MLL-200to400_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2Tau_Bin-MLL-400to800_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2Tau_Bin-MLL-800to1500_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2Tau_Bin-MLL-1500to2500_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2Tau_Bin-MLL-2500to4000_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2Tau_Bin-MLL-4000to6000_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/DYto2Tau_Bin-MLL-6000_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-  };
-
   MasterDict["DY_2025"] = {
-    {pathPrefix + "Summer25_130X/DYto2E_Bin-MLL-10to50_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2E_Bin-MLL-50to120_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2E_Bin-MLL-120to200_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2E_Bin-MLL-200to400_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2E_Bin-MLL-400to800_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2E_Bin-MLL-800to1500_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2E_Bin-MLL-1500to2500_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2E_Bin-MLL-2500to4000_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2E_Bin-MLL-4000to6000_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2E_Bin-MLL-6000_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2Mu_Bin-MLL-10to50_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2Mu_Bin-MLL-50to120_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2Mu_Bin-MLL-120to200_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2Mu_Bin-MLL-200to400_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2Mu_Bin-MLL-400to800_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2Mu_Bin-MLL-800to1500_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2Mu_Bin-MLL-1500to2500_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2Mu_Bin-MLL-2500to4000_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2Mu_Bin-MLL-4000to6000_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2Mu_Bin-MLL-6000_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2Tau_Bin-MLL-10to50_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2Tau_Bin-MLL-50to120_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2Tau_Bin-MLL-120to200_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2Tau_Bin-MLL-200to400_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2Tau_Bin-MLL-400to800_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2Tau_Bin-MLL-800to1500_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2Tau_Bin-MLL-1500to2500_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2Tau_Bin-MLL-2500to4000_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2Tau_Bin-MLL-4000to6000_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
-    {pathPrefix + "Summer25_130X/DYto2Tau_Bin-MLL-6000_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/DYto2L-4Jets_Bin-HT-100to400-MLL-120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/DYto2L-4Jets_Bin-HT-100to400-MLL-4to50_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/DYto2L-4Jets_Bin-HT-100to400-MLL-50to120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/DYto2L-4Jets_Bin-HT-1500to2500-MLL-120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/DYto2L-4Jets_Bin-HT-1500to2500-MLL-4to50_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/DYto2L-4Jets_Bin-HT-1500to2500-MLL-50to120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/DYto2L-4Jets_Bin-HT-2500-MLL-120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/DYto2L-4Jets_Bin-HT-2500-MLL-4to50_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/DYto2L-4Jets_Bin-HT-2500-MLL-50to120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/DYto2L-4Jets_Bin-HT-400to800-MLL-120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/DYto2L-4Jets_Bin-HT-400to800-MLL-4to50_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/DYto2L-4Jets_Bin-HT-400to800-MLL-50to120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/DYto2L-4Jets_Bin-HT-40to70-MLL-120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/DYto2L-4Jets_Bin-HT-40to70-MLL-4to50_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/DYto2L-4Jets_Bin-HT-40to70-MLL-50to120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/DYto2L-4Jets_Bin-HT-70to100-MLL-120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/DYto2L-4Jets_Bin-HT-70to100-MLL-4to50_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/DYto2L-4Jets_Bin-HT-70to100-MLL-50to120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/DYto2L-4Jets_Bin-HT-800to1500-MLL-120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/DYto2L-4Jets_Bin-HT-800to1500-MLL-4to50_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/DYto2L-4Jets_Bin-HT-800to1500-MLL-50to120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
   };
 
   MasterDict["DY_2024"] = {
-    {pathPrefix + "Summer24_130X/DYto2E_Bin-MLL-10to50_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2E_Bin-MLL-50to120_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2E_Bin-MLL-120to200_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2E_Bin-MLL-200to400_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2E_Bin-MLL-400to800_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2E_Bin-MLL-800to1500_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2E_Bin-MLL-1500to2500_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2E_Bin-MLL-2500to4000_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2E_Bin-MLL-4000to6000_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2E_Bin-MLL-6000_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2Mu_Bin-MLL-10to50_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2Mu_Bin-MLL-50to120_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2Mu_Bin-MLL-120to200_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2Mu_Bin-MLL-200to400_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2Mu_Bin-MLL-400to800_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2Mu_Bin-MLL-800to1500_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2Mu_Bin-MLL-1500to2500_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2Mu_Bin-MLL-2500to4000_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2Mu_Bin-MLL-4000to6000_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2Mu_Bin-MLL-6000_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2Tau_Bin-MLL-10to50_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2Tau_Bin-MLL-50to120_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2Tau_Bin-MLL-120to200_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2Tau_Bin-MLL-200to400_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2Tau_Bin-MLL-400to800_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2Tau_Bin-MLL-800to1500_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2Tau_Bin-MLL-1500to2500_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2Tau_Bin-MLL-2500to4000_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2Tau_Bin-MLL-4000to6000_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/DYto2Tau_Bin-MLL-6000_TuneCP5_13p6TeV_powheg-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/DYto2L-4Jets_Bin-HT-100to400-MLL-120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/DYto2L-4Jets_Bin-HT-100to400-MLL-4to50_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/DYto2L-4Jets_Bin-HT-100to400-MLL-50to120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/DYto2L-4Jets_Bin-HT-1500to2500-MLL-120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/DYto2L-4Jets_Bin-HT-1500to2500-MLL-4to50_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/DYto2L-4Jets_Bin-HT-1500to2500-MLL-50to120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/DYto2L-4Jets_Bin-HT-2500-MLL-120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/DYto2L-4Jets_Bin-HT-2500-MLL-4to50_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/DYto2L-4Jets_Bin-HT-2500-MLL-50to120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/DYto2L-4Jets_Bin-HT-400to800-MLL-120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/DYto2L-4Jets_Bin-HT-400to800-MLL-4to50_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/DYto2L-4Jets_Bin-HT-400to800-MLL-50to120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/DYto2L-4Jets_Bin-HT-40to70-MLL-120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/DYto2L-4Jets_Bin-HT-40to70-MLL-4to50_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/DYto2L-4Jets_Bin-HT-40to70-MLL-50to120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/DYto2L-4Jets_Bin-HT-70to100-MLL-120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/DYto2L-4Jets_Bin-HT-70to100-MLL-4to50_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/DYto2L-4Jets_Bin-HT-70to100-MLL-50to120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/DYto2L-4Jets_Bin-HT-800to1500-MLL-120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/DYto2L-4Jets_Bin-HT-800to1500-MLL-4to50_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/DYto2L-4Jets_Bin-HT-800to1500-MLL-50to120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
   };
 
   MasterDict["DY_2023BPix"] = {
@@ -677,6 +589,10 @@ SampleTool::SampleTool(){
     {pathPrefix + "Summer22_130X/DYto2L-4Jets_MLL-50to120_HT-800to1500_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer22_130X.root",1.},
   };
   MasterDict["DY_2018"] = {
+    {pathPrefix + "Summer20UL18_106X/DYJetsToLL_M-4to50_HT-100to200_TuneCP5_13TeV-madgraphMLM-pythia8_Summer20UL18_106X.root",1.},
+    {pathPrefix + "Summer20UL18_106X/DYJetsToLL_M-4to50_HT-200to400_TuneCP5_13TeV-madgraphMLM-pythia8_Summer20UL18_106X.root",1.},
+    {pathPrefix + "Summer20UL18_106X/DYJetsToLL_M-4to50_HT-400to600_TuneCP5_13TeV-madgraphMLM-pythia8_Summer20UL18_106X.root",1.},
+    {pathPrefix + "Summer20UL18_106X/DYJetsToLL_M-4to50_HT-600toInf_TuneCP5_13TeV-madgraphMLM-pythia8_Summer20UL18_106X.root",1.},
     {pathPrefix + "Summer20UL18_106X/DYJetsToLL_M-50_HT-100to200_TuneCP5_PSweights_13TeV-madgraphMLM-pythia8_Summer20UL18_106X.root",1.},
     {pathPrefix + "Summer20UL18_106X/DYJetsToLL_M-50_HT-1200to2500_TuneCP5_PSweights_13TeV-madgraphMLM-pythia8_Summer20UL18_106X.root",1.},
     {pathPrefix + "Summer20UL18_106X/DYJetsToLL_M-50_HT-200to400_TuneCP5_PSweights_13TeV-madgraphMLM-pythia8_Summer20UL18_106X.root",1.},
@@ -732,6 +648,8 @@ SampleTool::SampleTool(){
   MasterDict["DY"] = mergeEntriesList(
     MasterDict,
     {
+      "DY_2025",
+      "DY_2024",
       "DY_2023BPix",
       "DY_2023",
       "DY_2022EE",
@@ -742,15 +660,6 @@ SampleTool::SampleTool(){
       "DY_2016APV",
     }
   );
-
-  MasterDict["ZInv_2026"] = {
-    {pathPrefix + "Summer26_130X/Zto2Nu-4Jets_Bin-HT-100to200_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/Zto2Nu-4Jets_Bin-HT-200to400_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/Zto2Nu-4Jets_Bin-HT-400to800_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/Zto2Nu-4Jets_Bin-HT-800to1500_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/Zto2Nu-4Jets_Bin-HT-1500to2500_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/Zto2Nu-4Jets_Bin-HT-2500_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_Summer26_130X.root",1.},
-  };
 
   MasterDict["ZInv_2025"] = {
     {pathPrefix + "Summer25_130X/Zto2Nu-4Jets_Bin-HT-100to200_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
@@ -839,25 +748,6 @@ SampleTool::SampleTool(){
     {pathPrefix + "Summer20UL16APV_106X/ZJetsToNuNu_HT-800To1200_TuneCP5_13TeV-madgraphMLM-pythia8_Summer20UL16APV_106X.root",1.},
   };
 
-  MasterDict["DB_2026"] = {
-    {pathPrefix + "Summer26_130X/GluGluH-HTo2Tau_Par-M-125_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/GluGluH-Hto2B_Par-M-125_TuneCP5_13p6TeV_powhegMINLO-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/GluGluH-Hto2G_Par-M-125_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/GluGluH-Hto2Zto4L_Par-M-125_TuneCP5_13p6TeV_powheg-jhugen-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/GluGluH-HtoZG_Par-M-125_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/GluGluHto2Wto2L2Nu_Par-M-125_TuneCP5_13p6TeV_powheg-jhugen-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WWto2L2Nu_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WWto4Q_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WWtoLNu2Q_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WZto2L2Q_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WZto3LNu_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WZtoL3Nu_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WZtoLNu2Q_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/ZZto2L2Nu_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/ZZto2L2Q_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/ZZto2Nu2Q_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/ZZto4L_TuneCP5_13p6TeV_powheg-pythia8_Summer24_Summer26_130X.root",1.},
-  };
   MasterDict["DB_2025"] = {
     {pathPrefix + "Summer25_130X/GluGluH-HTo2Tau_Par-M-125_TuneCP5_13p6TeV_powheg-pythia8_Summer25_130X.root",1.},
     {pathPrefix + "Summer25_130X/GluGluH-Hto2B_Par-M-125_TuneCP5_13p6TeV_powhegMINLO-pythia8_Summer25_130X.root",1.},
@@ -915,24 +805,6 @@ SampleTool::SampleTool(){
     {pathPrefix + "Summer23BPix_130X/GluGluHto2Wto2L2Nu_M-125_TuneCP5_13p6TeV_powheg-jhugen752-pythia8_Summer23BPix_130X.root",1.},
     {pathPrefix + "Summer23BPix_130X/GluGluHto2Zto2L2Q_M-125_TuneCP5_13p6TeV_powheg-jhugenv7520-pythia8_Summer23BPix_130X.root",1.},
     {pathPrefix + "Summer23BPix_130X/GluGluHtoZZto4L_M-125_TuneCP5_13p6TeV_powheg-jhugen-pythia8_Summer23BPix_130X.root",1.},
-  };
-  MasterDict["TB_2026"] = {
-    {pathPrefix + "Summer26_130X/WWG_TuneCP5_13p6TeV_amcatnloFXFX-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WWW-4F_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WWZ_4F_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WZGtoLNuZG_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WZZ-5F_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WminusH-HtoNon2B_Par-M-125_TuneCP5_13p6TeV_amcatnloFXFX-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WminusH-Wto2Q-Hto2B_Par-M-125_TuneCP5_13p6TeV_powhegMINLO-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WminusH-WtoLNu-Hto2B_Par-M-125_TuneCP5_13p6TeV_powhegMINLO-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WplusH-HtoNon2B_Par-M-125_TuneCP5_13p6TeV_amcatnloFXFX-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WplusH-Wto2Q-Hto2B_Par-M-125_TuneCP5_13p6TeV_powhegMINLO-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WplusH-WtoLNu-Hto2B_Par-M-125_TuneCP5_13p6TeV_powhegMINLO-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/ZH-HtoNon2B_Par-M-125_TuneCP5_13p6TeV_amcatnloFXFX-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/ZH-Zto2L-Hto2B_Par-M-125_TuneCP5_13p6TeV_powhegMINLO-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/ZH-Zto2Nu-Hto2B_Par-M-125_TuneCP5_13p6TeV_powhegMINLO-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/ZH-Zto2Q-Hto2B_Par-M-125_TuneCP5_13p6TeV_powhegMINLO-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/ZZZ-5F_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer24_Summer26_130X.root",1.},
   };
   MasterDict["TB_2025"] = {
     {pathPrefix + "Summer25_130X/WWG_TuneCP5_13p6TeV_amcatnloFXFX-pythia8_Summer25_130X.root",1.},
@@ -1023,6 +895,7 @@ SampleTool::SampleTool(){
      {pathPrefix + "Summer22EE_130X/WWto2L2Nu_TuneCP5_13p6TeV_powheg-pythia8_Summer22EE_130X.root",1.},
      {pathPrefix + "Summer22EE_130X/WWto4Q_TuneCP5_13p6TeV_powheg-pythia8_Summer22EE_130X.root",1.},
      {pathPrefix + "Summer22EE_130X/WWtoLNu2Q_TuneCP5_13p6TeV_powheg-pythia8_Summer22EE_130X.root",1.},
+     {pathPrefix + "Summer22EE_130X/WZto2L2Q_TuneCP5_13p6TeV_powheg-pythia8_Summer22EE_130X.root",1.},
      {pathPrefix + "Summer22EE_130X/WZto3LNu_TuneCP5_13p6TeV_powheg-pythia8_Summer22EE_130X.root",1.},
      {pathPrefix + "Summer22EE_130X/WZtoL3Nu_TuneCP5_13p6TeV_powheg-pythia8_Summer22EE_130X.root",1.},
      {pathPrefix + "Summer22EE_130X/WZtoLNu2Q_TuneCP5_13p6TeV_powheg-pythia8_Summer22EE_130X.root",1.},
@@ -1067,7 +940,6 @@ SampleTool::SampleTool(){
   };
   MasterDict["TB_2022"] = {
     {pathPrefix + "Summer22_130X/VH_HtoNonbb_M-125_TuneCP5_13p6TeV_amcatnloFXFX-madspin-pythia8_Summer22_130X.root",1.},
-    {pathPrefix + "Summer22_130X/VHtoGG_M-125_TuneCP5_13p6TeV_amcatnloFXFX-madspin-pythia8_Summer22_130X.root",1.},
     {pathPrefix + "Summer22_130X/WWW_4F_TuneCP5_13p6TeV_amcatnlo-madspin-pythia8_Summer22_130X.root",1.},
     {pathPrefix + "Summer22_130X/WWZ_4F_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer22_130X.root",1.},
     {pathPrefix + "Summer22_130X/WZGtoLNuZG_TuneCP5_13p6TeV_amcatnlo-pythia8_Summer22_130X.root",1.},
@@ -1208,16 +1080,32 @@ SampleTool::SampleTool(){
     {pathPrefix + "Summer20UL16APV_106X/ZZZ_TuneCP5_13TeV-amcatnlo-pythia8_Summer20UL16APV_106X.root",1.},
   };
 
+  MasterDict["QCD_2025"] = {
+    {pathPrefix + "Summer25_130X/QCD-4Jets_Bin-HT-40to70_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/QCD-4Jets_Bin-HT-70to100_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/QCD-4Jets_Bin-HT-100to200_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/QCD-4Jets_Bin-HT-200to400_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/QCD-4Jets_Bin-HT-400to600_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/QCD-4Jets_Bin-HT-600to800_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/QCD-4Jets_Bin-HT-800to1000_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/QCD-4Jets_Bin-HT-1000to1200_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/QCD-4Jets_Bin-HT-1200to1500_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/QCD-4Jets_Bin-HT-1500to2000_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+    {pathPrefix + "Summer25_130X/QCD-4Jets_Bin-HT-2000_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+  };
+
   MasterDict["QCD_2024"] = {
-    {pathPrefix + "Summer24_130X/QCD-4Jets_HT-1000to1200_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer23BPix_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/QCD-4Jets_HT-100to200_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer23BPix_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/QCD-4Jets_HT-1200to1500_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer23BPix_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/QCD-4Jets_HT-1500to2000_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer23BPix_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/QCD-4Jets_HT-2000_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer23BPix_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/QCD-4Jets_HT-200to400_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer23BPix_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/QCD-4Jets_HT-400to600_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer23BPix_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/QCD-4Jets_HT-600to800_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer23BPix_Summer24_130X.root",1.},
-    {pathPrefix + "Summer24_130X/QCD-4Jets_HT-800to1000_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer23BPix_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/QCD-4Jets_Bin-HT-40to70_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/QCD-4Jets_Bin-HT-70to100_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/QCD-4Jets_Bin-HT-100to200_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/QCD-4Jets_Bin-HT-200to400_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/QCD-4Jets_Bin-HT-400to600_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/QCD-4Jets_Bin-HT-600to800_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/QCD-4Jets_Bin-HT-800to1000_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/QCD-4Jets_Bin-HT-1000to1200_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/QCD-4Jets_Bin-HT-1200to1500_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/QCD-4Jets_Bin-HT-1500to2000_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+    {pathPrefix + "Summer24_130X/QCD-4Jets_Bin-HT-2000_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
   };
 
   MasterDict["QCD_2023BPix"] = {
@@ -1307,20 +1195,6 @@ SampleTool::SampleTool(){
     {pathPrefix + "Summer20UL16APV_106X/QCD_HT700to1000_TuneCP5_PSWeights_13TeV-madgraphMLM-pythia8_Summer20UL16APV_106X.root",1.},
   };
 
-  MasterDict["Wjets_2026"] = {
-    {pathPrefix + "Summer26_130X/WtoLNu-4Jets_Bin-HT-40to100-MLNu-0to120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WtoLNu-4Jets_Bin-HT-100to400-MLNu-0to120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WtoLNu-4Jets_Bin-HT-400to800-MLNu-0to120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WtoLNu-4Jets_Bin-HT-800to1500-MLNu-0to120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WtoLNu-4Jets_Bin-HT-1500to2500-MLNu-0to120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WtoLNu-4Jets_Bin-HT-2500-MLNu-0to120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WtoLNu-4Jets_Bin-HT-40to100-MLNu-120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WtoLNu-4Jets_Bin-HT-100to400-MLNu-120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WtoLNu-4Jets_Bin-HT-400to800-MLNu-120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WtoLNu-4Jets_Bin-HT-800to1500-MLNu-120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WtoLNu-4Jets_Bin-HT-1500to2500-MLNu-120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X/WtoLNu-4Jets_Bin-HT-2500-MLNu-120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_Summer26_130X.root",1.},
-  };
   MasterDict["Wjets_2025"] = {
     {pathPrefix + "Summer25_130X/WtoLNu-4Jets_Bin-HT-40to100-MLNu-0to120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
     {pathPrefix + "Summer25_130X/WtoLNu-4Jets_Bin-HT-100to400-MLNu-0to120_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
@@ -1508,6 +1382,68 @@ SampleTool::SampleTool(){
     {pathPrefix + "Summer25_130X_SMS/SMS-TChiWZ_Bin-genHT-50-genMET-80_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
   };
 
+  MasterDict["SMS_TChiWW_2016APV"] = {
+    {pathPrefix + "Summer20UL16APV_106X_SMS/SMS-TChiWW_genHT-50_genMET-80_TuneCP5_13TeV-madgraphMLM-pythia8_Summer20UL16APV_106X.root",1.},
+  };
+  MasterDict["SMS_TChiWW_2016"] = {
+    {pathPrefix + "Summer20UL16_106X_SMS/SMS-TChiWW_genHT-50_genMET-80_TuneCP5_13TeV-madgraphMLM-pythia8_Summer20UL16_106X.root",1.},
+  };
+  MasterDict["SMS_TChiWW_2017"] = {
+    {pathPrefix + "Summer20UL17_106X_SMS/SMS-TChiWW_genHT-50_genMET-80_TuneCP5_13TeV-madgraphMLM-pythia8_Summer20UL17_106X.root",1.},
+  };
+  MasterDict["SMS_TChiWW_2018"] = {
+    {pathPrefix + "Summer20UL18_106X_SMS/SMS-TChiWW_genHT-50_genMET-80_TuneCP5_13TeV-madgraphMLM-pythia8_Summer20UL18_106X.root",1.},
+  };
+  MasterDict["SMS_TChiWW_2022"] = {
+    {pathPrefix + "Summer22_130X_SMS/SMS-TChiWW_genHT-50_genMET-80_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer22_130X.root",1.},
+  };
+  MasterDict["SMS_TChiWW_2022EE"] = {
+    {pathPrefix + "Summer22EE_130X_SMS/SMS-TChiWW_genHT-50_genMET-80_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer22EE_130X.root",1.},
+  };
+  MasterDict["SMS_TChiWW_2023"] = {
+    {pathPrefix + "Summer23_130X_SMS/SMS-TChiWW_Bin-genHT-50-genMET-80_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer23_130X.root",1.},
+  };
+  MasterDict["SMS_TChiWW_2023BPix"] = {
+    {pathPrefix + "Summer23BPix_130X_SMS/SMS-TChiWW_Bin-genHT-50-genMET-80_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer23BPix_130X.root",1.},
+  };
+  MasterDict["SMS_TChiWW_2024"] = {
+    {pathPrefix + "Summer24_130X_SMS/SMS-TChiWW_Bin-genHT-50-genMET-80_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",1.},
+  };
+  MasterDict["SMS_TChiWW_2025"] = {
+    {pathPrefix + "Summer25_130X_SMS/SMS-TChiWW_Bin-genHT-50-genMET-80_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",1.},
+  };
+
+  MasterDict["SMS_TSlepSlep_2016APV"] = {
+    {pathPrefix + "Summer20UL16APV_106X_SMS/SMS-TSlepSlep_genHT-50_genMET-80_TuneCP5_13TeV-madgraphMLM-pythia8_Summer20UL16APV_106X.root",2.77},
+  };
+  MasterDict["SMS_TSlepSlep_2016"] = {
+    {pathPrefix + "Summer20UL16_106X_SMS/SMS-TSlepSlep_genHT-50_genMET-80_TuneCP5_13TeV-madgraphMLM-pythia8_Summer20UL16_106X.root",2.77},
+  };
+  MasterDict["SMS_TSlepSlep_2017"] = {
+    {pathPrefix + "Summer20UL17_106X_SMS/SMS-TSlepSlep_genHT-50_genMET-80_TuneCP5_13TeV-madgraphMLM-pythia8_Summer20UL17_106X.root",2.77},
+  };
+  MasterDict["SMS_TSlepSlep_2018"] = {
+    {pathPrefix + "Summer20UL18_106X_SMS/SMS-TSlepSlep_genHT-50_genMET-80_TuneCP5_13TeV-madgraphMLM-pythia8_Summer20UL18_106X.root",2.77},
+  };
+  MasterDict["SMS_TSlepSlep_2022"] = {
+    {pathPrefix + "Summer22_130X_SMS/SMS-TSlepSlep_genHT-50_genMET-80_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer22_130X.root",2.77},
+  };
+  MasterDict["SMS_TSlepSlep_2022EE"] = {
+    {pathPrefix + "Summer22EE_130X_SMS/SMS-TSlepSlep_genHT-50_genMET-80_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer22EE_130X.root",2.77},
+  };
+  MasterDict["SMS_TSlepSlep_2023"] = {
+    {pathPrefix + "Summer23_130X_SMS/SMS-TSlepSlep_Bin-genHT-50-genMET-80_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer23_130X.root",2.77},
+  };
+  MasterDict["SMS_TSlepSlep_2023BPix"] = {
+    {pathPrefix + "Summer23BPix_130X_SMS/SMS-TSlepSlep_Bin-genHT-50-genMET-80_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer23BPix_130X.root",2.77},
+  };
+  MasterDict["SMS_TSlepSlep_2024"] = {
+    {pathPrefix + "Summer24_130X_SMS/SMS-TSlepSlep_Bin-genHT-50-genMET-80_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer24_130X.root",2.77},
+  };
+  MasterDict["SMS_TSlepSlep_2025"] = {
+    {pathPrefix + "Summer25_130X_SMS/SMS-TSlepSlep_Bin-genHT-50-genMET-80_TuneCP5_13p6TeV_madgraphMLM-pythia8_Summer25_130X.root",2.77},
+  };
+
   MasterDict["SMS_TChiWZpreUL_2016"] = {
     //{pathPrefix + "Summer16_102X_SMS/TChiWZ_genHT-160_genMET-80_TuneCUETP8M1_13TeV-madgraphMLM-pythia8_Summer16_102X.root",1.},
     //{pathPrefix + "Summer16_102X_SMS/SMS-TChiWZ_TuneCUETP8M1_13TeV-madgraphMLM-pythia8_Summer16_102X.root",1.},
@@ -1553,46 +1489,6 @@ SampleTool::SampleTool(){
     {pathPrefix + "Summer25_130X_SMS/SMS-TChiWZ_dM-60to90_genHT-160_genMET-80_TuneCP2_13TeV-madgraphMLM-pythia8_Autumn18_Summer25_130X.root",1.},
     //{pathPrefix + "Summer25_130X_SMS/TChiWZ_genHT-160_genMET-80_TuneCP2_13TeV-madgraphMLM-pythia8_Autumn18_Summer25_130X.root",1.},
   };
-  MasterDict["SMS_TChiWZpreUL_2026"] = {
-    //{pathPrefix + "Summer26_130X_SMS/TChiWZ_genHT-160_genMET-80_TuneCP2_13TeV-madgraphMLM-pythia8_Autumn18_Summer26_130X.root",1.},
-    //{pathPrefix + "Summer26_130X_SMS/SMS-TChiWZ_TuneCP2_13TeV-madgraphMLM-pythia8_Autumn18_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X_SMS/SMS-TChiWZ_dM-60to90_genHT-160_genMET-80_TuneCP2_13TeV-madgraphMLM-pythia8_Autumn18_Summer26_130X.root",1.},
-  };
-
-  MasterDict["SMS_TChiWZTEST_2016APV"] = {
-    {pathPrefix + "Summer20UL16APV_106X_SMS/TChiWZ_MNLSP300_MLSP290_EDFilterOR_TuneCP5_13p6TeV-madgraph-pythia8_Summer20UL16APV_106X.root",1.},
-  };
-  MasterDict["SMS_TChiWZTEST_2016"] = {
-    {pathPrefix + "Summer20UL16_106X_SMS/TChiWZ_MNLSP300_MLSP290_EDFilterOR_TuneCP5_13p6TeV-madgraph-pythia8_Summer20UL16_106X.root",1.},
-  };
-  MasterDict["SMS_TChiWZTEST_2017"] = {
-    {pathPrefix + "Summer20UL17_106X_SMS/TChiWZ_MNLSP300_MLSP290_EDFilterOR_TuneCP5_13p6TeV-madgraph-pythia8_Summer20UL17_106X.root",1.},
-  };
-  MasterDict["SMS_TChiWZTEST_2018"] = {
-    {pathPrefix + "Summer20UL18_106X_SMS/TChiWZ_MNLSP300_MLSP290_EDFilterOR_TuneCP5_13p6TeV-madgraph-pythia8_Summer20UL18_106X.root",1.},
-  };
-
-  MasterDict["SMS_TChiWZTEST_2022"] = {
-    {pathPrefix + "Summer22_130X_SMS/TChiWZ_MNLSP300_MLSP290_EDFilterOR_TuneCP5_13p6TeV-madgraph-pythia8_Summer22_130X.root",1.},
-  };
-  MasterDict["SMS_TChiWZTEST_2022EE"] = {
-    {pathPrefix + "Summer22EE_130X_SMS/TChiWZ_MNLSP300_MLSP290_EDFilterOR_TuneCP5_13p6TeV-madgraph-pythia8_Summer22EE_130X.root",1.},
-  };
-  MasterDict["SMS_TChiWZTEST_2023"] = {
-    {pathPrefix + "Summer23_130X_SMS/TChiWZ_MNLSP300_MLSP290_EDFilterOR_TuneCP5_13p6TeV-madgraph-pythia8_Summer23_130X.root",1.},
-  };
-  MasterDict["SMS_TChiWZTEST_2023BPix"] = {
-    {pathPrefix + "Summer23BPix_130X_SMS/TChiWZ_MNLSP300_MLSP290_EDFilterOR_TuneCP5_13p6TeV-madgraph-pythia8_Summer23BPix_130X.root",1.},
-  };
-  MasterDict["SMS_TChiWZTEST_2024"] = {
-    {pathPrefix + "Summer24_130X_SMS/TChiWZ_MNLSP300_MLSP290_EDFilterOR_TuneCP5_13p6TeV-madgraph-pythia8_Summer24_130X.root",1.},
-  };
-  MasterDict["SMS_TChiWZTEST_2025"] = {
-    {pathPrefix + "Summer25_130X_SMS/TChiWZ_MNLSP300_MLSP290_EDFilterOR_TuneCP5_13p6TeV-madgraph-pythia8_Summer25_130X.root",1.},
-  };
-  MasterDict["SMS_TChiWZTEST_2026"] = {
-    {pathPrefix + "Summer26_130X_SMS/TChiWZ_MNLSP300_MLSP290_EDFilterOR_TuneCP5_13p6TeV-madgraph-pythia8_Summer26_130X.root",1.},
-  };
 
   MasterDict["SMS_TSlepSleppreUL_2016"] = {
     {pathPrefix + "Summer16_102X_SMS/SMS-TSlepSlep_genHT-160_genMET-80_TuneCUETP8M1_13TeV-madgraphMLM-pythia8_Summer16_102X.root",2.77},
@@ -1629,10 +1525,6 @@ SampleTool::SampleTool(){
   MasterDict["SMS_TSlepSleppreUL_2025"] = {
     //{pathPrefix + "Summer25_130X_SMS/SMS-TSlepSlep_TuneCP2_13TeV-madgraphMLM-pythia8_Autumn18_Summer25_130X.root",2.77},
     {pathPrefix + "Summer25_130X_SMS/SMS-TSlepSlep_genHT-160_genMET-80_TuneCP2_13TeV-madgraphMLM-pythia8_Autumn18_Summer25_130X.root",2.77},
-  };
-  MasterDict["SMS_TSlepSleppreUL_2026"] = {
-    //{pathPrefix + "Summer26_130X_SMS/SMS-TSlepSlep_TuneCP2_13TeV-madgraphMLM-pythia8_Autumn18_Summer26_130X.root",2.77},
-    {pathPrefix + "Summer26_130X_SMS/SMS-TSlepSlep_genHT-160_genMET-80_TuneCP2_13TeV-madgraphMLM-pythia8_Autumn18_Summer26_130X.root",2.77},
   };
 
   MasterDict["SMS_TChiWWpreUL_2016"] = {
@@ -1680,48 +1572,9 @@ SampleTool::SampleTool(){
     //{pathPrefix + "Summer25_130X_SMS/SMS-TChipmWW_dM-3to50_genHT-160_genMET-80_TuneCP2_13TeV-madgraphMLM-pythia8_Autumn18_Summer25_130X.root",1.},
     {pathPrefix + "Summer25_130X_SMS/SMS-TChipmWW_dM-60to90_genHT-160_genMET-80_TuneCP2_13TeV-madgraphMLM-pythia8_Autumn18_Summer25_130X.root",1.},
   };
-  MasterDict["SMS_TChiWWpreUL_2026"] = {
-    //{pathPrefix + "Summer26_130X_SMS/SMS-TChipmWW_TuneCP2_13TeV-madgraphMLM-pythia8_Autumn18_Summer26_130X.root",1.},
-    //{pathPrefix + "Summer26_130X_SMS/SMS-TChipmWW_dM-3to50_genHT-160_genMET-80_TuneCP2_13TeV-madgraphMLM-pythia8_Autumn18_Summer26_130X.root",1.},
-    {pathPrefix + "Summer26_130X_SMS/SMS-TChipmWW_dM-60to90_genHT-160_genMET-80_TuneCP2_13TeV-madgraphMLM-pythia8_Autumn18_Summer26_130X.root",1.},
-  };
 
   MasterDict["SMS_TChiWZ_Sandwich"] = {
     {pathPrefix + "Summer22_130X_SMS/SMS-TChiWZ_mC1-295_mN2-300_mN1-290_NanoAODv12_JustinPrivateMC_Summer22_130X_SMS_Summer22_130X.root",1.},
-  };
-
-  MasterDict["SMS_TSlepSlep_TEST_2016APV"] = {
-    {pathPrefix + "Summer20UL16APV_106X_SMS/TSlepSlep_MSlep250_MLSP245_TuneCP5_13p6TeV-madgraph-pythia8_Summer20UL16APV_106X.root",1.},
-  };
-  MasterDict["SMS_TSlepSlep_TEST_2016"] = {
-    {pathPrefix + "Summer20UL16_106X_SMS/TSlepSlep_MSlep250_MLSP245_TuneCP5_13p6TeV-madgraph-pythia8_Summer20UL16_106X.root",1.},
-  };
-  MasterDict["SMS_TSlepSlep_TEST_2017"] = {
-    {pathPrefix + "Summer20UL17_106X_SMS/TSlepSlep_MSlep250_MLSP245_TuneCP5_13p6TeV-madgraph-pythia8_Summer20UL17_106X.root",1.},
-  };
-  MasterDict["SMS_TSlepSlep_TEST_2018"] = {
-    {pathPrefix + "Summer20UL18_106X_SMS/TSlepSlep_MSlep250_MLSP245_TuneCP5_13p6TeV-madgraph-pythia8_Summer20UL18_106X.root",1.},
-  };
-  MasterDict["SMS_TSlepSlep_TEST_2022"] = {
-    {pathPrefix + "Summer22_130X_SMS/TSlepSlep_MSlep250_MLSP245_TuneCP5_13p6TeV-madgraph-pythia8_Summer22_130X.root",1.},
-  };
-  MasterDict["SMS_TSlepSlep_TEST_2022EE"] = {
-    {pathPrefix + "Summer22EE_130X_SMS/TSlepSlep_MSlep250_MLSP245_TuneCP5_13p6TeV-madgraph-pythia8_Summer22EE_130X.root",1.},
-  };
-  MasterDict["SMS_TSlepSlep_TEST_2023"] = {
-    {pathPrefix + "Summer23_130X_SMS/TSlepSlep_MSlep250_MLSP245_TuneCP5_13p6TeV-madgraph-pythia8_Summer23_130X.root",1.},
-  };
-  MasterDict["SMS_TSlepSlep_TEST_2023BPix"] = {
-    {pathPrefix + "Summer23BPix_130X_SMS/TSlepSlep_MSlep250_MLSP245_TuneCP5_13p6TeV-madgraph-pythia8_Summer23BPix_130X.root",1.},
-  };
-  MasterDict["SMS_TSlepSlep_TEST_2024"] = {
-    {pathPrefix + "Summer24_130X_SMS/TSlepSlep_MSlep250_MLSP245_TuneCP5_13p6TeV-madgraph-pythia8_Summer24_130X.root",1.},
-  };
-  MasterDict["SMS_TSlepSlep_TEST_2025"] = {
-    {pathPrefix + "Summer25_130X_SMS/TSlepSlep_MSlep250_MLSP245_TuneCP5_13p6TeV-madgraph-pythia8_Summer25_130X.root",1.},
-  };
-  MasterDict["SMS_TSlepSlep_TEST_2026"] = {
-    {pathPrefix + "Summer26_130X_SMS/TSlepSlep_MSlep250_MLSP245_TuneCP5_13p6TeV-madgraph-pythia8_Summer26_130X.root",1.},
   };
 
   MasterDict["SMS_Higgsinos_N2C1_ZToLL_2016APV"] = {
@@ -1906,7 +1759,6 @@ SampleTool::SampleTool(){
   };
 
   MasterDict["Data_DoubleElectron_2016APV"] = {
-    {pathPrefix + "Summer20UL16APV_106X_Data/DoubleEG_Run2016B-ver1_HIPM_UL2016_MiniAODv2_NanoAODv9-v2_Summer20UL16APV_106X_Data_Summer20UL16APV_106X.root",1.},
     {pathPrefix + "Summer20UL16APV_106X_Data/DoubleEG_Run2016B-ver2_HIPM_UL2016_MiniAODv2_NanoAODv9-v3_Summer20UL16APV_106X_Data_Summer20UL16APV_106X.root",1.},
     {pathPrefix + "Summer20UL16APV_106X_Data/DoubleEG_Run2016C-HIPM_UL2016_MiniAODv2_NanoAODv9-v2_Summer20UL16APV_106X_Data_Summer20UL16APV_106X.root",1.},
     {pathPrefix + "Summer20UL16APV_106X_Data/DoubleEG_Run2016D-HIPM_UL2016_MiniAODv2_NanoAODv9-v2_Summer20UL16APV_106X_Data_Summer20UL16APV_106X.root",1.},
@@ -1929,7 +1781,6 @@ SampleTool::SampleTool(){
   };
 
   MasterDict["Data_SingleElectron_2016APV"] = {
-    {pathPrefix + "Summer20UL16APV_106X_Data/SingleElectron_Run2016B-ver1_HIPM_UL2016_MiniAODv2_NanoAODv9-v2_Summer20UL16APV_106X_Data_Summer20UL16APV_106X.root",1.},
     {pathPrefix + "Summer20UL16APV_106X_Data/SingleElectron_Run2016B-ver2_HIPM_UL2016_MiniAODv2_NanoAODv9-v2_Summer20UL16APV_106X_Data_Summer20UL16APV_106X.root",1.},
     {pathPrefix + "Summer20UL16APV_106X_Data/SingleElectron_Run2016C-HIPM_UL2016_MiniAODv2_NanoAODv9-v2_Summer20UL16APV_106X_Data_Summer20UL16APV_106X.root",1.},
     {pathPrefix + "Summer20UL16APV_106X_Data/SingleElectron_Run2016D-HIPM_UL2016_MiniAODv2_NanoAODv9-v2_Summer20UL16APV_106X_Data_Summer20UL16APV_106X.root",1.},
@@ -2024,7 +1875,6 @@ SampleTool::SampleTool(){
   };
 
   MasterDict["Data_MuonEG_2016APV"] = {
-    {pathPrefix + "Summer20UL16APV_106X_Data/MuonEG_Run2016B-ver1_HIPM_UL2016_MiniAODv2_NanoAODv9-v2_Summer20UL16APV_106X_Data_Summer20UL16APV_106X.root",1.},
     {pathPrefix + "Summer20UL16APV_106X_Data/MuonEG_Run2016B-ver2_HIPM_UL2016_MiniAODv2_NanoAODv9-v2_Summer20UL16APV_106X_Data_Summer20UL16APV_106X.root",1.},
     {pathPrefix + "Summer20UL16APV_106X_Data/MuonEG_Run2016C-HIPM_UL2016_MiniAODv2_NanoAODv9-v2_Summer20UL16APV_106X_Data_Summer20UL16APV_106X.root",1.},
     {pathPrefix + "Summer20UL16APV_106X_Data/MuonEG_Run2016D-HIPM_UL2016_MiniAODv2_NanoAODv9-v2_Summer20UL16APV_106X_Data_Summer20UL16APV_106X.root",1.},
@@ -2092,7 +1942,6 @@ SampleTool::SampleTool(){
   };
 
   MasterDict["Data_SingleMuon_2016APV"] = {
-    {pathPrefix + "Summer20UL16APV_106X_Data/SingleMuon_Run2016B-ver1_HIPM_UL2016_MiniAODv2_NanoAODv9-v2_Summer20UL16APV_106X_Data_Summer20UL16APV_106X.root",1.},
     {pathPrefix + "Summer20UL16APV_106X_Data/SingleMuon_Run2016B-ver2_HIPM_UL2016_MiniAODv2_NanoAODv9-v2_Summer20UL16APV_106X_Data_Summer20UL16APV_106X.root",1.},
     {pathPrefix + "Summer20UL16APV_106X_Data/SingleMuon_Run2016C-HIPM_UL2016_MiniAODv2_NanoAODv9-v2_Summer20UL16APV_106X_Data_Summer20UL16APV_106X.root",1.},
     {pathPrefix + "Summer20UL16APV_106X_Data/SingleMuon_Run2016D-HIPM_UL2016_MiniAODv2_NanoAODv9-v2_Summer20UL16APV_106X_Data_Summer20UL16APV_106X.root",1.},
@@ -2175,7 +2024,6 @@ SampleTool::SampleTool(){
   };
 
   MasterDict["Data_DoubleMuon_2016APV"] = {
-    {pathPrefix + "Summer20UL16APV_106X_Data/DoubleMuon_Run2016B-ver1_HIPM_UL2016_MiniAODv2_NanoAODv9-v2_Summer20UL16APV_106X_Data_Summer20UL16APV_106X.root",1.},
     {pathPrefix + "Summer20UL16APV_106X_Data/DoubleMuon_Run2016B-ver2_HIPM_UL2016_MiniAODv2_NanoAODv9-v2_Summer20UL16APV_106X_Data_Summer20UL16APV_106X.root",1.},
     {pathPrefix + "Summer20UL16APV_106X_Data/DoubleMuon_Run2016C-HIPM_UL2016_MiniAODv2_NanoAODv9-v2_Summer20UL16APV_106X_Data_Summer20UL16APV_106X.root",1.},
     {pathPrefix + "Summer20UL16APV_106X_Data/DoubleMuon_Run2016D-HIPM_UL2016_MiniAODv2_NanoAODv9-v2_Summer20UL16APV_106X_Data_Summer20UL16APV_106X.root",1.},
@@ -2203,6 +2051,22 @@ SampleTool::SampleTool(){
     {pathPrefix + "Summer20UL18_106X_Data/DoubleMuon_Run2018C-UL2018_MiniAODv2_NanoAODv9-v1_Summer20UL18_106X_Data_Summer20UL18_106X.root",1.},
     {pathPrefix + "Summer20UL18_106X_Data/DoubleMuon_Run2018D-UL2018_MiniAODv2_NanoAODv9-v2_Summer20UL18_106X_Data_Summer20UL18_106X.root",1.},
   };
+
+  MasterDict["DBTB_2025"] = mergeEntriesList(
+    MasterDict,
+    {
+      "DB_2025",
+      "TB_2025",
+    }
+  );
+
+  MasterDict["DBTB_2024"] = mergeEntriesList(
+    MasterDict,
+    {
+      "DB_2024",
+      "TB_2024",
+    }
+  );
 
   MasterDict["DBTB_2023BPix"] = mergeEntriesList(
     MasterDict,
@@ -2265,13 +2129,6 @@ SampleTool::SampleTool(){
     {
       "DB_2016APV",
       "TB_2016APV",
-    }
-  );
-
-  MasterDict["diboson_2026"] = mergeEntriesList(
-    MasterDict,
-    {
-      "DB_2026",
     }
   );
 
@@ -2342,13 +2199,6 @@ SampleTool::SampleTool(){
     MasterDict,
     {
       "DB_2016APV",
-    }
-  );
-
-  MasterDict["triboson_2026"] = mergeEntriesList(
-    MasterDict,
-    {
-      "TB_2026",
     }
   );
 
@@ -2425,6 +2275,8 @@ SampleTool::SampleTool(){
   MasterDict["DBTB"] = mergeEntriesList(
     MasterDict,
     {
+      "DBTB_2025",
+      "DBTB_2024",
       "DBTB_2023BPix",
       "DBTB_2023",
       "DBTB_2022EE",
@@ -2439,6 +2291,8 @@ SampleTool::SampleTool(){
   MasterDict["QCD"] = mergeEntriesList(
     MasterDict,
     {
+      "QCD_2025",
+      "QCD_2024",
       "QCD_2023BPix",
       "QCD_2023",
       "QCD_2022EE",
@@ -2453,6 +2307,8 @@ SampleTool::SampleTool(){
   MasterDict["ZInv"] = mergeEntriesList(
     MasterDict,
     {
+      "ZInv_2025",
+      "ZInv_2024",
       "ZInv_2023BPix",
       "ZInv_2023",
       "ZInv_2022EE",
@@ -2467,6 +2323,8 @@ SampleTool::SampleTool(){
   MasterDict["Wjets"] = mergeEntriesList(
     MasterDict,
     {
+      "Wjets_2025",
+      "Wjets_2024",
       "Wjets_2023BPix",
       "Wjets_2023",
       "Wjets_2022EE",
@@ -2478,13 +2336,6 @@ SampleTool::SampleTool(){
     }
   );
 
-  MasterDict["top_2026"] = mergeEntriesList(
-    MasterDict,
-    {
-      "ttbar_2026",
-      "ST_2026",
-    }
-  );
   MasterDict["top_2025"] = mergeEntriesList(
     MasterDict,
     {
@@ -2553,6 +2404,24 @@ SampleTool::SampleTool(){
     {
       "ttbar_2016APV",
       "ST_2016APV",
+    }
+  );
+
+  MasterDict["Vfakeleps_2025"] = mergeEntriesList(
+    MasterDict,
+    {
+      "Wjets_2025",
+      "QCD_2025",
+      "ZInv_2025",
+    }
+  );
+
+  MasterDict["Vfakeleps_2024"] = mergeEntriesList(
+    MasterDict,
+    {
+      "Wjets_2024",
+      "QCD_2024",
+      "ZInv_2024",
     }
   );
 
@@ -2628,14 +2497,6 @@ SampleTool::SampleTool(){
     }
   );
 
-  MasterDict["boson_2026"] = mergeEntriesList(
-    MasterDict,
-    {
-      "DY_2026",
-      "ZInv_2026",
-      "Wjets_2026",
-    }
-  );
   MasterDict["boson_2025"] = mergeEntriesList(
     MasterDict,
     {
@@ -2790,6 +2651,8 @@ SampleTool::SampleTool(){
   MasterDict["Vfakeleps_Run3"] = mergeEntriesList(
     MasterDict,
     {
+      "Vfakeleps_2025",
+      "Vfakeleps_2024",
       "Vfakeleps_2023BPix",
       "Vfakeleps_2023",
       "Vfakeleps_2022EE",
@@ -2800,7 +2663,6 @@ SampleTool::SampleTool(){
   MasterDict["DY_Run3"] = mergeEntriesList(
     MasterDict,
     {
-      "DY_2026",
       "DY_2025",
       "DY_2024",
       "DY_2023BPix",
@@ -2813,7 +2675,6 @@ SampleTool::SampleTool(){
   MasterDict["Wjets_Run3"] = mergeEntriesList(
     MasterDict,
     {
-      "Wjets_2026",
       "Wjets_2025",
       "Wjets_2024",
       "Wjets_2023BPix",
@@ -2826,7 +2687,6 @@ SampleTool::SampleTool(){
   MasterDict["top_Run3"] = mergeEntriesList(
     MasterDict,
     {
-      //"top_2026",
       "top_2025",
       "top_2024",
       "top_2023BPix",
@@ -2839,7 +2699,6 @@ SampleTool::SampleTool(){
   MasterDict["boson_Run3"] = mergeEntriesList(
     MasterDict,
     {
-      //"boson_2026",
       "boson_2025",
       "boson_2024",
       "boson_2023BPix",
@@ -2852,7 +2711,6 @@ SampleTool::SampleTool(){
   MasterDict["diboson_Run3"] = mergeEntriesList(
     MasterDict,
     {
-      //"DB_2026",
       "DB_2025",
       "DB_2024",
       "DB_2023BPix",
@@ -2865,7 +2723,6 @@ SampleTool::SampleTool(){
   MasterDict["triboson_Run3"] = mergeEntriesList(
     MasterDict,
     {
-      //"TB_2026",
       "TB_2025",
       "TB_2024",
       "TB_2023BPix",
@@ -2878,7 +2735,6 @@ SampleTool::SampleTool(){
   MasterDict["top"] = mergeEntriesList(
     MasterDict,
     {
-      //"top_2026",
       "top_2025",
       "top_2024",
       "top_2023BPix",
@@ -2895,6 +2751,8 @@ SampleTool::SampleTool(){
   MasterDict["Vfakeleps"] = mergeEntriesList(
     MasterDict,
     {
+      "Vfakeleps_2025",
+      "Vfakeleps_2024",
       "Vfakeleps_2023BPix",
       "Vfakeleps_2023",
       "Vfakeleps_2022EE",
@@ -2909,7 +2767,6 @@ SampleTool::SampleTool(){
   MasterDict["boson"] = mergeEntriesList(
     MasterDict,
     {
-      //"boson_2026",
       "boson_2025",
       "boson_2024",
       "boson_2023BPix",
@@ -2926,7 +2783,6 @@ SampleTool::SampleTool(){
   MasterDict["diboson"] = mergeEntriesList(
     MasterDict,
     {
-      //"DB_2026",
       "DB_2025",
       "DB_2024",
       "DB_2023BPix",
@@ -2943,7 +2799,6 @@ SampleTool::SampleTool(){
   MasterDict["triboson"] = mergeEntriesList(
     MasterDict,
     {
-      //"TB_2026",
       "TB_2025",
       "TB_2024",
       "TB_2023BPix",
@@ -3093,16 +2948,6 @@ SampleTool::SampleTool(){
     }
   );
 
-  MasterDict["bkg_2026"] = mergeEntriesList(
-    MasterDict,
-    {
-      "top_2026",
-      "boson_2026",
-      "DB_2026",
-      "TB_2026",
-    }
-  );
-
   MasterDict["bkg_Run2"] = mergeEntriesList(
     MasterDict,
     {
@@ -3173,6 +3018,7 @@ SampleTool::SampleTool(){
       "Data_2023BPix",
       "Data_2024",
       "Data_2025",
+      "Data_2026",
     }
   );
 
@@ -3315,7 +3161,6 @@ SampleTool::SampleTool(){
       "SMS_TChiWZ_2023BPix",
       "SMS_TChiWZ_2024",
       "SMS_TChiWZ_2025",
-      //"SMS_TChiWZ_2026",
     }
   );
 
@@ -3326,6 +3171,82 @@ SampleTool::SampleTool(){
       "SMS_TChiWZ_2016",
       "SMS_TChiWZ_2017",
       "SMS_TChiWZ_2018",
+    }
+  );
+
+  MasterDict["SMS_TChiWW"] = mergeEntriesList(
+    MasterDict,
+    {
+      "SMS_TChiWW_2016APV",
+      "SMS_TChiWW_2016",
+      "SMS_TChiWW_2017",
+      "SMS_TChiWW_2018",
+      "SMS_TChiWW_2022",
+      "SMS_TChiWW_2022EE",
+      "SMS_TChiWW_2023",
+      "SMS_TChiWW_2023BPix",
+      "SMS_TChiWW_2024",
+      "SMS_TChiWW_2025",
+    }
+  );
+
+  MasterDict["SMS_TChiWW_Run2"] = mergeEntriesList(
+    MasterDict,
+    {
+      "SMS_TChiWW_2016APV",
+      "SMS_TChiWW_2016",
+      "SMS_TChiWW_2017",
+      "SMS_TChiWW_2018",
+    }
+  );
+
+  MasterDict["SMS_TChiWW_Run3"] = mergeEntriesList(
+    MasterDict,
+    {
+      "SMS_TChiWW_2022",
+      "SMS_TChiWW_2022EE",
+      "SMS_TChiWW_2023",
+      "SMS_TChiWW_2023BPix",
+      "SMS_TChiWW_2024",
+      "SMS_TChiWW_2025",
+    }
+  );
+
+  MasterDict["SMS_TSlepSlep"] = mergeEntriesList(
+    MasterDict,
+    {
+      "SMS_TSlepSlep_2016APV",
+      "SMS_TSlepSlep_2016",
+      "SMS_TSlepSlep_2017",
+      "SMS_TSlepSlep_2018",
+      "SMS_TSlepSlep_2022",
+      "SMS_TSlepSlep_2022EE",
+      "SMS_TSlepSlep_2023",
+      "SMS_TSlepSlep_2023BPix",
+      "SMS_TSlepSlep_2024",
+      "SMS_TSlepSlep_2025",
+    }
+  );
+
+  MasterDict["SMS_TSlepSlep_Run2"] = mergeEntriesList(
+    MasterDict,
+    {
+      "SMS_TSlepSlep_2016APV",
+      "SMS_TSlepSlep_2016",
+      "SMS_TSlepSlep_2017",
+      "SMS_TSlepSlep_2018",
+    }
+  );
+
+  MasterDict["SMS_TSlepSlep_Run3"] = mergeEntriesList(
+    MasterDict,
+    {
+      "SMS_TSlepSlep_2022",
+      "SMS_TSlepSlep_2022EE",
+      "SMS_TSlepSlep_2023",
+      "SMS_TSlepSlep_2023BPix",
+      "SMS_TSlepSlep_2024",
+      "SMS_TSlepSlep_2025",
     }
   );
 
@@ -3341,7 +3262,6 @@ SampleTool::SampleTool(){
       "SMS_TChiWZpreUL_2023BPix",
       "SMS_TChiWZpreUL_2024",
       "SMS_TChiWZpreUL_2025",
-      //"SMS_TChiWZpreUL_2026",
     }
   );
   MasterDict["SMS_TChiWWpreUL"] = mergeEntriesList(
@@ -3356,7 +3276,6 @@ SampleTool::SampleTool(){
       "SMS_TChiWWpreUL_2023BPix",
       "SMS_TChiWWpreUL_2024",
       "SMS_TChiWWpreUL_2025",
-      //"SMS_TChiWWpreUL_2026",
     }
   );
   MasterDict["SMS_TSlepSleppreUL"] = mergeEntriesList(
@@ -3371,39 +3290,6 @@ SampleTool::SampleTool(){
       "SMS_TSlepSleppreUL_2023BPix",
       "SMS_TSlepSleppreUL_2024",
       "SMS_TSlepSleppreUL_2025",
-      //"SMS_TSlepSleppreUL_2026",
-    }
-  );
-  MasterDict["SMS_TChiWZTEST"] = mergeEntriesList(
-    MasterDict,
-    {
-      "SMS_TChiWZTEST_2016APV",
-      "SMS_TChiWZTEST_2016",
-      "SMS_TChiWZTEST_2017",
-      "SMS_TChiWZTEST_2018",
-      "SMS_TChiWZTEST_2022",
-      "SMS_TChiWZTEST_2022EE",
-      "SMS_TChiWZTEST_2023",
-      "SMS_TChiWZTEST_2023BPix",
-      "SMS_TChiWZTEST_2024",
-      "SMS_TChiWZTEST_2025",
-      //"SMS_TChiWZTEST_2026",
-    }
-  );
-  MasterDict["SMS_TSlepSlep_TEST"] = mergeEntriesList(
-    MasterDict,
-    {
-      "SMS_TSlepSlep_TEST_2016APV",
-      "SMS_TSlepSlep_TEST_2016",
-      "SMS_TSlepSlep_TEST_2017",
-      "SMS_TSlepSlep_TEST_2018",
-      "SMS_TSlepSlep_TEST_2022",
-      "SMS_TSlepSlep_TEST_2022EE",
-      "SMS_TSlepSlep_TEST_2023",
-      "SMS_TSlepSlep_TEST_2023BPix",
-      "SMS_TSlepSlep_TEST_2024",
-      "SMS_TSlepSlep_TEST_2025",
-      //"SMS_TSlepSlep_TEST_2026",
     }
   );
 
@@ -3551,12 +3437,12 @@ void SampleTool::LoadAllData() {
 }
 
 void SampleTool::LoadAllBkgs() {
-    stringlist allBkgs = {"ttbar","ST","DY","ZInv","DB","TB","QCD","Wjets","top","boson","Vfakeleps","bkg"};
+    stringlist allBkgs = {"ttbar","ST","DY","ZInv","diboson","triboson","QCD","Wjets","top","boson","Vfakeleps","bkg"};
     LoadBkgs(allBkgs);
 }
 
 void SampleTool::LoadAllSigs() {
-    stringlist allSigs = {"Cascades","SMS_Gluinos","SMS_TChiWZ"};
+    stringlist allSigs = {"Cascades","SMS_Gluinos","SMS_TChiWZ","SMS_TChiWW","SMS_TSlepSlep"};
     LoadSigs(allSigs);
 }
 
@@ -3565,7 +3451,7 @@ void SampleTool::LoadAllFromMaster() {
         const std::string &group = kv.first;
         const std::map<std::string,double> &files = kv.second;
 
-        if (group == "Cascades" || group.find("SMS") != std::string::npos) {
+        if (group.find("Cascades") != std::string::npos || group.find("SMS") != std::string::npos) {
             SigDict[group] = files;
         } else if (group.find("Data") != std::string::npos || group.find("data") != std::string::npos) {
             DataDict[group] = files;
@@ -3783,7 +3669,7 @@ void SampleTool::WriteLatexTablesForGroups(const std::vector<std::string>& group
             if (group == "data_obs") {
               out << "    \\begin{tabular}{c|l} {\\textbf{campaign}}  & {\\textbf{" << group << " " << yearSuffix << "}} \\\\ \\hline\n";
             } else {
-              out << "    \\begin{tabular}{c|l|l} {\\textbf{process}}  & {\\textbf{" << group << " " << yearSuffix << "}} &  {\\textbf{$\\sigma$}} [pb$^{-1}$] \\\\ \\hline\n";
+              out << "    \\begin{tabular}{c|l|l} {\\textbf{process}}  & {\\textbf{" << group << " " << yearSuffix << "}} &  {\\textbf{$\\sigma$}} [pb] \\\\ \\hline\n";
             }
 
             // The authoritative file list for this groupKey (this defines membership)

@@ -208,8 +208,8 @@ void Plot_Eff(TEfficiency* e){
 // Plot stack
 // ----------------------
 void Plot_Stack(const string& hname,
-                vector<TH1*>& bkgHists,
-                vector<TH1*>& sigHists,
+                const vector<TH1*>& bkgHists,
+                const vector<TH1*>& sigHists,
                 TH1* dataHist = nullptr,
                 double signal_boost = 1.0,
                 bool isFD_Stack = false,
@@ -220,38 +220,76 @@ void Plot_Stack(const string& hname,
                )
 {
     if (bkgHists.empty() && (sigHists.empty() || !dataHist)) return;
-    if (!bkgHists.empty()) SortHistsByYield(bkgHists);
-    vector<TH1*> allHists = bkgHists; allHists.insert(allHists.end(), sigHists.begin(), sigHists.end());
-    if (dataHist) allHists.push_back(dataHist);
+
+    struct CloneGuard {
+        std::vector<TH1*> owned;
+        ~CloneGuard() { for (auto* h : owned) delete h; }
+    } cloneGuard;
+
+    const bool oldAddDir = TH1::AddDirectoryStatus();
+    TH1::AddDirectory(kFALSE);
+
+    vector<TH1*> bkgClones;
+    bkgClones.reserve(bkgHists.size());
+    for (auto* h : bkgHists) {
+        if (!h) continue;
+        TH1* c = (TH1*)h->Clone();
+        if (!c) continue;
+        c->SetDirectory(0);
+        bkgClones.push_back(c);
+        cloneGuard.owned.push_back(c);
+    }
+
+    vector<TH1*> sigClones;
+    sigClones.reserve(sigHists.size());
+    for (auto* h : sigHists) {
+        if (!h) continue;
+        TH1* c = (TH1*)h->Clone();
+        if (!c) continue;
+        c->SetDirectory(0);
+        sigClones.push_back(c);
+        cloneGuard.owned.push_back(c);
+    }
+
+    TH1D* h_DATA = nullptr;
+    if (dataHist) {
+        h_DATA = (TH1D*) dataHist->Clone("TOT_DATA");
+        if (h_DATA) h_DATA->SetDirectory(0);
+    }
+
+    if (!bkgClones.empty()) SortHistsByYield(bkgClones);
+    vector<TH1*> allHists = bkgClones; allHists.insert(allHists.end(), sigClones.begin(), sigClones.end());
+    if (h_DATA) allHists.push_back(h_DATA);
     double hmin, hmax; GetMinMaxIntegral(allHists, hmin, hmax);
     if (hmin <= 0.) hmin = 1.e-1;
 
     int stack_index = 0;
     TH1D* h_BKG = nullptr;
-    for (auto* h : bkgHists) {
+    for (auto* h : bkgClones) {
         if (!h) continue;
         SetMinimumBinContent(h, hmin); 
         if (!h_BKG) { 
             h_BKG = (TH1D*) h->Clone("TOT_BKG"); 
+            if (h_BKG) h_BKG->SetDirectory(0);
         } else {
             for(int k = 0; k < stack_index; k++){
-              bkgHists[k]->Add(h);
+              bkgClones[k]->Add(h);
             }
             h_BKG->Add(h);
         }
         stack_index++;
     }
-    TH1D* h_DATA = nullptr;
-    if (dataHist) h_DATA = (TH1D*) dataHist->Clone("TOT_DATA");
     // --- Build total background uncertainty band ---
     TH1D* h_BKG_ERR = nullptr;
     if (h_BKG) {
         h_BKG_ERR = (TH1D*) h_BKG->Clone("h_BKG_ERR");
+        h_BKG_ERR->SetDirectory(0);
         h_BKG_ERR->SetFillColor(kGray+2);
         h_BKG_ERR->SetFillStyle(3354);
         h_BKG_ERR->SetLineWidth(0);
         h_BKG_ERR->SetMarkerSize(0);
     }
+    TH1::AddDirectory(oldAddDir);
     TH1D* h_ratio_err = nullptr;
     TH1D* h_ratio     = nullptr;
 
@@ -282,7 +320,13 @@ void Plot_Stack(const string& hname,
     }
 
     TH1* axisHist = !allHists.empty() ? allHists.front() : nullptr;
-    if (!axisHist) return;
+    if (!axisHist) {
+        delete can;
+        if(h_BKG)     delete h_BKG;
+        if(h_DATA)    delete h_DATA;
+        if(h_BKG_ERR) delete h_BKG_ERR;
+        return;
+    }
     DrawLogSmart(axisHist, "HIST");
     axisHist->GetYaxis()->SetRangeUser(max(0.9*hmin, 5.e-1), 1.5*hmax);
     axisHist->GetYaxis()->CenterTitle();
@@ -299,16 +343,17 @@ void Plot_Stack(const string& hname,
         axisHist->GetXaxis()->SetLabelSize(0.035);
     }
 
-    for (size_t i = 0; i < bkgHists.size(); ++i) { TH1* h = bkgHists[i]; if (!h || h->GetEntries()==0) continue;
+    for (size_t i = 0; i < bkgClones.size(); ++i) { TH1* h = bkgClones[i]; if (!h || h->GetEntries()==0) continue;
         h->SetLineColor(kBlack); h->SetLineWidth(1);
         int color = kBlack;
-        auto it = m_Color.find(ExtractProcName(bkgHists[i]->GetName()));
+        const std::string procName = ExtractProcName(h->GetName());
+        auto it = m_Color.find(procName);
         if (it != m_Color.end()) {
             color = it->second;
         } else {
             color = fallbackColors[fallbackIndex % fallbackColors.size()];
             fallbackIndex++;
-            m_Color[ExtractProcName(bkgHists[i]->GetName())] = color;
+            m_Color[procName] = color;
         }
         h->SetMarkerColor(color);
         h->SetFillColor(color); h->SetFillStyle(1001);
@@ -317,17 +362,18 @@ void Plot_Stack(const string& hname,
 
     if (h_BKG) { h_BKG->SetLineWidth(3); h_BKG->SetLineColor(kRed); DrawLogSmart(h_BKG, "SAME HIST"); }
 
-    for (size_t i = 0; i < sigHists.size(); ++i) { TH1* h = sigHists[i]; if (!h || h->GetEntries()==0) continue;
+    for (size_t i = 0; i < sigClones.size(); ++i) { TH1* h = sigClones[i]; if (!h || h->GetEntries()==0) continue;
         SetMinimumBinContent(h, hmin);
         h->SetLineWidth(3); //h->SetLineStyle(7);
         int color = kBlack;
-        auto it = m_Color.find(ExtractProcName(sigHists[i]->GetName()));
+        const std::string procName = ExtractProcName(h->GetName());
+        auto it = m_Color.find(procName);
         if (it != m_Color.end()) {
             color = it->second;
         } else {
             color = fallbackColors[fallbackIndex % fallbackColors.size()];
             fallbackIndex++;
-            m_Color[it->first] = color;
+            m_Color[procName] = color;
         }
         h->SetLineColor(color);
         h->SetMarkerColor(color);
@@ -444,7 +490,7 @@ void Plot_Stack(const string& hname,
 
     double textsize = 0.038;
     if(h_DATA) textsize = 0.05;
-    TLegend* leg = new TLegend(1.-hhi+0.01+legX1SHIFT, 1.- (bkgHists.size()+sigHists.size()+2)*(1.-0.49)/9.+legY1SHIFT, 0.98+legX2SHIFT, 1.-hto-0.005+legY2SHIFT);
+    TLegend* leg = new TLegend(1.-hhi+0.01+legX1SHIFT, 1.- (bkgClones.size()+sigClones.size()+2)*(1.-0.49)/9.+legY1SHIFT, 0.98+legX2SHIFT, 1.-hto-0.005+legY2SHIFT);
     leg->SetTextFont(132);
     leg->SetTextSize(textsize);
     leg->SetFillColor(kWhite);
@@ -452,11 +498,11 @@ void Plot_Stack(const string& hname,
     leg->SetShadowColor(kWhite);
 
     if (h_BKG) leg->AddEntry(h_BKG,"SM total","L");
-    for (size_t i=0;i<bkgHists.size();++i) if(bkgHists[i]) leg->AddEntry(bkgHists[i],m_Title[ExtractProcName(bkgHists[i]->GetName())].c_str(),"F");
+    for (size_t i=0;i<bkgClones.size();++i) if(bkgClones[i]) leg->AddEntry(bkgClones[i],m_Title[ExtractProcName(bkgClones[i]->GetName())].c_str(),"F");
 
-    for (size_t i=0;i<sigHists.size();++i) {
-        if(sigHists[i]) {
-            std::string proc_title = sigHists[i]->GetName();
+    for (size_t i=0;i<sigClones.size();++i) {
+        if(sigClones[i]) {
+            std::string proc_title = sigClones[i]->GetName();
             if(proc_title.find("TChiWZ") != std::string::npos)
                 proc_title = makeSMSChiTitle(ExtractProcName(proc_title));
             else
@@ -467,7 +513,7 @@ void Plot_Stack(const string& hname,
                 boost_str << std::setprecision(3) << std::defaultfloat << signal_boost;
                 tmp_label += " * " + boost_str.str();
             }
-            leg->AddEntry(sigHists[i], tmp_label.c_str(), "L");
+            leg->AddEntry(sigClones[i], tmp_label.c_str(), "L");
         }
     }
     if (h_DATA) leg->AddEntry(h_DATA,"Data","EP");
@@ -511,7 +557,7 @@ void Plot_Stack(const string& hname,
     }
 
     if(outFile){ outFile->cd(); can->Write(0, TObject::kWriteDelete); }
-    std::string BinName = SanitizeString(ExtractBinName(bkgHists[0]->GetName()));
+    std::string BinName = SanitizeString(ExtractBinName(axisHist->GetName()));
     if(BinName.empty()) BinName = SanitizeString(hname);
     std::string pdfDir = outputDir + "pdfs/" + BinName;
     EnsurePlotDirectory(pdfDir);
@@ -554,13 +600,53 @@ void PlotMergedStack(const std::string&       mergedName,
 }
 
 void Plot_Overlay(const std::string& hname,
-                  std::vector<TH1*>& bkgHists,
-                  std::vector<TH1*>& sigHists,
+                  const std::vector<TH1*>& bkgHists,
+                  const std::vector<TH1*>& sigHists,
                   TH1* dataHist = nullptr,
                   bool do_LogScale = false
                  )
 {
     if (bkgHists.empty() && sigHists.empty() && !dataHist) return;
+
+    struct CloneGuard {
+        std::vector<TH1*> owned;
+        ~CloneGuard() { for (auto* h : owned) delete h; }
+    } cloneGuard;
+
+    const bool oldAddDir = TH1::AddDirectoryStatus();
+    TH1::AddDirectory(kFALSE);
+
+    std::vector<TH1*> bkgClones;
+    bkgClones.reserve(bkgHists.size());
+    for (auto* h : bkgHists) {
+        if (!h) continue;
+        TH1* c = (TH1*)h->Clone();
+        if (!c) continue;
+        c->SetDirectory(0);
+        bkgClones.push_back(c);
+        cloneGuard.owned.push_back(c);
+    }
+
+    std::vector<TH1*> sigClones;
+    sigClones.reserve(sigHists.size());
+    for (auto* h : sigHists) {
+        if (!h) continue;
+        TH1* c = (TH1*)h->Clone();
+        if (!c) continue;
+        c->SetDirectory(0);
+        sigClones.push_back(c);
+        cloneGuard.owned.push_back(c);
+    }
+
+    TH1* dataClone = nullptr;
+    if (dataHist) {
+        dataClone = (TH1*)dataHist->Clone();
+        if (dataClone) {
+            dataClone->SetDirectory(0);
+            cloneGuard.owned.push_back(dataClone);
+        }
+    }
+    TH1::AddDirectory(oldAddDir);
 
     // ------------------------
     // Normalize all histograms
@@ -571,15 +657,15 @@ void Plot_Overlay(const std::string& hname,
         if (integral > 0) h->Scale(1.0 / integral);
     };
 
-    for (auto* h : bkgHists) normalize(h);
-    for (auto* h : sigHists) normalize(h);
-    if (dataHist) normalize(dataHist);
+    for (auto* h : bkgClones) normalize(h);
+    for (auto* h : sigClones) normalize(h);
+    if (dataClone) normalize(dataClone);
 
     // Axis reference
     TH1* axisHist = nullptr;
-    if (!bkgHists.empty()) axisHist = bkgHists.front();
-    else if (!sigHists.empty()) axisHist = sigHists.front();
-    else axisHist = dataHist;
+    if (!bkgClones.empty()) axisHist = bkgClones.front();
+    else if (!sigClones.empty()) axisHist = sigClones.front();
+    else axisHist = dataClone;
     if (!axisHist) return;
 
     // ------------------------
@@ -612,16 +698,16 @@ void Plot_Overlay(const std::string& hname,
 
     // Compute Y max
     double ymax = axisHist->GetMaximum();
-    for (auto* h : bkgHists) if (h) ymax = std::max(ymax, h->GetMaximum());
-    for (auto* h : sigHists) if (h) ymax = std::max(ymax, h->GetMaximum());
-    if (dataHist) ymax = std::max(ymax, dataHist->GetMaximum());
+    for (auto* h : bkgClones) if (h) ymax = std::max(ymax, h->GetMaximum());
+    for (auto* h : sigClones) if (h) ymax = std::max(ymax, h->GetMaximum());
+    if (dataClone) ymax = std::max(ymax, dataClone->GetMaximum());
     double ymaxNice = std::ceil(ymax * 10.) / 10.;
     axisHist->GetYaxis()->SetRangeUser(0., ymaxNice);
 
     // ------------------------
     // Draw backgrounds
     // ------------------------
-    for (auto* h : bkgHists) {
+    for (auto* h : bkgClones) {
         if (!h) continue;
         std::string proc = ExtractProcName(h->GetName());
 
@@ -637,9 +723,9 @@ void Plot_Overlay(const std::string& hname,
         h->SetLineColor(color);
         h->SetLineWidth(3);
         h->SetFillColorAlpha(color, 0.4);
-        if(!sigHists.empty()) h->SetLineStyle(7);
+        if(!sigClones.empty()) h->SetLineStyle(7);
         else h->SetLineStyle(0);
-        if(!sigHists.empty()) h->SetFillStyle(0);
+        if(!sigClones.empty()) h->SetFillStyle(0);
         else h->SetFillStyle(3002);
         if(do_LogScale) DrawLogSmart(h, "SAME HIST");
         else h->Draw("SAME HIST");
@@ -648,7 +734,7 @@ void Plot_Overlay(const std::string& hname,
     // ------------------------
     // Draw signals
     // ------------------------
-    for (auto* h : sigHists) {
+    for (auto* h : sigClones) {
         if (!h) continue;
         std::string proc = ExtractProcName(h->GetName());
 
@@ -672,31 +758,31 @@ void Plot_Overlay(const std::string& hname,
     // ------------------------
     // Draw data points
     // ------------------------
-    if (dataHist) {
-        dataHist->SetMarkerStyle(20);
-        dataHist->SetMarkerSize(0.8);
-        dataHist->SetLineColor(kBlack);
-        if(do_LogScale) DrawLogSmart(dataHist, "SAME E");
-        else dataHist->Draw("SAME HIST");
+    if (dataClone) {
+        dataClone->SetMarkerStyle(20);
+        dataClone->SetMarkerSize(0.8);
+        dataClone->SetLineColor(kBlack);
+        if(do_LogScale) DrawLogSmart(dataClone, "SAME E");
+        else dataClone->Draw("SAME HIST");
     }
 
     // ------------------------
     // Legend
     // ------------------------
     double textsize = 0.037;
-    TLegend* leg = new TLegend(1.-hhi+0.01, 1.- (bkgHists.size()+sigHists.size()+2)*(1.-0.49)/9., 0.98, 1.-hto-0.005);
+    TLegend* leg = new TLegend(1.-hhi+0.01, 1.- (bkgClones.size()+sigClones.size()+2)*(1.-0.49)/9., 0.98, 1.-hto-0.005);
     leg->SetTextFont(132);
     leg->SetTextSize(textsize);
     leg->SetFillColor(kWhite);
     leg->SetLineColor(kWhite);
 
-    for (auto* h : bkgHists)
-        if (h && sigHists.empty())
+    for (auto* h : bkgClones)
+        if (h && sigClones.empty())
             leg->AddEntry(h, m_Title[ExtractProcName(h->GetName())].c_str(), "LF");
         else
             leg->AddEntry(h, m_Title[ExtractProcName(h->GetName())].c_str(), "L");
 
-    for (auto* h : sigHists)
+    for (auto* h : sigClones)
         if (h) {
             std::string proc = ExtractProcName(h->GetName());
             if (proc.find("TChiWZ") != std::string::npos)
@@ -706,7 +792,7 @@ void Plot_Overlay(const std::string& hname,
             leg->AddEntry(h, proc.c_str(), "LF");
         }
 
-    if (dataHist) leg->AddEntry(dataHist, "Data", "EP");
+    if (dataClone) leg->AddEntry(dataClone, "Data", "EP");
     leg->Draw();
 
     // CMS latex
@@ -805,14 +891,15 @@ void Plot_CutFlow(const std::string &hname,
         h->SetLineColor(kBlack);
         h->SetLineWidth(2);
         int color = kBlack;
-        auto it = m_Color.find(ExtractProcName(bkgHists[i]->GetName()));
+        const std::string procName = ExtractProcName(bkgHists[i]->GetName());
+        auto it = m_Color.find(procName);
         if (it != m_Color.end()) {
             color = it->second;
         } else {
             // Fallback to rotating palette
             color = fallbackColors[fallbackIndex % fallbackColors.size()];
             fallbackIndex++;
-            m_Color[it->first] = color;
+            m_Color[procName] = color;
         }
         h->SetLineColor(color);
         h->SetMarkerColor(color);
@@ -834,14 +921,15 @@ void Plot_CutFlow(const std::string &hname,
         h->SetLineWidth(2);
         h->SetLineStyle(7);
         int color = kBlack;
-        auto it = m_Color.find(ExtractProcName(sigHists[i]->GetName()));
+        const std::string procName = ExtractProcName(sigHists[i]->GetName());
+        auto it = m_Color.find(procName);
         if (it != m_Color.end()) {
             color = it->second;
         } else {
             // Fallback to rotating palette
             color = fallbackColors[fallbackIndex % fallbackColors.size()];
             fallbackIndex++;
-            m_Color[it->first] = color;
+            m_Color[procName] = color;
         }
         h->SetLineColor(color);
         h->SetMarkerColor(color);
@@ -1008,7 +1096,7 @@ void Plot_Eff_Multi(const std::string& groupName,
             // Fallback to rotating palette
             color = fallbackColors[fallbackIndex % fallbackColors.size()];
             fallbackIndex++;
-            m_Color[it->first] = color;
+            m_Color[legendKey] = color;
         }
 
         gr->SetMarkerStyle(20);

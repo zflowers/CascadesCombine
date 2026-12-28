@@ -1305,7 +1305,7 @@ def main(args, run_info, try_acquire_lock_or_exit, start_time):
                     print("[run_combine] Limit combine jobs failed. Aborting.", file=sys.stderr)
                     sys.exit(1)
                 
-                if len(signals) < 20: # don't run significance for all points
+                if len(signals) < 30: # don't run significance for all points
                     # Check significances
                     ok = run_checkjobs_loop_parallel_Combine(
                         condor_dir=output_dir,
@@ -1330,7 +1330,7 @@ def main(args, run_info, try_acquire_lock_or_exit, start_time):
                 subprocess.run(["bash", macro_dir+"/launchCollectLimits.sh", output_dir, run_dir], check=True, stdout=sys.stdout, stderr=sys.stderr)
 
                 # collect significances
-                if len(signals) < 20: # don't run significance for all points
+                if len(signals) < 30: # don't run significance for all points
                     try:
                         print("[run_combine] Collecting significances...", flush=True)
                         subprocess.run(["python3", "-u", macro_dir+"/CollectSignificance.py", output_dir, run_dir], check=True, stdout=sys.stdout, stderr=sys.stderr)
