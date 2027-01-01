@@ -15,7 +15,7 @@ TriggerSystBin_Electron2_0B:
   user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
 
 TriggerSystBin_Electron2_1B:
-  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Nbjet>1"
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Nbjet>=1"
   lep-cuts: |
     =0OSSF|mass>=3|mass<=3.2;
     >=2Elec;
@@ -84,7 +84,7 @@ TriggerSystBin_Electron1_0B:
   user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
 
 TriggerSystBin_Electron1_1B:
-  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Nbjet>1"
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Nbjet>=1"
   lep-cuts: |
     =0OSSF|mass>=3|mass<=3.2;
     =1Elec;
@@ -153,7 +153,7 @@ TriggerSystBin_Electron0_0B:
   user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
 
 TriggerSystBin_Electron0_1B:
-  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Nbjet>1"
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Nbjet>=1"
   lep-cuts: |
     =0OSSF|mass>=3|mass<=3.2;
     =0Elec;
@@ -222,7 +222,7 @@ TriggerSystBin_Muon2_0B:
   user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
 
 TriggerSystBin_Muon2_1B:
-  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Nbjet>1"
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Nbjet>=1"
   lep-cuts: |
     =0OSSF|mass>=3|mass<=3.2;
     >=2Muon;
@@ -291,7 +291,7 @@ TriggerSystBin_Muon1_0B:
   user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
 
 TriggerSystBin_Muon1_1B:
-  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Nbjet>1"
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Nbjet>=1"
   lep-cuts: |
     =0OSSF|mass>=3|mass<=3.2;
     =1Muon;
@@ -361,7 +361,7 @@ TriggerSystBin_Muon0_0B:
   user-cuts: "minMll_minDR_2D_low;HEM_Veto;"
 
 TriggerSystBin_Muon0_1B:
-  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Nbjet>1"
+  cuts: "MET>=150;PTISR_LEP>100;EventFilter==1;PassesJVM==1;MIN(abs(Eta_lep))<1.4442;SingleElectrontrigger==1||DoubleElectrontrigger==1||TripleElectrontrigger==1;Nbjet>=1"
   lep-cuts: |
     =0OSSF|mass>=3|mass<=3.2;
     =0Muon;
